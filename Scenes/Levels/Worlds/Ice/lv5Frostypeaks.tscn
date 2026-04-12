@@ -219,7 +219,7 @@ position = Vector2(217, -171)
 [node name="MainLevel" type="Node2D" parent="Doors"]
 
 [node name="IceDoor" parent="Doors/MainLevel" instance=ExtResource("3_1lqlh")]
-position = Vector2(519, 34)
+position = Vector2(528, 56)
 
 [node name="Death zone" parent="." instance=ExtResource("6_6anpi")]
 position = Vector2(146, 384)

@@ -218,9 +218,8 @@ layer_1/name = "Background"
 position = Vector2(-91, -78)
 
 [node name="IceDoor" parent="Doors/MainLevel" instance=ExtResource("2_d8r5q")]
-position = Vector2(41, -227)
+position = Vector2(57, -219)
 current_level = 4
-current_world = 2
 
 [node name="Death zone" parent="." instance=ExtResource("7_du3cn")]
 position = Vector2(141, 591)
@@ -263,7 +262,6 @@ position = Vector2(1, -1)
 
 [node name="JumpOrb" parent="Special Blocks/Jump Orbs" instance=ExtResource("5_oh1xq")]
 position = Vector2(-512, -248)
-scale = Vector2(1, 1)
 
 [node name="Ice Spikes" type="Node2D" parent="Special Blocks"]
 

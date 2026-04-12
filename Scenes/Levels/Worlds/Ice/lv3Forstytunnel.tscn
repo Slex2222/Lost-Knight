@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="1_lhlia"]
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="2_i8khe"]
-[ext_resource type="PackedScene" uid="uid://btq8ftr04e5tl" path="res://Scenes/Enemies/red_enemy.tscn" id="3_k4pti"]
+[ext_resource type="PackedScene" uid="uid://btq8ftr04e5tl" path="res://Scenes/Enemies/Simple Enemies/red_enemy.tscn" id="3_k4pti"]
 [ext_resource type="PackedScene" uid="uid://bmfne6f06pieo" path="res://Scenes/Special Blocks/cloud.tscn" id="4_j8s3c"]
 [ext_resource type="PackedScene" uid="uid://bone1auovv22c" path="res://Scenes/Doors/ice_door.tscn" id="6_550xb"]
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="6_c3x6q"]
@@ -231,6 +231,5 @@ position = Vector2(146, 384)
 [node name="MainLevel" type="Node2D" parent="Doors"]
 
 [node name="IceDoor" parent="Doors/MainLevel" instance=ExtResource("6_550xb")]
-position = Vector2(-670, -48)
+position = Vector2(-672, -40)
 current_level = 3
-current_world = 2

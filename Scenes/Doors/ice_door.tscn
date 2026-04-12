@@ -1,11 +1,11 @@
 [gd_scene load_steps=5 format=3 uid="uid://bone1auovv22c"]
 
 [ext_resource type="Script" uid="uid://c40f4xfvk63c4" path="res://Scripts/ice_door.gd" id="1_v5ikf"]
-[ext_resource type="Texture2D" uid="uid://b7jt1fw3aj61t" path="res://Assets/Sprites/IceDoor.png" id="2_iktm5"]
+[ext_resource type="Texture2D" uid="uid://hkkjk10j0qac" path="res://Assets/Sprites/ice door .png" id="2_v5ikf"]
 [ext_resource type="FontFile" uid="uid://p2amirlskx3n" path="res://Assets/fonts/PixelOperator8-Bold.ttf" id="3_yp88c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nujg3"]
-size = Vector2(64, 64)
+size = Vector2(32, 48)
 
 [node name="IceDoor" type="Area2D"]
 script = ExtResource("1_v5ikf")
@@ -14,7 +14,7 @@ script = ExtResource("1_v5ikf")
 shape = SubResource("RectangleShape2D_nujg3")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2_iktm5")
+texture = ExtResource("2_v5ikf")
 
 [node name="Label" type="Label" parent="."]
 visible = false

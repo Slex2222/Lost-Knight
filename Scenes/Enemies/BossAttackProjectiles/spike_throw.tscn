@@ -1,14 +1,14 @@
 [gd_scene load_steps=6 format=3 uid="uid://ehb5yloexcx0"]
 
 [ext_resource type="Script" uid="uid://ci0fvyof0xfj0" path="res://Scripts/spike_throw.gd" id="1_soodm"]
-[ext_resource type="Texture2D" uid="uid://b1pgq7tnch6as" path="res://Assets/Sprites/spike ball attack 2-Recovered.png" id="2_soodm"]
+[ext_resource type="Texture2D" uid="uid://ca6y5rk8oc7xo" path="res://Assets/Sprites/cactus spike attack.png" id="2_soodm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_soodm"]
 radius = 8.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iroci"]
 atlas = ExtResource("2_soodm")
-region = Rect2(0, 0, 16, 16)
+region = Rect2(0, 0, 17, 17)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xpybd"]
 animations = [{

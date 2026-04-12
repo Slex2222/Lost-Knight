@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="1_4xmdl"]
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="2_meqig"]
 [ext_resource type="PackedScene" uid="uid://bone1auovv22c" path="res://Scenes/Doors/ice_door.tscn" id="3_1uldv"]
-[ext_resource type="PackedScene" uid="uid://btq8ftr04e5tl" path="res://Scenes/Enemies/red_enemy.tscn" id="3_meqig"]
+[ext_resource type="PackedScene" uid="uid://btq8ftr04e5tl" path="res://Scenes/Enemies/Simple Enemies/red_enemy.tscn" id="3_meqig"]
 [ext_resource type="PackedScene" uid="uid://bmfne6f06pieo" path="res://Scenes/Special Blocks/cloud.tscn" id="3_mkfgb"]
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="5_andf2"]
 [ext_resource type="PackedScene" uid="uid://crshvn4hegcvt" path="res://Scenes/Special Blocks/ice_hitbox.tscn" id="6_off1d"]
@@ -224,9 +224,8 @@ position = Vector2(-17, 35)
 [node name="MainLevel" type="Node2D" parent="Doors"]
 
 [node name="IceDoor" parent="Doors/MainLevel" instance=ExtResource("3_1uldv")]
-position = Vector2(270, -32)
+position = Vector2(270, -23)
 current_level = 1
-current_world = 2
 
 [node name="Death zone" parent="." instance=ExtResource("5_andf2")]
 position = Vector2(127, 211)
@@ -268,7 +267,7 @@ scale = Vector2(0.5, 0.5)
 [node name="Ice Hitboxes" type="Node2D" parent="Special Blocks"]
 
 [node name="Ice_Hitbox" parent="Special Blocks/Ice Hitboxes" instance=ExtResource("6_off1d")]
-position = Vector2(96, -40)
+position = Vector2(94, -40)
 scale = Vector2(24, 9)
 
 [node name="Player" parent="." instance=ExtResource("2_meqig")]
