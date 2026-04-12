@@ -233,6 +233,7 @@ size = Vector2(10, 16)
 z_index = 5
 collision_mask = 3
 script = ExtResource("1_bw01b")
+GodMode = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, 1.5)

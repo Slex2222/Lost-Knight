@@ -1,11 +1,42 @@
-[gd_scene load_steps=3 format=3 uid="uid://bmfne6f06pieo"]
+[gd_scene load_steps=8 format=3 uid="uid://bmfne6f06pieo"]
 
+[ext_resource type="Texture2D" uid="uid://10mkff5rhfhi" path="res://Assets/Sprites/GreenCloud.png" id="1_0er8a"]
 [ext_resource type="Texture2D" uid="uid://cjvjxv66838nw" path="res://Assets/Sprites/Cloud.png" id="1_sm7h7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8hs1w"]
 size = Vector2(20, 6)
 
-[node name="Cloud" type="StaticBody2D"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_h8kky"]
+atlas = ExtResource("1_0er8a")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ik6q2"]
+atlas = ExtResource("1_sm7h7")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7q0ig"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h8kky")
+}],
+"loop": true,
+"name": &"Green",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ik6q2")
+}],
+"loop": true,
+"name": &"White",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0er8a"]
+size = Vector2(20, 28)
+
+[node name="Cloud" type="StaticBody2D" groups=["Cloud"]]
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -13,7 +44,16 @@ position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_8hs1w")
 one_way_collision = true
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -0.5)
 scale = Vector2(1, 0.9583333)
-texture = ExtResource("1_sm7h7")
+sprite_frames = SubResource("SpriteFrames_7q0ig")
+animation = &"White"
+autoplay = "White"
+
+[node name="CactusBossfightHitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CactusBossfightHitbox"]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_0er8a")
+disabled = true

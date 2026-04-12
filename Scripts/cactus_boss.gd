@@ -61,6 +61,18 @@ var CanAttack: bool = false
 var IsAttacking: bool = false
 var CanMove: bool = true
 
+
+# Spawn green clouds variables
+@onready var clouds := get_tree().get_nodes_in_group("Cloud")
+
+var GreenCloud: StaticBody2D
+	
+var GreenCloudSprite: AnimatedSprite2D
+var GreenCloudHitbox: Area2D
+var GreenCloudAttackCollision: CollisionShape2D
+
+var GreenCloudActive: bool = false
+
 func _ready() -> void:
 	progress_bar.Update()
 	
@@ -117,10 +129,11 @@ func SpikeFall():
 	
 	Animations.play("PlantRegen")
 	CactusBossFlyState = CactusBossFlyStates.Still
-	player.CanAttackCactusBoss = true
+	SpawnGreenAttackClouds()
 	await Animations.animation_finished
 	await get_tree().create_timer(2.0).timeout
-	player.CanAttackCactusBoss = false
+	if GreenCloudActive == true:
+		DeleteGreenAttackClouds()
 	CactusBossFlyState = CactusBossFlyStates.Right
 
 
@@ -274,14 +287,47 @@ func Combo2():
 	
 	Combo1()
 
+# spawn the green cloud and the hitboxes to make damaging the boss possible
+func SpawnGreenAttackClouds():
+	GreenCloudActive = true
+	
+	clouds.shuffle()
+	GreenCloud = clouds[0]
+	
+	GreenCloudSprite = GreenCloud.get_node("AnimatedSprite2D")
+	GreenCloudSprite.play("Green")
+	
+	GreenCloudHitbox = GreenCloud.get_node("CactusBossfightHitbox")
+	GreenCloudAttackCollision = GreenCloudHitbox.get_node("CollisionShape2D")
+	
+	GreenCloudAttackCollision.disabled = false
+	
+	GreenCloudHitbox.body_entered.connect(DamageBoss)
 
-func SwordHit(_body: Node2D) -> void:
-	CurrentHealth -= 33.34
-	if CurrentHealth <= 0:
-		GameState.WorldUnlocked[2] = true
-		get_tree().call_deferred("change_scene_to_file", "res://Scenes/UI/ice_levels_ui.tscn")
-	HandleHealthUpdates()
+func DeleteGreenAttackClouds():
+	GreenCloudActive = false
+	
+	GreenCloudSprite.play("White")
+	
+	GreenCloudAttackCollision.disabled = true
+	
+	GreenCloudHitbox.body_entered.disconnect(DamageBoss)
+	
+	GreenCloudHitbox = null
+	GreenCloud = null
+	GreenCloudSprite = null
+	GreenCloudAttackCollision = null
 
+func DamageBoss(body):
+	if body is CharacterBody2D:
+		print("trying to damage")
+		CurrentHealth -= 33.34
+		
+		HandleHealthUpdates()
+		DeleteGreenAttackClouds()
+		
+		if CurrentHealth <= 0.0:
+			get_tree().call_deferred("change_scene_to_file", "res://Scenes/UI/ice_levels_ui.tscn")
 
 func HandleHealthUpdates():
 	progress_bar.Update()

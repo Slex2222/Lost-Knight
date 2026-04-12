@@ -19,6 +19,7 @@ enum ThrowStates {
 	Exploding,
 }
 
+	
 var ThrowState =  ThrowStates.Flying
 
 # get variables before loading the funcs
@@ -28,6 +29,8 @@ func Init(player_pos: Vector2, cactus_pos: Vector2):
 
 	CalcPeak()
 	CalcTargetPos()
+	
+	global_position = cactus_pos
 
 
 

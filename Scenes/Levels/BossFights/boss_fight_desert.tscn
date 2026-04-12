@@ -248,6 +248,7 @@ position = Vector2(192, -29)
 
 [node name="Player" parent="." instance=ExtResource("2_yasym")]
 position = Vector2(-23, 5)
+GodMode = false
 
 [node name="Tilemap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_kvn32")
