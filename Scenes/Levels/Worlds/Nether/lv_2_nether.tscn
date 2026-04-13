@@ -368,10 +368,14 @@ position = Vector2(-202, 393)
 [node name="LavaSpikes32" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
 position = Vector2(-186, 360)
 
+[node name="LavaSpikes" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
+position = Vector2(263, 88)
+rotation = -1.5707964
+
 [node name="Doors" type="Node2D" parent="."]
 
 [node name="Player" parent="." instance=ExtResource("2_x43ng")]
-position = Vector2(160, 80)
+position = Vector2(7, 624)
 GodMode = true
 
 [node name="Enemies" type="Node2D" parent="."]
@@ -390,7 +394,3 @@ layer_0/tile_data = PackedInt32Array(65536, 589824, 1, 65537, 589824, 1, 65538, 
 layer_1/name = "Background"
 
 [node name="CheckPoints" type="Node2D" parent="."]
-
-[node name="LavaSpikes" parent="." instance=ExtResource("2_5fji5")]
-position = Vector2(263, 88)
-rotation = 4.712389
