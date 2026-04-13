@@ -40,6 +40,8 @@ func Init(player_pos: Vector2, cactus_pos: Vector2):
 	CalcPeakPos()
 	
 	SpikeBallState = SpikeBallStates.GoingUp
+	
+	global_position = CactusPos
 
 func _process(delta: float) -> void:
 	if SpikeBallState == SpikeBallStates.GoingUp:
