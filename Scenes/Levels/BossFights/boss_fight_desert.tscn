@@ -1,6 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://idmst5pono0r"]
+[gd_scene load_steps=9 format=3 uid="uid://idmst5pono0r"]
 
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="1_ftuau"]
+[ext_resource type="Script" uid="uid://cc8ymb3evsg36" path="res://Scenes/Levels/BossFights/boss_fight_desert.gd" id="1_w8ylp"]
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="2_yasym"]
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="3_w8ylp"]
 [ext_resource type="PackedScene" uid="uid://cdqieucn5j2op" path="res://Scenes/Enemies/Bosses/cactus_boss_1.tscn" id="4_ckght"]
@@ -192,10 +193,11 @@ texture = ExtResource("3_w8ylp")
 3:15/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_kvn32"]
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 8
 sources/0 = SubResource("TileSetAtlasSource_84tvr")
 
 [node name="BossFightDesert" type="Node2D"]
+script = ExtResource("1_w8ylp")
 
 [node name="Enemies" type="Node2D" parent="."]
 
@@ -248,7 +250,6 @@ position = Vector2(192, -29)
 
 [node name="Player" parent="." instance=ExtResource("2_yasym")]
 position = Vector2(-23, 5)
-GodMode = false
 
 [node name="Tilemap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_kvn32")

@@ -72,6 +72,9 @@ func _physics_process(delta: float) -> void:
 			Walk(SPEED, IceFriction, IceAccelaration, delta)
 
 	move_and_slide()
+	
+	if Input.is_action_just_pressed("ScreenShot"):
+		take_screenshot()
 
 
 func Walk(Speed, Friction, Acceleration, Delta):
@@ -132,3 +135,9 @@ func DashAnimationFinished():
 
 func DashCooldownTimeout() -> void:
 	GameState.CanDash = true
+
+func take_screenshot():
+	print("trying to make screenshot")
+	await get_tree().process_frame
+	var capture = get_viewport().get_texture().get_image()
+	capture.save_png("user://screenshot.png")

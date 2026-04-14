@@ -1,0 +1,61 @@
+[gd_scene load_steps=5 format=3 uid="uid://dblnqpydueele"]
+
+[ext_resource type="Script" uid="uid://domthe4w0whtv" path="res://Scripts/boss_fight_health_system.gd" id="1_grwny"]
+[ext_resource type="Texture2D" uid="uid://db0l41y1pd4yi" path="res://Assets/Sprites/HearthUnder.png" id="2_3qaiq"]
+[ext_resource type="Texture2D" uid="uid://jx5a0go606gp" path="res://Assets/Sprites/GUI/Panel/Header.png" id="2_v41jv"]
+[ext_resource type="Texture2D" uid="uid://chxmr5cl174ua" path="res://Assets/Sprites/HearthProgress.png" id="3_v41jv"]
+
+[node name="BossFightHealthSystem" type="CanvasLayer"]
+script = ExtResource("1_grwny")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = 53.0
+offset_top = 40.0
+offset_right = 988.0
+offset_bottom = 144.0
+scale = Vector2(0.6, 1)
+texture = ExtResource("2_v41jv")
+
+[node name="Heart" type="TextureProgressBar" parent="."]
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.05
+anchor_bottom = 0.05
+offset_left = -0.6000061
+offset_top = 1.5999985
+offset_right = 63.399994
+offset_bottom = 65.6
+scale = Vector2(1.2, 1.2)
+max_value = 2.0
+value = 2.0
+texture_under = ExtResource("2_3qaiq")
+texture_progress = ExtResource("3_v41jv")
+
+[node name="Heart2" type="TextureProgressBar" parent="."]
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 0.05
+anchor_right = 0.15
+anchor_bottom = 0.05
+offset_right = 64.0
+offset_bottom = 64.0
+scale = Vector2(1.2, 1.2)
+max_value = 2.0
+value = 2.0
+texture_under = ExtResource("2_3qaiq")
+texture_progress = ExtResource("3_v41jv")
+
+[node name="Heart3" type="TextureProgressBar" parent="."]
+anchors_preset = -1
+anchor_left = 0.25
+anchor_top = 0.05
+anchor_right = 0.25
+anchor_bottom = 0.05
+offset_right = 64.0
+offset_bottom = 64.0
+scale = Vector2(1.2, 1.2)
+max_value = 2.0
+value = 2.0
+texture_under = ExtResource("2_3qaiq")
+texture_progress = ExtResource("3_v41jv")
