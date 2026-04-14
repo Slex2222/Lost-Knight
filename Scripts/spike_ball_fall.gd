@@ -80,6 +80,7 @@ func BodyenteredHitbox(body: Node2D) -> void:
 		GameState.OpenInGameSettings()
 	else:
 		queue_free()
+		ShootSpikes()
 
 
 func ShootSpikes():
