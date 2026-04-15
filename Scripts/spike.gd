@@ -7,6 +7,8 @@ var angle: float = 0.0
 
 var StartPos: Vector2
 
+@export var Damage: int = -3
+
 func _ready() -> void:
 	rotation = angle
 	StartPos = global_position
@@ -21,6 +23,11 @@ func _process(delta: float) -> void:
 
 func PlayerEntered(body: Node2D) -> void:
 	if body is CharacterBody2D:
-		GameState.OpenInGameSettings()
+		DamagePlayer()
 	else:
 		queue_free()
+
+func DamagePlayer():
+	var PlayerHealthBar = get_tree().get_first_node_in_group("PlayerHealthBossFight")
+	
+	PlayerHealthBar.UpdateHealth(Damage)

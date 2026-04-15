@@ -22,6 +22,8 @@ enum ThrowStates {
 	
 var ThrowState =  ThrowStates.Flying
 
+@export var Damage: int = -4
+
 # get variables before loading the funcs
 func Init(player_pos: Vector2, cactus_pos: Vector2):
 	PlayerPos = player_pos
@@ -79,7 +81,12 @@ func HandleExplosion():
 
 func PlayerEntered(body: Node2D) -> void:
 	if body is CharacterBody2D:
-		GameState.OpenInGameSettings()
+		DamagePlayer()
+
+func DamagePlayer():
+	var PlayerHealthBar = get_tree().get_first_node_in_group("PlayerHealthBossFight")
+	
+	PlayerHealthBar.UpdateHealth(Damage)
 
 func HandleGroundCheck():
 	if CheckIfHitGround.is_colliding():

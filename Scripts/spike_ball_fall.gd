@@ -29,6 +29,7 @@ var SpikeBallState = SpikeBallStates.Idle
 
 var SpikeScene = preload("res://Scenes/Enemies/BossAttackProjectiles/spike.tscn")
 
+@export var Damage: int = -4
 
 func Init(player_pos: Vector2, cactus_pos: Vector2):
 	PlayerPos = player_pos
@@ -77,7 +78,7 @@ func CalcPeakPos():
 
 func BodyenteredHitbox(body: Node2D) -> void:
 	if body is CharacterBody2D:
-		GameState.OpenInGameSettings()
+		DamagePlayer()
 	else:
 		queue_free()
 		ShootSpikes()
@@ -105,3 +106,8 @@ func SpikeShootTimeout() -> void:
 
 func RotateBall():
 	sprite_2d.rotate(deg_to_rad(45))
+
+func DamagePlayer():
+	var PlayerHealthBar = get_tree().get_first_node_in_group("PlayerHealthBossFight")
+	
+	PlayerHealthBar.UpdateHealth(Damage)

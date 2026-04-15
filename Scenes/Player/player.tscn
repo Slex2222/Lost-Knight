@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://ccv1h1pe3j36"]
+[gd_scene load_steps=35 format=3 uid="uid://ccv1h1pe3j36"]
 
 [ext_resource type="Script" uid="uid://cu7wu3waybj3o" path="res://Scripts/player_v_2.gd" id="1_bw01b"]
 [ext_resource type="Texture2D" uid="uid://bx5nq7tjjyk4l" path="res://Assets/Sprites/knight.png" id="1_sn5cf"]
@@ -34,22 +34,6 @@ region = Rect2(192, 160, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_gk6dx"]
 atlas = ExtResource("1_sn5cf")
 region = Rect2(224, 160, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jhyir"]
-atlas = ExtResource("1_sn5cf")
-region = Rect2(0, 192, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_74mp2"]
-atlas = ExtResource("1_sn5cf")
-region = Rect2(32, 192, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_oikmp"]
-atlas = ExtResource("1_sn5cf")
-region = Rect2(64, 192, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_06tpx"]
-atlas = ExtResource("1_sn5cf")
-region = Rect2(96, 192, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6t5aa"]
 atlas = ExtResource("1_sn5cf")
@@ -165,23 +149,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jhyir")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_74mp2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_oikmp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_06tpx")
-}],
-"loop": true,
-"name": &"Hurt",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_6t5aa")
 }, {
 "duration": 1.0,
@@ -274,12 +241,11 @@ shape = SubResource("RectangleShape2D_al0t6")
 [node name="JumpSound" type="AudioStreamPlayer2D" parent="."]
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(2, 2)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_bw01b")
-animation = &"Hurt"
+animation = &"Idle"
 autoplay = "Idle"
 
 [node name="Hitbox" type="Area2D" parent="."]

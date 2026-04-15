@@ -4,11 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://ucg21svl5ugd" path="res://Assets/Sprites/cactus.png" id="1_nbndn"]
 [ext_resource type="Texture2D" uid="uid://ndppi8lhwy8v" path="res://Assets/Sprites/cacatus attack 2-Recovered.png" id="2_owp56"]
 [ext_resource type="Texture2D" uid="uid://cel1dud7j3vgb" path="res://Assets/Sprites/CactusCloud.png" id="2_xsegn"]
-[ext_resource type="Texture2D" uid="uid://xb4cuk5q1fga" path="res://Assets/Sprites/GUI/ProgressBar/healthbarUnder.png" id="3_f85wq"]
 [ext_resource type="Script" uid="uid://chicn01a42rgy" path="res://Scripts/progress_bar.gd" id="3_g1kqk"]
 [ext_resource type="Texture2D" uid="uid://dmbm5kvyt0oa" path="res://Assets/Sprites/cactus regen 1.png" id="3_xsegn"]
-[ext_resource type="Texture2D" uid="uid://dautp4ew4kvyg" path="res://Assets/Sprites/GUI/ProgressBar/healthbarProgress.png" id="4_d3ajq"]
 [ext_resource type="Texture2D" uid="uid://djov78uq5jhmy" path="res://Assets/Sprites/cactus shoot attack.png" id="4_dgakc"]
+[ext_resource type="Texture2D" uid="uid://ljyweb7yxa2u" path="res://Assets/Sprites/GUI/ProgressBar/UnderTestBar.png" id="7_xsegn"]
+[ext_resource type="Texture2D" uid="uid://dfcy2aey1wee7" path="res://Assets/Sprites/GUI/ProgressBar/ProgressTestBar.png" id="8_dgakc"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_11nw8"]
 radius = 16.0
@@ -236,17 +236,16 @@ texture = ExtResource("2_xsegn")
 
 [node name="ProgressBar" type="TextureProgressBar" parent="CanvasLayer"]
 anchors_preset = -1
-anchor_left = 0.95
-anchor_top = 0.05
-anchor_right = 0.95
-anchor_bottom = 0.05
-offset_left = -1120.0
-offset_bottom = 20.0
-grow_horizontal = 0
-scale = Vector2(1, 2)
+anchor_left = 0.55
+anchor_top = 0.02
+anchor_right = 0.98700005
+anchor_bottom = 0.064
+offset_right = 0.47998047
+offset_bottom = 24.239998
+scale = Vector2(1, 0.5)
 value = 100.0
-texture_under = ExtResource("3_f85wq")
-texture_progress = ExtResource("4_d3ajq")
+texture_under = ExtResource("7_xsegn")
+texture_progress = ExtResource("8_dgakc")
 script = ExtResource("3_g1kqk")
 
 [connection signal="area_entered" from="." to="." method="SwordHit"]
