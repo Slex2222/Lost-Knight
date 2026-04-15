@@ -249,7 +249,7 @@ position = Vector2(192, -29)
 [node name="Doors" type="Node2D" parent="."]
 
 [node name="Player" parent="." instance=ExtResource("2_yasym")]
-position = Vector2(-23, 5)
+position = Vector2(-23, -4)
 
 [node name="Tilemap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_kvn32")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://dblnqpydueele"]
+[gd_scene load_steps=5 format=3 uid="uid://cvkjp206f72a5"]
 
 [ext_resource type="Script" uid="uid://domthe4w0whtv" path="res://Scripts/boss_fight_health_system.gd" id="1_grwny"]
 [ext_resource type="Texture2D" uid="uid://db0l41y1pd4yi" path="res://Assets/Sprites/HearthUnder.png" id="2_3qaiq"]
@@ -16,7 +16,7 @@ offset_bottom = 144.0
 scale = Vector2(0.6, 1)
 texture = ExtResource("2_v41jv")
 
-[node name="Heart" type="TextureProgressBar" parent="."]
+[node name="Heart1" type="TextureProgressBar" parent="."]
 anchors_preset = -1
 anchor_left = 0.05
 anchor_top = 0.05

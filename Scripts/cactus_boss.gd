@@ -212,14 +212,15 @@ func HandleMovement(delta):
 			T = 0.0
 			CactusBossFlyState = CactusBossFlyStates.Still
 			ChooseDirection()
+			print(global_position.distance_to(LeftPos))
 
 
 func ChooseDirection():
 	await get_tree().create_timer(2.0).timeout
 
-	if global_position.distance_to(LeftPos) < 1.0:
+	if global_position.distance_to(LeftPos) < 5.0:
 		CactusBossFlyState = CactusBossFlyStates.Right
-	if global_position.distance_to(RightPos) < 1.0:
+	if global_position.distance_to(RightPos) < 5.0:
 		CactusBossFlyState = CactusBossFlyStates.Left
 		
 	CalcFlyVariables()
@@ -320,7 +321,6 @@ func DeleteGreenAttackClouds():
 
 func DamageBoss(body):
 	if body is CharacterBody2D:
-		print("trying to damage")
 		CurrentHealth -= 33.34
 		
 		HandleHealthUpdates()
