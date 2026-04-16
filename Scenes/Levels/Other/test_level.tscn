@@ -1,10 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://clkxh84xdx2up"]
+[gd_scene load_steps=8 format=3 uid="uid://clkxh84xdx2up"]
 
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="1_c0av8"]
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="3_vm7s0"]
 [ext_resource type="PackedScene" uid="uid://cswxdrq0pt1mp" path="res://Scenes/Special Blocks/lava_spikes.tscn" id="3_wplmi"]
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="4_c0av8"]
-[ext_resource type="PackedScene" uid="uid://cvkjp206f72a5" path="res://Scenes/Player/boss_fight_health_system.tscn" id="5_vm7s0"]
 [ext_resource type="PackedScene" uid="uid://bklh35gdwq5tr" path="res://Scenes/Other/background_tutorial.tscn" id="5_wplmi"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wplmi"]
@@ -276,8 +275,7 @@ rotation = -3.1415925
 
 [node name="Player" parent="." instance=ExtResource("4_c0av8")]
 position = Vector2(408, -8)
-
-[node name="BossFightHealthSystem" parent="Player" instance=ExtResource("5_vm7s0")]
+UnlockDash = true
 
 [node name="Tilemap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_vm7s0")

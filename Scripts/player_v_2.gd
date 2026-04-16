@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @export var GodMode: bool = false
 
-
+@export var UnlockDash: bool = false
 
 const SPEED = 105
 const JUMP_VELOCITY = -330.0
@@ -52,8 +52,9 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		CanJump = true
 		WasOnFloor = true
+		GameState.CanDash = true
 	
-	if CanJump == false and Input.is_action_just_pressed("Dash") and GameState.CanDash:
+	if CanJump == false and Input.is_action_just_pressed("Dash") and GameState.CanDash and UnlockDash:
 		PLayerState = PLayerStates.Dashing
 		Dash()
 		
@@ -123,7 +124,6 @@ func Dash():
 	collision_shape_2d.scale.y = 0.5
 	
 	if GodMode == false:
-		dash_cooldown_timer.start()
 		GameState.CanDash = false
 	
 
@@ -133,9 +133,6 @@ func DashAnimationFinished():
 		collision_shape_2d.position.y = 1.5
 		collision_shape_2d.scale.y = 1.0
 
-
-func DashCooldownTimeout() -> void:
-	GameState.CanDash = true
 
 func take_screenshot():
 	print("trying to make screenshot")
