@@ -241,6 +241,7 @@ shape = SubResource("RectangleShape2D_al0t6")
 [node name="JumpSound" type="AudioStreamPlayer2D" parent="."]
 
 [node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -1)
