@@ -1,8 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://clkxh84xdx2up"]
+[gd_scene load_steps=7 format=3 uid="uid://clkxh84xdx2up"]
 
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="1_c0av8"]
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="3_vm7s0"]
-[ext_resource type="PackedScene" uid="uid://cswxdrq0pt1mp" path="res://Scenes/Special Blocks/lava_spikes.tscn" id="3_wplmi"]
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="4_c0av8"]
 [ext_resource type="PackedScene" uid="uid://bklh35gdwq5tr" path="res://Scenes/Other/background_tutorial.tscn" id="5_wplmi"]
 
@@ -241,34 +240,6 @@ position = Vector2(24, 264)
 
 [node name="Nether Spikes" type="Node2D" parent="Special Blocks"]
 
-[node name="LavaSpikes" parent="Special Blocks/Nether Spikes" instance=ExtResource("3_wplmi")]
-position = Vector2(344, -24)
-
-[node name="LavaSpikes2" parent="Special Blocks/Nether Spikes" instance=ExtResource("3_wplmi")]
-position = Vector2(360, -24)
-
-[node name="LavaSpikes3" parent="Special Blocks/Nether Spikes" instance=ExtResource("3_wplmi")]
-position = Vector2(376, -24)
-
-[node name="LavaSpikes4" parent="Special Blocks/Nether Spikes" instance=ExtResource("3_wplmi")]
-position = Vector2(328, -24)
-
-[node name="LavaSpikes5" parent="Special Blocks/Nether Spikes" instance=ExtResource("3_wplmi")]
-position = Vector2(328, -56)
-rotation = 3.1415927
-
-[node name="LavaSpikes6" parent="Special Blocks/Nether Spikes" instance=ExtResource("3_wplmi")]
-position = Vector2(344, -56)
-rotation = -3.1415925
-
-[node name="LavaSpikes7" parent="Special Blocks/Nether Spikes" instance=ExtResource("3_wplmi")]
-position = Vector2(360, -56)
-rotation = 3.1415927
-
-[node name="LavaSpikes8" parent="Special Blocks/Nether Spikes" instance=ExtResource("3_wplmi")]
-position = Vector2(376, -56)
-rotation = -3.1415925
-
 [node name="Doors" type="Node2D" parent="."]
 
 [node name="Enemies" type="Node2D" parent="."]
@@ -282,5 +253,5 @@ tile_set = SubResource("TileSet_vm7s0")
 format = 2
 layer_0/name = "Frontground"
 layer_0/z_index = 1
-layer_0/tile_data = PackedInt32Array(19, 589824, 0, 18, 589824, 0, 17, 589824, 0, 16, 589824, 0, 15, 589824, 0, 14, 589824, 0, 13, 589824, 0, 12, 589824, 0, 11, 589824, 0, 10, 589824, 0, 9, 589824, 0, 8, 589824, 0, 7, 589824, 0, 6, 589824, 0, 5, 589824, 0, 4, 589824, 0, 20, 589824, 0, 21, 589824, 0, 22, 589824, 0, 23, 589824, 0, 24, 589824, 0, 25, 589824, 0, 26, 589824, 0, 27, 589824, 0, 28, 589824, 0, 29, 589824, 0, 30, 589824, 0, 31, 589824, 0, 32, 589824, 0, 33, 589824, 0, 34, 589824, 0, 35, 589824, 0, 36, 589824, 0, 37, 589824, 0, 38, 589824, 0, -131053, 589824, 1, -65517, 589824, 1, -65516, 589824, 1, -65515, 589824, 1, -65514, 589824, 1, -65513, 589824, 1, -327660, 589824, 1, -327659, 589824, 1, -327658, 589824, 1, -327657, 589824, 1)
+layer_0/tile_data = PackedInt32Array(19, 589824, 0, 18, 589824, 0, 17, 589824, 0, 16, 589824, 0, 15, 589824, 0, 14, 589824, 0, 13, 589824, 0, 12, 589824, 0, 11, 589824, 0, 10, 589824, 0, 9, 589824, 0, 8, 589824, 0, 7, 589824, 0, 6, 589824, 0, 5, 589824, 0, 4, 589824, 0, 20, 589824, 0, 21, 589824, 0, 22, 589824, 0, 23, 589824, 0, 24, 589824, 0, 25, 589824, 0, 26, 589824, 0, 27, 589824, 0, 28, 589824, 0, 29, 589824, 0, 30, 589824, 0, 31, 589824, 0, 32, 589824, 0, 33, 589824, 0, 34, 589824, 0, 35, 589824, 0, 36, 589824, 0, 37, 589824, 0, 38, 589824, 0, -393198, 0, 0, -327662, 0, 0, -262126, 0, 0, -196590, 0, 0, -131054, 0, 0, -458734, 0, 0, -524270, 0, 0, -589806, 0, 0, -655342, 0, 0, -720878, 0, 0, -720877, 0, 0, -786413, 0, 0, -851949, 0, 0, -917485, 0, 0, -983021, 0, 0, -1048557, 0, 0)
 layer_1/name = "Background"

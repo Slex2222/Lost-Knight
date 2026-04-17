@@ -145,7 +145,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"Dash",
-"speed": 20.0
+"speed": 30.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -247,7 +247,7 @@ position_smoothing_speed = 2.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_bw01b")
-animation = &"Idle"
+animation = &"Dash"
 autoplay = "Idle"
 
 [node name="Hitbox" type="Area2D" parent="."]

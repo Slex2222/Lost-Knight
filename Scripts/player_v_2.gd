@@ -7,11 +7,14 @@ extends CharacterBody2D
 const SPEED = 105
 const JUMP_VELOCITY = -330.0
 
-var DashSpeed = 220
+const WallJumpVelocityY = -430
+const WallJumpVelocityX = 200
+
+var DashSpeed = 350
 var DashDirection := Vector2(0 , 0)  
 
-const NormalAcceleration = 500
-const NormalFriction = 1000
+const NormalAcceleration = 1000
+const NormalFriction = 500
 
 const IceAccelaration = 100
 const IceFriction = 20
@@ -42,8 +45,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
-	if not is_on_floor() and PLayerState != PLayerStates.Dashing:
-		velocity += get_gravity() * delta
+	if not is_on_floor() and PLayerState != PLayerStates.Dashing and not is_on_wall():
+		velocity += get_gravity() * delta 
 		animated_sprite.play("Jump")
 		if WasOnFloor:
 			cayotte_timer.start()
@@ -54,14 +57,25 @@ func _physics_process(delta: float) -> void:
 		WasOnFloor = true
 		GameState.CanDash = true
 	
-	if CanJump == false and Input.is_action_just_pressed("Dash") and GameState.CanDash and UnlockDash:
+	if is_on_wall():
+		velocity.y = 0
+		
+		CanJump = true
+		WasOnFloor = true
+	
+	if Input.is_action_just_pressed("Dash") and GameState.CanDash and UnlockDash:
 		PLayerState = PLayerStates.Dashing
 		Dash()
 		
-	if CanJump:
+	if CanJump and not is_on_wall():
 		# Handle jump.
 		if Input.is_action_just_pressed("Jump"):
 			velocity.y = JUMP_VELOCITY
+			jump_sound.play()
+			CanJump = false
+	elif CanJump and is_on_wall():
+		if Input.is_action_just_pressed("Jump"):
+			velocity = Vector2(WallJumpVelocityX, WallJumpVelocityY)
 			jump_sound.play()
 			CanJump = false
 
@@ -87,14 +101,14 @@ func Walk(Speed, Friction, Acceleration, Delta):
 		if GameState.FloorType == 1:
 			velocity.x = move_toward(velocity.x, direction * Speed, Acceleration * Delta)
 		elif GameState.FloorType == 0:
-			velocity.x = direction * Speed
+			velocity.x = Speed * direction 
 		# switch player back
 		animated_sprite.flip_h = false
 	elif direction == -1:
 		if GameState.FloorType == 1:
 			velocity.x = move_toward(velocity.x, direction * Speed, Acceleration * Delta)
 		elif GameState.FloorType == 0:
-			velocity.x = direction * Speed
+			velocity.x = Speed * direction 
 		animated_sprite.flip_h = true
 	else:
 		velocity.x = move_toward(velocity.x, 0, Friction * Delta)
@@ -125,7 +139,8 @@ func Dash():
 	
 	if GodMode == false:
 		GameState.CanDash = false
-	
+
+
 
 func DashAnimationFinished():
 	if animated_sprite.animation == "Dash":
@@ -135,7 +150,6 @@ func DashAnimationFinished():
 
 
 func take_screenshot():
-	print("trying to make screenshot")
 	await get_tree().process_frame
 	var capture = get_viewport().get_texture().get_image()
 	capture.save_png("user://screenshot.png")
