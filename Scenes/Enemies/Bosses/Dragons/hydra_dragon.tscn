@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://cf2m656lpos73"]
+
+[node name="HydraDragon" type="CharacterBody2D"]

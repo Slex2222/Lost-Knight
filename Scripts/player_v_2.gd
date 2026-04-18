@@ -4,17 +4,16 @@ extends CharacterBody2D
 @export var UnlockDash: bool = false
 @export var UnlockWallJump: bool = false
 
-
 const SPEED = 105
 const JUMP_VELOCITY = -330.0
 
-const WallJumpVelocityY = -330
-const WallJumpVelocityX = 100
+const WallJumpVelocity = -330
+const WallPushBack = 200
 
 var DashSpeed = 350
 var DashDirection := Vector2(0 , 0)  
 
-const NormalAcceleration = 1000
+const NormalAcceleration = 2000
 const NormalFriction = 1000
 
 const IceAccelaration = 100
@@ -38,8 +37,6 @@ enum PLayerStates {
 
 var PLayerState = PLayerStates.Walking
 
-
-
 func _ready() -> void:
 	if GameState.LatestCheckPointPos != null:
 		global_position = GameState.LatestCheckPointPos
@@ -49,7 +46,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor() and PLayerState != PLayerStates.Dashing and not is_on_wall():
-		velocity += get_gravity() * delta 
+		velocity += get_gravity() * delta
 		animated_sprite.play("Jump")
 		if WasOnFloor:
 			cayotte_timer.start()
@@ -59,33 +56,23 @@ func _physics_process(delta: float) -> void:
 		CanJump = true
 		WasOnFloor = true
 		GameState.CanDash = true
-	if UnlockWallJump:
-		if is_on_wall():
-			velocity.y = 0
-			
-			CanJump = true
-			WasOnFloor = true
+	
+	if is_on_wall():
+		if velocity.y < 0:
+			velocity += get_gravity() * delta 
+		else:
+			velocity += get_gravity() * delta * 0.1
+		CanJump = true
 	
 	if Input.is_action_just_pressed("Dash") and GameState.CanDash and UnlockDash:
 		PLayerState = PLayerStates.Dashing
 		Dash()
 	
-	
-	if CanJump and not is_on_wall():
+	# if is on ground or cayotte time 
+	if CanJump:
 		# Handle jump.
 		if Input.is_action_just_pressed("Jump"):
-			velocity.y = JUMP_VELOCITY
-			jump_sound.play()
-			CanJump = false
-
-	if UnlockWallJump:
-		if CanJump and is_on_wall():
-			# see if wall is on the left or the right
-			var normal = get_wall_normal()
-			if Input.is_action_just_pressed("Jump"):
-				velocity = Vector2(WallJumpVelocityX * normal.x, WallJumpVelocityY)
-				jump_sound.play()
-				CanJump = false
+			Jump()
 
 	if PLayerState != PLayerStates.Dashing:
 		# check if floortype is normal block and apply normal physics
@@ -109,14 +96,14 @@ func Walk(Speed, Friction, Acceleration, Delta):
 		if GameState.FloorType == 1:
 			velocity.x = move_toward(velocity.x, direction * Speed, Acceleration * Delta)
 		elif GameState.FloorType == 0:
-			velocity.x = Speed * direction 
+			velocity.x = move_toward(velocity.x, direction * Speed, Acceleration * Delta)
 		# switch player back
 		animated_sprite.flip_h = false
 	elif direction == -1:
 		if GameState.FloorType == 1:
 			velocity.x = move_toward(velocity.x, direction * Speed, Acceleration * Delta)
 		elif GameState.FloorType == 0:
-			velocity.x = Speed * direction 
+			velocity.x = move_toward(velocity.x, direction * Speed, Acceleration * Delta)
 		animated_sprite.flip_h = true
 	else:
 		velocity.x = move_toward(velocity.x, 0, Friction * Delta)
@@ -148,7 +135,16 @@ func Dash():
 	if GodMode == false:
 		GameState.CanDash = false
 
-
+func Jump():
+	if not is_on_wall():
+		velocity.y = JUMP_VELOCITY
+		jump_sound.play()
+		CanJump = false
+	
+	elif is_on_wall() and UnlockWallJump:
+		var wall_dir = get_wall_normal().x
+		velocity.y = JUMP_VELOCITY
+		velocity.x = wall_dir * WallPushBack
 
 func DashAnimationFinished():
 	if animated_sprite.animation == "Dash":
@@ -158,6 +154,7 @@ func DashAnimationFinished():
 
 
 func take_screenshot():
+	print("trying to make screenshot")
 	await get_tree().process_frame
 	var capture = get_viewport().get_texture().get_image()
 	capture.save_png("user://screenshot.png")
