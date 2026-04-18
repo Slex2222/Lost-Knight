@@ -1,20 +1,21 @@
 extends CharacterBody2D
 
 @export var GodMode: bool = false
-
 @export var UnlockDash: bool = false
+@export var UnlockWallJump: bool = false
+
 
 const SPEED = 105
 const JUMP_VELOCITY = -330.0
 
-const WallJumpVelocityY = -430
-const WallJumpVelocityX = 200
+const WallJumpVelocityY = -330
+const WallJumpVelocityX = 100
 
 var DashSpeed = 350
 var DashDirection := Vector2(0 , 0)  
 
 const NormalAcceleration = 1000
-const NormalFriction = 500
+const NormalFriction = 1000
 
 const IceAccelaration = 100
 const IceFriction = 20
@@ -23,7 +24,7 @@ const IceFriction = 20
 @onready var jump_sound: AudioStreamPlayer2D = $JumpSound
 @onready var cayotte_timer: Timer = $CayotteTimer
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
-@onready var dash_cooldown_timer: Timer = $DashCooldownTimer
+
 
 var platform_velocity := Vector2.ZERO
 
@@ -36,6 +37,8 @@ enum PLayerStates {
 }
 
 var PLayerState = PLayerStates.Walking
+
+
 
 func _ready() -> void:
 	if GameState.LatestCheckPointPos != null:
@@ -56,28 +59,33 @@ func _physics_process(delta: float) -> void:
 		CanJump = true
 		WasOnFloor = true
 		GameState.CanDash = true
-	
-	if is_on_wall():
-		velocity.y = 0
-		
-		CanJump = true
-		WasOnFloor = true
+	if UnlockWallJump:
+		if is_on_wall():
+			velocity.y = 0
+			
+			CanJump = true
+			WasOnFloor = true
 	
 	if Input.is_action_just_pressed("Dash") and GameState.CanDash and UnlockDash:
 		PLayerState = PLayerStates.Dashing
 		Dash()
-		
+	
+	
 	if CanJump and not is_on_wall():
 		# Handle jump.
 		if Input.is_action_just_pressed("Jump"):
 			velocity.y = JUMP_VELOCITY
 			jump_sound.play()
 			CanJump = false
-	elif CanJump and is_on_wall():
-		if Input.is_action_just_pressed("Jump"):
-			velocity = Vector2(WallJumpVelocityX, WallJumpVelocityY)
-			jump_sound.play()
-			CanJump = false
+
+	if UnlockWallJump:
+		if CanJump and is_on_wall():
+			# see if wall is on the left or the right
+			var normal = get_wall_normal()
+			if Input.is_action_just_pressed("Jump"):
+				velocity = Vector2(WallJumpVelocityX * normal.x, WallJumpVelocityY)
+				jump_sound.play()
+				CanJump = false
 
 	if PLayerState != PLayerStates.Dashing:
 		# check if floortype is normal block and apply normal physics
