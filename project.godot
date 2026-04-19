@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Lost Knight"
-run/main_scene="uid://idmst5pono0r"
+run/main_scene="uid://dudh0vdxv58vb"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -35,8 +35,8 @@ directories/dch_directory={
 "Priest": "res://Dialog/Characters/Priest.dch"
 }
 directories/dtl_directory={
-"Interact": "res://Dialog/Timelines/Interact.dtl",
-"Priest": "res://Dialog/Timelines/Priest.dtl"
+"CactusBossTurorial": "res://Dialog/Timelines/PriestCactusBoss.dtl",
+"Priest": "res://Dialog/Timelines/PriestTutorial.dtl"
 }
 layout/style_directory={}
 glossary/default_case_sensitive=true

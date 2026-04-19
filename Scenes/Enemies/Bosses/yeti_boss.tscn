@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3 uid="uid://ckjxr57cf8ha"]
+
+[ext_resource type="Texture2D" uid="uid://cmei8s2gnhlny" path="res://Assets/Sprites/Yeti.png" id="1_a4fye"]
+[ext_resource type="Script" uid="uid://brv7q84stgnu8" path="res://Scripts/yeti_boss.gd" id="1_draab"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_draab"]
+atlas = ExtResource("1_a4fye")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3p1pu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_draab")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dr712"]
+size = Vector2(32, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhimp"]
+size = Vector2(34, 51)
+
+[node name="YetiBoss" type="CharacterBody2D"]
+script = ExtResource("1_draab")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_3p1pu")
+
+[node name="HurtBox" type="CollisionShape2D" parent="."]
+position = Vector2(1, 7)
+shape = SubResource("RectangleShape2D_dr712")
+
+[node name="HitBox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(1, 6.5)
+shape = SubResource("RectangleShape2D_bhimp")
+
+[connection signal="body_entered" from="HitBox" to="." method="PlayerEntered"]

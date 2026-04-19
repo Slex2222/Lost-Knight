@@ -35,7 +35,7 @@ func CheckIfIceWorldIsUnlocked():
 
 
 func Level1Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lv1Frostyforest.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lv1Frostycrevasses.tscn")
 	GameState.current_level = [2, 1]
 	GameState.LatestCheckPointPos = null
 

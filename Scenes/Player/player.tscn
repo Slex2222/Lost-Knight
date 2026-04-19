@@ -229,7 +229,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a3d8c"]
 size = Vector2(10, 16)
 
-[node name="PlayerV2" type="CharacterBody2D"]
+[node name="PlayerV2" type="CharacterBody2D" groups=["Player"]]
 z_index = 5
 collision_mask = 11
 script = ExtResource("1_bw01b")

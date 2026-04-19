@@ -44,20 +44,29 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor() and PLayerState != PLayerStates.Dashing and not is_on_wall():
-		velocity += get_gravity() * delta
-		animated_sprite.play("Jump")
-		if WasOnFloor:
-			cayotte_timer.start()
-		WasOnFloor = false
-	
+	if not UnlockWallJump:
+		# Add the gravity.
+		if not is_on_floor() and PLayerState != PLayerStates.Dashing:
+			velocity += get_gravity() * delta
+			animated_sprite.play("Jump")
+			if WasOnFloor:
+				cayotte_timer.start()
+			WasOnFloor = false
+	else: 
+		if not is_on_floor() and PLayerState != PLayerStates.Dashing and not is_on_wall():
+			velocity += get_gravity() * delta
+			animated_sprite.play("Jump")
+			if WasOnFloor:
+				cayotte_timer.start()
+			WasOnFloor = false
+
 	if is_on_floor():
 		CanJump = true
 		WasOnFloor = true
 		GameState.CanDash = true
 	
-	if is_on_wall():
+	
+	if is_on_wall() and UnlockWallJump:
 		if velocity.y < 0:
 			velocity += get_gravity() * delta 
 		else:
@@ -136,7 +145,7 @@ func Dash():
 		GameState.CanDash = false
 
 func Jump():
-	if not is_on_wall():
+	if not is_on_wall_only():
 		velocity.y = JUMP_VELOCITY
 		jump_sound.play()
 		CanJump = false

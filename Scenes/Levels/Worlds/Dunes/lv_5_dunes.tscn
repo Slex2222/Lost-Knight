@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://ctaf3td4qvv6x"]
+[gd_scene load_steps=15 format=3 uid="uid://ctaf3td4qvv6x"]
 
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="1_rwbov"]
 [ext_resource type="PackedScene" uid="uid://bmfne6f06pieo" path="res://Scenes/Special Blocks/cloud.tscn" id="2_3nupb"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="7_iuetg"]
 [ext_resource type="PackedScene" uid="uid://bberqa4u1feaa" path="res://Scenes/Doors/dunes_door.tscn" id="8_0x4ys"]
 [ext_resource type="PackedScene" uid="uid://bcqybx6vme4kq" path="res://Scenes/Special Blocks/check_point.tscn" id="9_1dd7b"]
+[ext_resource type="PackedScene" uid="uid://cxa7mhhn1glb8" path="res://Scenes/Npc's/npc_priest.tscn" id="10_3nupb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kboyv"]
 texture = ExtResource("6_lfgua")
@@ -302,6 +303,10 @@ position = Vector2(282, -48)
 
 [node name="Doors" type="Node2D" parent="."]
 
+[node name="DunesDoor" parent="Doors" instance=ExtResource("8_0x4ys")]
+position = Vector2(583, 136)
+current_level = 5
+
 [node name="Player" parent="." instance=ExtResource("4_37xy0")]
 position = Vector2(-7, 19)
 
@@ -325,9 +330,10 @@ layer_1/name = "Background"
 [node name="CheckPoints" type="Node2D" parent="."]
 position = Vector2(20, -27)
 
-[node name="DunesDoor" parent="." instance=ExtResource("8_0x4ys")]
-position = Vector2(571, 135)
-current_level = 5
+[node name="CheckPoint" parent="CheckPoints" instance=ExtResource("9_1dd7b")]
+position = Vector2(212, -228)
 
-[node name="CheckPoint" parent="." instance=ExtResource("9_1dd7b")]
-position = Vector2(232, -255)
+[node name="Npc Priest" parent="." instance=ExtResource("10_3nupb")]
+position = Vector2(537, 145)
+Tutorial = false
+Cactusboss = true
