@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://7msmf62rvldj"]
+
+[ext_resource type="Script" uid="uid://djhc0ik64514l" path="res://Scenes/Enemies/Simple Enemies/flipping_penquin.gd" id="1_7olju"]
+[ext_resource type="Texture2D" uid="uid://vp3ns80xwa30" path="res://Assets/Sprites/PenquinGoingDown.png" id="2_iulc5"]
+[ext_resource type="Texture2D" uid="uid://bjqi1hb8pbr6e" path="res://Assets/Sprites/PenquinGettingUp.png" id="3_3wb8h"]
+[ext_resource type="Texture2D" uid="uid://1ey11q4hrfhe" path="res://Assets/Sprites/PenquinSliding.png" id="4_l23nd"]
+[ext_resource type="Texture2D" uid="uid://oiqtmpyybl2" path="res://Assets/Sprites/PenquinWalking.png" id="5_d8n43"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wssnu"]
+atlas = ExtResource("2_iulc5")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wis6u"]
+atlas = ExtResource("2_iulc5")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6rfx"]
+atlas = ExtResource("2_iulc5")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nll8u"]
+atlas = ExtResource("2_iulc5")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qehcp"]
+atlas = ExtResource("2_iulc5")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kjvah"]
+atlas = ExtResource("2_iulc5")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2cg1e"]
+atlas = ExtResource("2_iulc5")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5i23"]
+atlas = ExtResource("3_3wb8h")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7th5g"]
+atlas = ExtResource("3_3wb8h")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xqqji"]
+atlas = ExtResource("3_3wb8h")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_narox"]
+atlas = ExtResource("3_3wb8h")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b301d"]
+atlas = ExtResource("3_3wb8h")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x113o"]
+atlas = ExtResource("3_3wb8h")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hr4t8"]
+atlas = ExtResource("3_3wb8h")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qljg"]
+atlas = ExtResource("4_l23nd")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssed8"]
+atlas = ExtResource("5_d8n43")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4qpa2"]
+atlas = ExtResource("5_d8n43")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uuyrf"]
+atlas = ExtResource("5_d8n43")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0vmy"]
+atlas = ExtResource("5_d8n43")
+region = Rect2(48, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gjcn8"]
+atlas = ExtResource("5_d8n43")
+region = Rect2(64, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ej818"]
+atlas = ExtResource("5_d8n43")
+region = Rect2(80, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6ixn7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wssnu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wis6u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j6rfx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nll8u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qehcp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kjvah")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2cg1e")
+}],
+"loop": false,
+"name": &"GoDown",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y5i23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7th5g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xqqji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_narox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b301d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x113o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hr4t8")
+}],
+"loop": false,
+"name": &"GoUp",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7qljg")
+}],
+"loop": false,
+"name": &"Sliding",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ssed8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4qpa2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uuyrf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0vmy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gjcn8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ej818")
+}],
+"loop": true,
+"name": &"Walking",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rbvcc"]
+size = Vector2(15, 24)
+
+[node name="FlippingPenquin" type="Area2D" unique_id=536644979]
+script = ExtResource("1_7olju")
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=1305324110]
+position = Vector2(2, -4)
+target_position = Vector2(6, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=496962373]
+position = Vector2(2, -4)
+target_position = Vector2(-6, 0)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1387397989]
+position = Vector2(1, -16)
+sprite_frames = SubResource("SpriteFrames_6ixn7")
+animation = &"Walking"
+autoplay = "Walking"
+flip_h = true
+
+[node name="HitboxPenquinBody" type="CollisionShape2D" parent="." unique_id=957153549]
+position = Vector2(1.5, -12)
+shape = SubResource("RectangleShape2D_rbvcc")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

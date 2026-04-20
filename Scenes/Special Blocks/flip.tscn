@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c4uxgl6ds2en6"]
+
+[ext_resource type="Script" uid="uid://3srjmiuqn4nw" path="res://Scenes/Special Blocks/flip.gd" id="1_geo2a"]
+[ext_resource type="Texture2D" uid="uid://ch5kjum0fxnb7" path="res://Assets/Sprites/FlipMap.png" id="2_48dr7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ctr4i"]
+radius = 6.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekowc"]
+atlas = ExtResource("2_48dr7")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gilpr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekowc")
+}],
+"loop": true,
+"name": &"FlipMap",
+"speed": 5.0
+}]
+
+[node name="Flip" type="Area2D" unique_id=1717042825]
+script = ExtResource("1_geo2a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=332840264]
+shape = SubResource("CircleShape2D_ctr4i")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1288739468]
+sprite_frames = SubResource("SpriteFrames_gilpr")
+animation = &"FlipMap"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
