@@ -29,6 +29,7 @@ var platform_velocity := Vector2.ZERO
 
 var CanJump: bool = false
 var WasOnFloor: bool = true
+var WasOnWall: bool  = false
 
 enum PLayerStates {
 	Walking,
@@ -56,9 +57,10 @@ func _physics_process(delta: float) -> void:
 		if not is_on_floor() and PLayerState != PLayerStates.Dashing and not is_on_wall():
 			velocity += get_gravity() * delta
 			animated_sprite.play("Jump")
-			if WasOnFloor:
+			if WasOnFloor or WasOnWall:
 				cayotte_timer.start()
 			WasOnFloor = false
+			WasOnWall = false
 
 	if is_on_floor():
 		CanJump = true
@@ -72,6 +74,8 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity += get_gravity() * delta * 0.1
 		CanJump = true
+		WasOnWall = true
+
 	
 	if Input.is_action_just_pressed("Dash") and GameState.CanDash and UnlockDash:
 		PLayerState = PLayerStates.Dashing
