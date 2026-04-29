@@ -1,0 +1,159 @@
+[gd_scene load_steps=22 format=3 uid="uid://em68nu5bd636"]
+
+[ext_resource type="Script" uid="uid://8frvi3myiaf2" path="res://Scripts/snow_man.gd" id="1_vifc1"]
+[ext_resource type="Texture2D" uid="uid://dvsr5e7hl2j1b" path="res://Assets/Sprites/SnowMan/SnowMan-sheet-Regrowing.png" id="1_wtp50"]
+[ext_resource type="Texture2D" uid="uid://ckibkiw8jukoj" path="res://Assets/Sprites/SnowMan/SnowMan-sheet-Shooting.png" id="2_vifc1"]
+[ext_resource type="Texture2D" uid="uid://cs1dhc8c1fnkq" path="res://Assets/Sprites/SnowMan/SnowMan-sheet-Walking.png" id="3_qabu0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iequ3"]
+atlas = ExtResource("1_wtp50")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ykvf8"]
+atlas = ExtResource("1_wtp50")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u6mgh"]
+atlas = ExtResource("1_wtp50")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ngext"]
+atlas = ExtResource("1_wtp50")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_48ea4"]
+atlas = ExtResource("1_wtp50")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grwm1"]
+atlas = ExtResource("2_vifc1")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qkjbt"]
+atlas = ExtResource("2_vifc1")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4wqf1"]
+atlas = ExtResource("2_vifc1")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncdla"]
+atlas = ExtResource("2_vifc1")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2ped"]
+atlas = ExtResource("2_vifc1")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctv0e"]
+atlas = ExtResource("3_qabu0")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0unf1"]
+atlas = ExtResource("3_qabu0")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwd8a"]
+atlas = ExtResource("3_qabu0")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kihwr"]
+atlas = ExtResource("3_qabu0")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cylco"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iequ3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ykvf8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u6mgh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ngext")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_48ea4")
+}],
+"loop": false,
+"name": &"Regrowing",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_grwm1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qkjbt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4wqf1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ncdla")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2ped")
+}],
+"loop": false,
+"name": &"Shooting",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ctv0e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0unf1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwd8a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kihwr")
+}],
+"loop": true,
+"name": &"Walking",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qabu0"]
+size = Vector2(13, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vifc1"]
+size = Vector2(456, 69.5)
+
+[node name="SnowMan" type="Area2D"]
+script = ExtResource("1_vifc1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-1, 6)
+sprite_frames = SubResource("SpriteFrames_cylco")
+animation = &"Walking"
+autoplay = "Walking"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_qabu0")
+
+[node name="DetectionBox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionBox"]
+position = Vector2(0, -12.25)
+shape = SubResource("RectangleShape2D_vifc1")
+
+[node name="Left" type="RayCast2D" parent="."]
+position = Vector2(-10, 13)
+target_position = Vector2(0, 14)
+
+[node name="Right" type="RayCast2D" parent="."]
+position = Vector2(9, 13)
+target_position = Vector2(0, 14)
+
+[connection signal="body_entered" from="." to="." method="BodyEntered"]
+[connection signal="body_entered" from="DetectionBox" to="." method="DetectionBoxEntered"]
+[connection signal="body_exited" from="DetectionBox" to="." method="DetectionBoxLeft"]

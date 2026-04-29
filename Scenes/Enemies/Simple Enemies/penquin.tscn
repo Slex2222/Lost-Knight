@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dj4lw8o3nmwqh"]
+[gd_scene load_steps=0 format=3 uid="uid://dj4lw8o3nmwqh"]
 
 [ext_resource type="Script" uid="uid://dnlkj44lrjyo" path="res://penquin.gd" id="1_ssed8"]
 [ext_resource type="Texture2D" uid="uid://bjqi1hb8pbr6e" path="res://Assets/Sprites/PenquinGettingUp.png" id="2_4qpa2"]

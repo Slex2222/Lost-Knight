@@ -19,25 +19,27 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dr712"]
-size = Vector2(32, 50)
+size = Vector2(32, 41)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhimp"]
-size = Vector2(34, 51)
+size = Vector2(34, 53.907837)
 
-[node name="YetiBoss" type="CharacterBody2D"]
+[node name="YetiBoss" type="CharacterBody2D" groups=["Yeti"]]
 script = ExtResource("1_draab")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_3p1pu")
 
 [node name="HurtBox" type="CollisionShape2D" parent="."]
-position = Vector2(1, 7)
+position = Vector2(1, 11.5)
 shape = SubResource("RectangleShape2D_dr712")
 
 [node name="HitBox" type="Area2D" parent="."]
+scale = Vector2(1, 0.8139398)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
-position = Vector2(1, 6.5)
+position = Vector2(0.9999999, 11.132438)
+scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_bhimp")
 
 [connection signal="body_entered" from="HitBox" to="." method="PlayerEntered"]

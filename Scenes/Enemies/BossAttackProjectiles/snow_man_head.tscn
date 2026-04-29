@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://bwlasc6d5fd84"]
+
+[ext_resource type="Script" uid="uid://rf1komdd3ijk" path="res://Scripts/snow_man_head.gd" id="1_3e5kw"]
+[ext_resource type="Texture2D" uid="uid://1fx427ih1lhn" path="res://Assets/Sprites/SnowMan/SnowManHead.png" id="2_p8rpk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_45dxm"]
+radius = 7.0
+
+[node name="SnowManHead" type="Area2D"]
+script = ExtResource("1_3e5kw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 0)
+shape = SubResource("CircleShape2D_45dxm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_p8rpk")
+
+[connection signal="body_entered" from="." to="." method="BodyEntered"]

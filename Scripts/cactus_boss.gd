@@ -159,7 +159,7 @@ func SelectTiles():
 	SpawnablesTilesWorldPos.shuffle()
 	
 	# calc half of total size of tiles
-	var HalfCount = SpawnablesTilesWorldPos.size() / 4.0 * 2.5 # get 3/4 of all blocks
+	var HalfCount = SpawnablesTilesWorldPos.size() / 4.0 * 2.5 # get 5/8 of all blocks
 	
 	SelectedTiles = SpawnablesTilesWorldPos.slice(0, HalfCount)
 

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bqmofso74r0cg"]
+[gd_scene load_steps=0 format=3 uid="uid://bqmofso74r0cg"]
 
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="1_rmrxs"]
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="2_0fpes"]
