@@ -3,7 +3,57 @@ extends CharacterBody2D
 @export var Speed: int = 70
 @export var ChargeSpeed: int = 200
 
+@export var StunTime: float = 1.5 # in secs
+
+var SearchingForNewAttack := true
+
+var attacks = [
+	{
+		"Name": "Chase",
+		"Weight": 700,
+		"MinRange": 0,
+		"MaxRange": 9999,
+		"Cooldown": 0,
+		"CooldownCompleted": true
+	},
+	{
+		"Name": "Charge",
+		"Weight": 15,
+		"MinRange": 160,
+		"MaxRange": 9999,
+		"Cooldown": 8,
+		"CooldownCompleted": true
+	},
+	{
+		"Name": "IcicleThrow",
+		"Weight": 120,
+		"MinRange": 160,
+		"MaxRange": 999,
+		"Cooldown": 1.5,
+		"CooldownCompleted": true
+	},
+	{
+		"Name": "Jump",
+		"Weight":90,
+		"MinRange": 128,
+		"MaxRange": 256,
+		"Cooldown": 3,
+		"CooldownCompleted": true
+	},
+	{
+		"Name": "GroundSlam",
+		"Weight": 75,
+		"MinRange": 128,
+		"MaxRange": 512,
+		"Cooldown": 2,
+		"CooldownCompleted": true
+	}
+]
+
+var ValidAttacks: Array = []
+
 enum YetiBossStates {
+	Idle,
 	Chasing,
 	Stunned,
 	Charging,
@@ -25,6 +75,7 @@ var JumpT: float = 0.0
 
 
 @onready var player: CharacterBody2D = $"../../Player"
+@onready var PlayerCam: Camera2D = $"../../Player/Camera2D"
 
 
 var chaseDirX: int = 1
@@ -33,30 +84,41 @@ var WaitingForSwitch: bool = false
 
 var GroundSlamDirX: int
 
+var ChargeDirX: int
+
 func _ready() -> void:
-	StartJump()
 	CheckIfWasRight()
+	CheckChargeDir()
 
 
 func _process(delta: float) -> void:
+	GetValidAttacks()
+
 	if not YetiBossState == YetiBossStates.Jump:
 		velocity = get_gravity() * delta
-	
+
 	match YetiBossState:
+		YetiBossStates.Idle:
+			pass # makes it do nothing this is used for te stun
 		YetiBossStates.Chasing: 
 			SwitchChaseDir()
 			Chase()
 		YetiBossStates.Stunned:
-			pass
+			Stun()
 		YetiBossStates.Charging:
-			pass
+			Charge() # CheckChargeDir() call it where YetiBossState = YetiBossStates.Charging is set
+			CheckIfHitWall()
 		YetiBossStates.Jump:
 			Jump(delta)
 		YetiBossStates.IceThrow:
 			IceThrow()
 		YetiBossStates.GroundSlam:
 			GroundSlam()
+			
 	move_and_slide()
+
+	ChooseAttack()
+
 
 func CheckIfWasRight():
 	WasRightOfPlayer = global_position.x > player.global_position.x
@@ -79,7 +141,42 @@ func Chase():
 	velocity.x = Speed * chaseDirX
 
 
+
+
+func Stun():
+	YetiBossState = YetiBossStates.Idle
+	
+	await get_tree().create_timer(StunTime).timeout
+	
+	YetiBossState = YetiBossStates.Chasing
+
+func Charge():
+	velocity.x = ChargeSpeed * chaseDirX
+
+func CheckIfHitWall():
+	if is_on_wall():
+		YetiBossState = YetiBossStates.Stunned
+		player.get_node("Camera2D").CameraShake(20, 3)
+		
+		MakeIciclesFall()
+		CooldownTimerAttacks("Charge")
+		WaitForNewAttack()
+
+func MakeIciclesFall():
+	var Icicles = $"../../Special Blocks/Icicles".get_children()
+	
+	for Icicle in Icicles:
+		Icicle.SetupIcicleFall()
+
+func CheckChargeDir():
+	if player.global_position.x > global_position.x:
+		ChargeDirX = 1
+	else: 
+		ChargeDirX = -1
+
+
 func StartJump():
+	velocity = Vector2.ZERO
 	CalcStartPos()
 	CalcPeakPos()
 	CalcEndPos()
@@ -93,6 +190,10 @@ func Jump(Delta):
 	JumpT += Delta / JumpDuration
 	if JumpT > 1.0:
 		YetiBossState = YetiBossStates.Chasing
+		PlayerCam.CameraShake(30.0, 5.0)
+		
+		CooldownTimerAttacks("Jump")
+		WaitForNewAttack()
 	
 func IceThrow():
 	var IceSpikeInstance = IceSpikeScene.instantiate()
@@ -102,6 +203,8 @@ func IceThrow():
 	get_tree().current_scene.add_child(IceSpikeInstance)  # neutral parent
 	
 	YetiBossState = YetiBossStates.Chasing
+	CooldownTimerAttacks("IcicleThrow")
+	WaitForNewAttack()
 
 func GroundSlam():
 	if player.global_position.x > global_position.x:
@@ -116,6 +219,8 @@ func GroundSlam():
 	get_tree().current_scene.add_child(GroundSlamInstance)  # neutral parent
 	
 	YetiBossState = YetiBossStates.Chasing
+	CooldownTimerAttacks("GroundSlam")
+	WaitForNewAttack()
 
 func PlayerEntered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
@@ -137,4 +242,62 @@ func CalcEndPos() -> void:
 func CalcT() -> void:
 	JumpDuration = StartPos.distance_to(EndPos) / 220 
 	
-	JumpDuration = clamp(JumpDuration, 0.4, 1.6) # make it so the jump doesnt go for unreasable short or long
+	JumpDuration = clamp(JumpDuration, 0.4, 1.0) # make it so the jump doesnt go for unreasable short or long
+
+func CooldownTimerAttacks(AttackName: String):
+	for attack in attacks:
+		if attack.Name == AttackName:
+			attack.CooldownCompleted = false
+			
+			await get_tree().create_timer(attack.Cooldown).timeout
+			
+			attack.CooldownCompleted = true
+
+func GetValidAttacks():
+	var PlayerDistance = global_position.distance_to(player.global_position)
+	ValidAttacks.clear()
+
+	for Attack in attacks:
+		if PlayerDistance >= Attack.MinRange and PlayerDistance <= Attack.MaxRange:
+			if Attack.CooldownCompleted:
+				ValidAttacks.append([Attack.Name, Attack.Weight])
+
+
+func ChooseAttack():
+	if SearchingForNewAttack:
+		var TotalWeight = 0
+
+		for Attack in ValidAttacks:
+			TotalWeight += Attack[1] # [1] references to the weight
+
+		var roll = randf() * TotalWeight
+		var running = 0
+
+		for Attack in ValidAttacks:
+			running += Attack[1]
+			if roll <= running and Attack[0] != "Chase":
+				SearchingForNewAttack = false
+
+				var ChosenAttack = Attack[0]
+
+				match ChosenAttack:
+					"Chase":
+						YetiBossState = YetiBossStates.Chasing
+					"Charge":
+						CheckChargeDir()
+						YetiBossState = YetiBossStates.Charging
+					"IcicleThrow":
+						YetiBossState = YetiBossStates.IceThrow
+					"Jump":
+						StartJump()
+						YetiBossState = YetiBossStates.Jump
+					"GroundSlam":
+						YetiBossState = YetiBossStates.GroundSlam
+
+				return
+
+
+func WaitForNewAttack():
+	await get_tree().create_timer(0.5).timeout
+	
+	SearchingForNewAttack = true

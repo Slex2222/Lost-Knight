@@ -257,23 +257,24 @@ position = Vector2(24, 264)
 
 [node name="LavaSpikes" type="Node2D" parent="Special Blocks"]
 
+[node name="Icicles" type="Node2D" parent="Special Blocks"]
+
 [node name="Doors" type="Node2D" parent="."]
 
 [node name="Player" parent="." instance=ExtResource("2_ymtlo")]
-position = Vector2(81, 4)
+position = Vector2(228, 83)
 UnlockWallJump = true
 
 [node name="Enemies" type="Node2D" parent="."]
 
 [node name="YetiBoss" parent="Enemies" instance=ExtResource("6_vvxr4")]
-position = Vector2(-116, -17)
+position = Vector2(-307, 62)
 
 [node name="LavaTilemap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_7apa2")
 format = 2
 
 [node name="Tilemap" type="TileMap" parent="."]
-position = Vector2(-2, -81)
 tile_set = SubResource("TileSet_4701l")
 format = 2
 layer_0/name = "Frontground"
