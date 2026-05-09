@@ -40,14 +40,14 @@ func CalcPeakPos():
 	var Distance = BossPosition.distance_to(PlayerPosition)
 	
 	PeakPos.x = (BossPosition.x + PlayerPosition.x) / 2
-	PeakPos.y = ((BossPosition.y + PlayerPosition.y) / 2) - (Distance * 0.5)
+	PeakPos.y = ((BossPosition.y + PlayerPosition.y) / 2) - (Distance * 0.25)
 
 func CalcEndPos():
 	EndPos = PlayerPosition
 
 func CalcFlyDuration():
-	# make the distance fly longer 150 pixels length = 0.7s
-	FlyDuration = BossPosition.distance_to(PlayerPosition) / 220 
+	# make the distance fly longer 150 pixels length = 0.55s
+	FlyDuration = BossPosition.distance_to(PlayerPosition) / 320 
 	
 
 func MoveSpike(delta: float):

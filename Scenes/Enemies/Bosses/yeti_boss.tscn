@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://ckjxr57cf8ha"]
+[gd_scene load_steps=7 format=3 uid="uid://c1pki4b1jllq5"]
 
 [ext_resource type="Texture2D" uid="uid://cmei8s2gnhlny" path="res://Assets/Sprites/Yeti.png" id="1_a4fye"]
 [ext_resource type="Script" uid="uid://brv7q84stgnu8" path="res://Scripts/yeti_boss.gd" id="1_draab"]
@@ -22,7 +22,7 @@ animations = [{
 size = Vector2(28, 37)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhimp"]
-size = Vector2(32.000015, 46.686504)
+size = Vector2(32.000027, 46.6865)
 
 [node name="YetiBoss" type="CharacterBody2D" groups=["Yeti"]]
 script = ExtResource("1_draab")
@@ -38,8 +38,8 @@ shape = SubResource("RectangleShape2D_dr712")
 scale = Vector2(1, 0.8139398)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
-position = Vector2(0.9999992, 14.743102)
-scale = Vector2(0.99999934, 0.9999998)
+position = Vector2(0.99999845, 14.743102)
+scale = Vector2(0.999999, 0.9999998)
 shape = SubResource("RectangleShape2D_bhimp")
 
 [connection signal="body_entered" from="HitBox" to="." method="PlayerEntered"]

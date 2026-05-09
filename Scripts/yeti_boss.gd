@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var Speed: int = 70
+@export var Speed: int = 50
 @export var ChargeSpeed: int = 200
 
 @export var StunTime: float = 1.5 # in secs
@@ -9,17 +9,9 @@ var SearchingForNewAttack := true
 
 var attacks = [
 	{
-		"Name": "Chase",
-		"Weight": 700,
-		"MinRange": 0,
-		"MaxRange": 9999,
-		"Cooldown": 0,
-		"CooldownCompleted": true
-	},
-	{
 		"Name": "Charge",
-		"Weight": 15,
-		"MinRange": 160,
+		"Weight": 30,
+		"MinRange": 50,
 		"MaxRange": 9999,
 		"Cooldown": 8,
 		"CooldownCompleted": true
@@ -29,7 +21,7 @@ var attacks = [
 		"Weight": 120,
 		"MinRange": 160,
 		"MaxRange": 999,
-		"Cooldown": 1.5,
+		"Cooldown": 0,
 		"CooldownCompleted": true
 	},
 	{
@@ -37,15 +29,15 @@ var attacks = [
 		"Weight":90,
 		"MinRange": 128,
 		"MaxRange": 256,
-		"Cooldown": 3,
+		"Cooldown": 2,
 		"CooldownCompleted": true
 	},
 	{
 		"Name": "GroundSlam",
 		"Weight": 75,
-		"MinRange": 128,
+		"MinRange": 0,
 		"MaxRange": 512,
-		"Cooldown": 2,
+		"Cooldown": 0,
 		"CooldownCompleted": true
 	}
 ]
@@ -298,6 +290,6 @@ func ChooseAttack():
 
 
 func WaitForNewAttack():
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(2.0).timeout
 	
 	SearchingForNewAttack = true
