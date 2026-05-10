@@ -3,7 +3,7 @@ extends CharacterBody2D
 @export var Speed: int = 50
 @export var ChargeSpeed: int = 200
 
-@export var StunTime: float = 1.5 # in secs
+@export var StunTime: float = 3.0 # in secs
 
 var SearchingForNewAttack := true
 
@@ -68,6 +68,7 @@ var JumpT: float = 0.0
 
 @onready var player: CharacterBody2D = $"../../Player"
 @onready var PlayerCam: Camera2D = $"../../Player/Camera2D"
+@onready var progress_bar: TextureProgressBar = $CanvasLayer/ProgressBar
 
 
 var chaseDirX: int = 1
@@ -77,6 +78,9 @@ var WaitingForSwitch: bool = false
 var GroundSlamDirX: int
 
 var ChargeDirX: int
+
+
+var CurrentHealth: int = 4
 
 func _ready() -> void:
 	CheckIfWasRight()
@@ -216,7 +220,7 @@ func GroundSlam():
 
 func PlayerEntered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
-		GameState.OpenInGameSettings()
+		DamagePlayer(-6)
 
 
 
@@ -293,3 +297,19 @@ func WaitForNewAttack():
 	await get_tree().create_timer(2.0).timeout
 	
 	SearchingForNewAttack = true
+
+func DamagePlayer(Damage):
+	var PlayerHealthBar = get_tree().get_first_node_in_group("PlayerHealthBossFight")
+	
+	PlayerHealthBar.UpdateHealth(Damage)
+
+func DamageBoss():
+	CurrentHealth -= 1
+		
+	HandleHealthUpdates()
+		
+	if CurrentHealth <= 0.0:
+		get_tree().call_deferred("change_scene_to_file", "res://Scenes/UI/ice_levels_ui.tscn")
+
+func HandleHealthUpdates():
+	progress_bar.Update()

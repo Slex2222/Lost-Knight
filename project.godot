@@ -35,8 +35,8 @@ directories/dch_directory={
 "Priest": "res://Dialog/Characters/Priest.dch"
 }
 directories/dtl_directory={
-"PriestCactusBoss": "res://Dialog/Timelines/PriestCactusBoss.dtl",
-"PriestTutorial": "res://Dialog/Timelines/PriestTutorial.dtl"
+"CactusBossTurorial": "res://Dialog/Timelines/PriestCactusBoss.dtl",
+"Priest": "res://Dialog/Timelines/PriestTutorial.dtl"
 }
 layout/style_directory={}
 glossary/default_case_sensitive=true

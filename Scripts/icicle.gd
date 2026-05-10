@@ -15,6 +15,8 @@ var GrowDistanceY: float = 0.0
 
 var IcicleNumber: int = 0
 
+var Damage: int = -2
+
 enum IcicleStates {
 	Growing,
 	Idle,
@@ -83,6 +85,11 @@ func WriteBackStartPos(): # make the spawn pos be a correct spawning pos for oth
 
 func BodyEntered(body: Node2D) -> void:
 	if body.is_in_group("Player") and IcicleState == IcicleStates.Falling:
-		GameState.OpenInGameSettings()
+		DamagePlayer()
 	elif body is not CharacterBody2D and IcicleState == IcicleStates.Falling:
 		queue_free()
+
+func DamagePlayer():
+	var PlayerHealthBar = get_tree().get_first_node_in_group("PlayerHealthBossFight")
+	
+	PlayerHealthBar.UpdateHealth(Damage)

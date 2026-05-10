@@ -13,6 +13,8 @@ var CurrentPos: Vector2
 var FlyDuration: float 
 var FlyT: float = 0.0
 
+var Damage: int = -2
+
 func Init(BossPos, PlayerPos):
 	BossPosition = BossPos
 	PlayerPosition = PlayerPos
@@ -67,6 +69,11 @@ func RotateSpike():
 
 func BodyEntered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
-		GameState.OpenInGameSettings()
+		DamagePlayer()
 	elif body is not CharacterBody2D:
 		queue_free()
+
+func DamagePlayer():
+	var PlayerHealthBar = get_tree().get_first_node_in_group("PlayerHealthBossFight")
+	
+	PlayerHealthBar.UpdateHealth(Damage)

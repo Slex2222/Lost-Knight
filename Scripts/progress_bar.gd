@@ -1,8 +1,8 @@
 extends TextureProgressBar
 
 
-@onready var CactusBoss: Area2D = $"../.."
+@onready var YetiBoss: CharacterBody2D = $"../.."
 
 
 func Update():
-	value = CactusBoss.CurrentHealth
+	value = YetiBoss.CurrentHealth

@@ -16,9 +16,14 @@ var StadiumState = StadiumStates.IciclesSpawning
 var RNG = RandomNumberGenerator.new()
 
 var IcicleScene = preload("res://Scenes/Special Blocks/icicle.tscn")
+var AttackIcicleScene = preload("res://Scenes/Enemies/BossAttackProjectiles/attack_ice_spike.tscn")
+
+@onready var player: CharacterBody2D = $Player
 
 func _ready() -> void:
 	PossibleIcicleTiles = FindIciclePlacements($Tilemap)
+	
+	AddPlayerHealthSystem()
 
 
 
@@ -43,17 +48,31 @@ func FindIciclePlacements(TileMapGround: TileMap) -> Array:
 
 func SpawnIcicle():
 	var IcicleInstance = IcicleScene.instantiate()
+	var AttackIcicleInstance = AttackIcicleScene.instantiate()
 	
 	if len(PossibleIcicleTiles) != 0 :
-		PossibleIcicleTiles.shuffle()
-		var SpawnPos = PossibleIcicleTiles[0]
-		PossibleIcicleTiles.pop_front()
-		
-		IcicleInstance.Init(SpawnPos, self)
-		
-		$"Special Blocks/Icicles".add_child(IcicleInstance)
-		
-		TimerIcicleSpawner()
+		if RNG.randi_range(0, 15) != 14:
+			PossibleIcicleTiles.shuffle()
+			var SpawnPos = PossibleIcicleTiles[0]
+			PossibleIcicleTiles.pop_front()
+			
+			IcicleInstance.Init(SpawnPos, self)
+			
+			$"Special Blocks/Icicles".add_child(IcicleInstance)
+			
+			TimerIcicleSpawner()
+		else:
+			PossibleIcicleTiles.shuffle()
+			var SpawnPos = PossibleIcicleTiles[0]
+			PossibleIcicleTiles.pop_front()
+			
+			AttackIcicleInstance.Init(SpawnPos, self)
+			
+			$"Special Blocks/Icicles".add_child(AttackIcicleInstance)
+			
+			TimerIcicleSpawner()
+			print("spawned attack icicle")
+
 
 func TimerIcicleSpawner():
 	await get_tree().create_timer(RNG.randf_range(0.5, 2.0)).timeout
@@ -61,4 +80,7 @@ func TimerIcicleSpawner():
 	StadiumState = StadiumStates.IciclesSpawning
 
 
-	
+func AddPlayerHealthSystem():
+	var scene = preload("res://Scenes/Player/boss_fight_health_system.tscn")
+	var instance = scene.instantiate()
+	player.add_child(instance)
