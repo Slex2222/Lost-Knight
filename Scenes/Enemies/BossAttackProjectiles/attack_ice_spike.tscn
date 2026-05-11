@@ -52,7 +52,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t0kx6"]
-size = Vector2(6, 20)
+size = Vector2(6, 32)
 
 [node name="AttackIceSpike" type="Area2D"]
 script = ExtResource("1_hn24e")

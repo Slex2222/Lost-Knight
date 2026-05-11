@@ -77,7 +77,7 @@ func Grow(delta):
 	global_position.y += Growth
 	GrowDistanceY += Growth
 	
-	if GrowDistanceY >= 16:
+	if GrowDistanceY >= 8:
 		IcicleState = IcicleStates.Idle
 		StartFallingRandomizer()
 		return
@@ -167,10 +167,9 @@ func KeepPlayerAtIceLocationFunc():
 		await get_tree().process_frame
 
 func StopSpinning():
-	IcicleSpinning = false
+	IcicleState = IcicleStates.ShootBoss
 	
 	FaceBoss()
-	ShootYeti()
 
 func FaceBoss():
 	var Angle = (YetiBoss.global_position - global_position).angle()
