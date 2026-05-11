@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://dv8brxlywlee1"]
+[gd_scene load_steps=10 format=3 uid="uid://bkciuei82h1f1"]
 
 [ext_resource type="Script" uid="uid://2iuuxdwwaq0r" path="res://Scripts/attack_ice_spike.gd" id="1_hn24e"]
 [ext_resource type="Texture2D" uid="uid://bvbfvq3imxtnj" path="res://Assets/Sprites/BuffedIcicle-sheet.png" id="2_d6uy6"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://bihetujutdfa6"]
+[gd_scene load_steps=11 format=3 uid="uid://cay1c4d87lkkv"]
 
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="1_gkjky"]
 [ext_resource type="Script" uid="uid://c8wnse06bt1ym" path="res://Scripts/boss_fight_ice.gd" id="1_ymtlo"]

@@ -29,6 +29,9 @@ enum IcicleStates {
 	Falling,
 	Landed,
 	Used,
+	FlyToMiddle,
+	BecomeSpinnyFuck,
+	ShootBoss,
 }
 
 var IcicleState = IcicleStates.Growing
@@ -61,8 +64,12 @@ func _process(delta: float) -> void:
 			pass
 		IcicleStates.Used:
 			IcicleUse()
-	
-	KeepPlayerAtIceLocationFunc()
+		IcicleStates.FlyToMiddle:
+			FlyToMiddle()
+		IcicleStates.BecomeSpinnyFuck:
+			BecomeSpinnyFuck()
+		IcicleStates.ShootBoss:
+			ShootYeti()
 
 func Grow(delta):
 	var Growth = (GrowSpeed + RNG.randf_range(-GrowSpeedFluctuation, GrowSpeedFluctuation)) * delta
@@ -102,69 +109,60 @@ func BodyEntered(body: Node2D) -> void:
 
 
 func IcicleUse():
-	IcicleState = IcicleStates.Landed
+	IcicleState = IcicleStates.FlyToMiddle
 	player.get_node("AnimatedSprite2D").visible = false
 
 	player.get_node("CollisionShape2D").disabled = true
 
-	await FlyToMiddle()
+	KeepPlayerAtIceLocationFunc()
 
 
 func FlyToMiddle():
 	animated_sprite_2d.play("default")
 	
-	KeepPlayerAtIceLocation = true
-	
 	var Angle = (Vector2.ZERO - global_position).angle()
 	animated_sprite_2d.rotation = Angle + PI / 2
 	
-	while global_position.distance_to(Vector2.ZERO) > 1:
-		var Direction = Vector2(0, 0) - global_position
-		var Movement = Direction.normalized() * MaxFlySpeed * get_process_delta_time()
-		
-		global_position += Movement
-		
-		await get_tree().process_frame
-		
-		if global_position.distance_to(Vector2.ZERO) < 1:
-			BecomeSpinnyFuck()
 
+	var Direction = Vector2(0, 0) - global_position
+	var Movement = Direction.normalized() * MaxFlySpeed * get_process_delta_time()
+		
+	global_position += Movement
+		
+	if global_position.distance_to(Vector2.ZERO) < 1:
+		ConnectSpinTimer()
+		IcicleState = IcicleStates.BecomeSpinnyFuck
 
-func BecomeSpinnyFuck():
+func ConnectSpinTimer():
 	SpinTimer.start()
 	SpinTimer.connect("timeout", StopSpinning)
-	
-	IcicleSpinning = true
-	
-	while IcicleSpinning:
-		rotation += deg_to_rad(RotationSpeed)
+
+func BecomeSpinnyFuck():
+	rotation += deg_to_rad(RotationSpeed)
 		
-		RotationSpeed *= RotationSpeedMultiplier
-		
-		await get_tree().process_frame
+	RotationSpeed *= RotationSpeedMultiplier
+
 
 func ShootYeti():
-	while true:
-		var Direction = YetiBoss.global_position - global_position
-		
-		global_position += get_process_delta_time() * DiveSpeed * Direction.normalized()
-		
-		if YetiBoss.global_position.distance_to(global_position) < 20:
-			player.get_node("AnimatedSprite2D").visible = true
-			queue_free()
-			player.velocity = Vector2(0,0)
-			var direction = -(YetiBoss.global_position - global_position).normalized()
-			player.velocity = direction * KnockBackStrenght
-			player.get_node("CollisionShape2D").disabled = false
+
+	var Direction = YetiBoss.global_position - global_position
+	
+	global_position += get_process_delta_time() * DiveSpeed * Direction.normalized()
+	
+	if YetiBoss.global_position.distance_to(global_position) < 20:
+		player.get_node("AnimatedSprite2D").visible = true
+		queue_free()
+		player.velocity = Vector2(0,0)
+		var direction = -(YetiBoss.global_position - global_position).normalized()
+		player.velocity = direction * KnockBackStrenght
+		player.get_node("CollisionShape2D").disabled = false
 			
-			YetiBoss.DamageBoss()
-			WriteBackStartPos()
-		
-		
-		await get_tree().process_frame
+		YetiBoss.DamageBoss()
+		WriteBackStartPos()
+
 
 func KeepPlayerAtIceLocationFunc():
-	while KeepPlayerAtIceLocation:
+	while true:
 		player.global_position = global_position
 		await get_tree().process_frame
 
