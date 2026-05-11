@@ -59,14 +59,15 @@ script = ExtResource("1_hn24e")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_mh271")
+animation = &"Animation"
 autoplay = "default"
-frame_progress = 0.83590007
+frame_progress = 0.11360328
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_t0kx6")
 
 [node name="SpinTimer" type="Timer" parent="."]
-wait_time = 3.0
+wait_time = 2.0
 one_shot = true
 
 [connection signal="body_entered" from="." to="." method="BodyEntered"]

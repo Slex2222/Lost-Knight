@@ -28,6 +28,7 @@ buses/default_bus_layout="res://Sound/Bus/default_bus_layout.tres"
 GameState="*res://Scripts/GameState.gd"
 SoundScript="*res://Scripts/Sound.gd"
 Dialogic="*res://addons/dialogic/Core/DialogicGameHandler.gd"
+LineCounter="*res://Scripts/LineCounter.gd"
 
 [dialogic]
 
