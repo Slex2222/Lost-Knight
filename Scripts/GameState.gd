@@ -37,11 +37,12 @@ var levels = {
 	[1, 4] : "res://Scenes/Levels/Worlds/Dunes/lv_4_dunes.tscn",
 	[1, 5] : "res://Scenes/Levels/Worlds/Dunes/lv_5_dunes.tscn",
 	[1, 6] : "res://Scenes/Levels/BossFights/boss_fight_desert.tscn",
-	[2, 1] : "res://Scenes/Levels/Worlds/Ice/lv1Frostyforest.tscn",
-	[2, 2] : "res://Scenes/Levels/Worlds/Ice/lv2Frostycave.tscn",
-	[2, 3] : "res://Scenes/Levels/Worlds/Ice/lv3Forstytunnel.tscn",
-	[2, 4] : "res://Scenes/Levels/Worlds/Ice/lv4Frostycrevasses.tscn",
+	[2, 1] : "res://Scenes/Levels/Worlds/Ice/lv_1_ice.tscn",
+	[2, 2] : "res://Scenes/Levels/Worlds/Ice/lv_2_ice.tscn",
+	[2, 3] : "res://Scenes/Levels/Worlds/Ice/lv_3_ice.tscn",
+	[2, 4] : "res://Scenes/Levels/Worlds/Ice/lv_4_ice.tscn",
 	[2, 5] : "res://Scenes/Levels/Worlds/Ice/lv5Frostypeaks.tscn",
+	[2, 6] : "res://Scenes/Levels/BossFights/boss_fight_ice.tscn",
 }
 
 # candash aplies  to the cooldown timer and unlocked dash means that the player completed ice levels

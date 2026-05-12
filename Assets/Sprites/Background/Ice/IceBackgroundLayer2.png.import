@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b03stx00tkfbe"
-path="res://.godot/imported/achtergrond lucht ijs wereld ckv.png-e2332d833ee9d35a5bc22a912bbf138e.ctex"
+uid="uid://w6psmn8cxhsf"
+path="res://.godot/imported/IceBackgroundLayer2.png-397ed5e56e153900ecf0359a429a3b7e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Background/achtergrond lucht ijs wereld ckv.png"
-dest_files=["res://.godot/imported/achtergrond lucht ijs wereld ckv.png-e2332d833ee9d35a5bc22a912bbf138e.ctex"]
+source_file="res://Assets/Sprites/Background/Ice/IceBackgroundLayer2.png"
+dest_files=["res://.godot/imported/IceBackgroundLayer2.png-397ed5e56e153900ecf0359a429a3b7e.ctex"]
 
 [params]
 

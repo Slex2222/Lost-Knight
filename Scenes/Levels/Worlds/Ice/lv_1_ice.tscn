@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://pieifhsshs04"]
+[gd_scene load_steps=12 format=3 uid="uid://pieifhsshs04"]
 
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="1_3525g"]
 [ext_resource type="PackedScene" uid="uid://bone1auovv22c" path="res://Scenes/Doors/ice_door.tscn" id="2_d8r5q"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bow3psg0o1k30" path="res://Scenes/Special Blocks/ice_spikes.tscn" id="7_ibrrq"]
 [ext_resource type="PackedScene" uid="uid://crshvn4hegcvt" path="res://Scenes/Special Blocks/ice_hitbox.tscn" id="8_jhe23"]
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="9_ekppl"]
+[ext_resource type="PackedScene" uid="uid://boa0pgsrbqx5h" path="res://Scenes/Other/background_ice.tscn" id="9_o5d0n"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ynuo5"]
 texture = ExtResource("1_3525g")
@@ -219,7 +220,7 @@ position = Vector2(-91, -78)
 
 [node name="IceDoor" parent="Doors/MainLevel" instance=ExtResource("2_d8r5q")]
 position = Vector2(57, -219)
-current_level = 4
+current_level = 1
 
 [node name="Death zone" parent="." instance=ExtResource("7_du3cn")]
 position = Vector2(141, 591)
@@ -297,3 +298,5 @@ scale = Vector2(3, 3)
 
 [node name="Player" parent="." instance=ExtResource("9_ekppl")]
 position = Vector2(-249, 515)
+
+[node name="BackgroundIce" parent="." instance=ExtResource("9_o5d0n")]

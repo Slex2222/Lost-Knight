@@ -1,0 +1,60 @@
+[gd_scene load_steps=6 format=3 uid="uid://boa0pgsrbqx5h"]
+
+[ext_resource type="Texture2D" uid="uid://tc40sny466kd" path="res://Assets/Sprites/Background/Ice/IceBackgroundLayer5.png" id="1_7h5kj"]
+[ext_resource type="Texture2D" uid="uid://ckwdd5upaacwf" path="res://Assets/Sprites/Background/Ice/IceBackgroundLayer4.png" id="2_vti27"]
+[ext_resource type="Texture2D" uid="uid://bsj1i57eamcsw" path="res://Assets/Sprites/Background/Ice/IceBackgroundLayer3.png" id="3_g0xwq"]
+[ext_resource type="Texture2D" uid="uid://w6psmn8cxhsf" path="res://Assets/Sprites/Background/Ice/IceBackgroundLayer2.png" id="4_2xicj"]
+[ext_resource type="Texture2D" uid="uid://bcd4wd4kcc5ax" path="res://Assets/Sprites/Background/Ice/IceBackgroundLayer1.png" id="5_yyfup"]
+
+[node name="BackgroundIce" type="Node2D"]
+scale = Vector2(2, 2)
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0, 0)
+repeat_size = Vector2(160, 90)
+autoscroll = Vector2(1, 0)
+repeat_times = 10
+follow_viewport = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D"]
+texture = ExtResource("1_7h5kj")
+
+[node name="Parallax2D2" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0, 0)
+repeat_size = Vector2(160, 90)
+autoscroll = Vector2(-1, 0)
+repeat_times = 10
+follow_viewport = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2"]
+texture = ExtResource("2_vti27")
+
+[node name="Parallax2D3" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0, 0)
+repeat_size = Vector2(160, 90)
+autoscroll = Vector2(-3, 0)
+repeat_times = 10
+follow_viewport = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3"]
+texture = ExtResource("3_g0xwq")
+
+[node name="Parallax2D4" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0, 0)
+repeat_size = Vector2(130, 80)
+autoscroll = Vector2(-5, 7)
+repeat_times = 13
+follow_viewport = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D4"]
+texture = ExtResource("4_2xicj")
+
+[node name="Parallax2D5" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0, 0)
+repeat_size = Vector2(120, 70)
+autoscroll = Vector2(5, 8)
+repeat_times = 14
+follow_viewport = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D5"]
+texture = ExtResource("5_yyfup")
