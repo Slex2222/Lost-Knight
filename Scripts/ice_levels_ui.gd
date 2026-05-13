@@ -35,23 +35,23 @@ func CheckIfIceWorldIsUnlocked():
 
 
 func Level1Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lv_1_ice.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lv1Frostycrevasses.tscn")
 	GameState.current_level = [2, 1]
 	GameState.LatestCheckPointPos = null
 
 
 func Level2Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lv_2_ice.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lv2Frostycave.tscn")
 	GameState.current_level = [2, 2]
 	GameState.LatestCheckPointPos = null
 
 func Level3Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lv_3_ice.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lv3Forstytunnel.tscn")
 	GameState.current_level = [2, 3]
 	GameState.LatestCheckPointPos = null
 
 func Level4Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lv_4_ice.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lv4Frostycrevasses.tscn")
 	GameState.current_level = [2, 4]
 	GameState.LatestCheckPointPos = null
 
@@ -67,8 +67,3 @@ func ArrowBackPressed() -> void:
 func HomePressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/UI/start_screen.tscn")
 	GameState.LatestCheckPointPos = null
-
-func BossLevelPressed() -> void:
-	get_tree().call_deferred("change_scene_to_file", "res://Scenes/Levels/BossFights/boss_fight_ice.tscn")
-	GameState.LatestCheckPointPos = null
-	GameState.current_level = [2, 6]

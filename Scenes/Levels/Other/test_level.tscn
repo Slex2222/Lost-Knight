@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://clkxh84xdx2up"]
+[gd_scene load_steps=8 format=3 uid="uid://clkxh84xdx2up"]
 
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="1_c0av8"]
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="3_vm7s0"]
+[ext_resource type="PackedScene" uid="uid://em68nu5bd636" path="res://Scenes/Enemies/snow_man.tscn" id="3_wplmi"]
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="4_c0av8"]
-[ext_resource type="PackedScene" uid="uid://boa0pgsrbqx5h" path="res://Scenes/Other/background_ice.tscn" id="4_wplmi"]
+[ext_resource type="PackedScene" uid="uid://bklh35gdwq5tr" path="res://Scenes/Other/background_tutorial.tscn" id="5_wplmi"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wplmi"]
 texture = ExtResource("3_vm7s0")
@@ -214,8 +215,8 @@ sources/0 = SubResource("TileSetAtlasSource_wplmi")
 
 [node name="TestLevel" type="Node2D"]
 
-[node name="BackgroundIce" parent="." instance=ExtResource("4_wplmi")]
-position = Vector2(386, -68)
+[node name="BackgroundTutorial" parent="." instance=ExtResource("5_wplmi")]
+scale = Vector2(12, 12)
 
 [node name="Death zone" parent="." instance=ExtResource("1_c0av8")]
 position = Vector2(24, 264)
@@ -243,6 +244,9 @@ position = Vector2(24, 264)
 [node name="Doors" type="Node2D" parent="."]
 
 [node name="Enemies" type="Node2D" parent="."]
+
+[node name="SnowMan" parent="Enemies" instance=ExtResource("3_wplmi")]
+position = Vector2(696, -23)
 
 [node name="Player" parent="." instance=ExtResource("4_c0av8")]
 position = Vector2(360, -15)

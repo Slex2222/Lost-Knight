@@ -101,7 +101,6 @@ func _physics_process(delta: float) -> void:
 		take_screenshot()
 
 
-
 func Walk(Speed, Friction, Acceleration, Delta):
 	# get input derection left = -1 and right = 1
 	var direction := Input.get_axis("Left", "Right")

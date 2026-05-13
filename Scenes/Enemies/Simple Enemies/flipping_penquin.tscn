@@ -1,10 +1,10 @@
-[gd_scene load_steps=0 format=3 uid="uid://7msmf62rvldj"]
+[gd_scene format=3 uid="uid://7msmf62rvldj"]
 
-[ext_resource type="Script" uid="uid://djhc0ik64514l" path="res://Scenes/Enemies/Simple Enemies/flipping_penquin.gd" id="1_7olju"]
-[ext_resource type="Texture2D" uid="uid://vp3ns80xwa30" path="res://Assets/Sprites/PenquinGoingDown.png" id="2_iulc5"]
-[ext_resource type="Texture2D" uid="uid://bjqi1hb8pbr6e" path="res://Assets/Sprites/PenquinGettingUp.png" id="3_3wb8h"]
-[ext_resource type="Texture2D" uid="uid://1ey11q4hrfhe" path="res://Assets/Sprites/PenquinSliding.png" id="4_l23nd"]
-[ext_resource type="Texture2D" uid="uid://oiqtmpyybl2" path="res://Assets/Sprites/PenquinWalking.png" id="5_d8n43"]
+[ext_resource type="Script" uid="uid://djhc0ik64514l" path="res://Scripts/flipping_penquin.gd" id="1_7olju"]
+[ext_resource type="Texture2D" uid="uid://vp3ns80xwa30" path="res://Assets/Sprites/Penquino/PenquinGoingDown.png" id="2_iulc5"]
+[ext_resource type="Texture2D" uid="uid://bjqi1hb8pbr6e" path="res://Assets/Sprites/Penquino/PenquinGettingUp.png" id="3_3wb8h"]
+[ext_resource type="Texture2D" uid="uid://1ey11q4hrfhe" path="res://Assets/Sprites/Penquino/PenquinSliding.png" id="4_l23nd"]
+[ext_resource type="Texture2D" uid="uid://oiqtmpyybl2" path="res://Assets/Sprites/Penquino/PenquinWalking.png" id="5_d8n43"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wssnu"]
 atlas = ExtResource("2_iulc5")

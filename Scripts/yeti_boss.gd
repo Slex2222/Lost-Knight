@@ -294,7 +294,7 @@ func ChooseAttack():
 
 
 func WaitForNewAttack():
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(0.000000001).timeout
 	
 	SearchingForNewAttack = true
 
