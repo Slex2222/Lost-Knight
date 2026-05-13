@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://dloawfydyli71"]
+[gd_scene format=3 uid="uid://dloawfydyli71"]
 
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="1_e1jsd"]
 [ext_resource type="PackedScene" uid="uid://cswxdrq0pt1mp" path="res://Scenes/Special Blocks/lava_spikes.tscn" id="2_5fji5"]
@@ -232,159 +232,24 @@ texture = ExtResource("4_kwnqf")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_aa8d6")
 
-[node name="lv2Nether" type="Node2D"]
+[node name="lv2Nether" type="Node2D" unique_id=940504946]
 
-[node name="Death zone" parent="." instance=ExtResource("1_e1jsd")]
+[node name="Death zone" parent="." unique_id=891962493 instance=ExtResource("1_e1jsd")]
 position = Vector2(72, 710)
 
-[node name="Special Blocks" type="Node2D" parent="."]
+[node name="Doors" type="Node2D" parent="." unique_id=1797304684]
 
-[node name="Falling Blocks" type="Node2D" parent="Special Blocks"]
-
-[node name="Lucky Blocks" type="Node2D" parent="Special Blocks"]
-
-[node name="Floors" type="Node2D" parent="Special Blocks"]
-
-[node name="Clouds" type="Node2D" parent="Special Blocks"]
-
-[node name="Jump Orbs" type="Node2D" parent="Special Blocks"]
-
-[node name="Ice Spikes" type="Node2D" parent="Special Blocks"]
-
-[node name="Ice Hitboxes" type="Node2D" parent="Special Blocks"]
-
-[node name="LavaSpikes" type="Node2D" parent="Special Blocks"]
-
-[node name="LavaSpikes2" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(-138, 431)
-
-[node name="LavaSpikes10" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(76, 91)
-rotation = 2.3561945
-scale = Vector2(0.99999994, 0.99999994)
-
-[node name="LavaSpikes9" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(57.999996, 106)
-rotation = 2.3561945
-scale = Vector2(0.99999994, 0.99999994)
-
-[node name="LavaSpikes4" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(72, 85.00001)
-rotation = 2.3561945
-
-[node name="LavaSpikes5" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(56.000004, 137.00002)
-rotation = -0.7853982
-
-[node name="LavaSpikes6" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(88, 103)
-rotation = -0.7853982
-
-[node name="LavaSpikes7" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(72.00001, 119.00001)
-rotation = -0.7853982
-
-[node name="LavaSpikes8" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(42, 118.00001)
-rotation = 2.3561945
-scale = Vector2(0.99999994, 0.99999994)
-
-[node name="LavaSpikes14" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(65, 97.00001)
-rotation = 2.3561945
-
-[node name="LavaSpikes15" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(47.000008, 107.00001)
-rotation = 2.3561945
-scale = Vector2(3, 1)
-
-[node name="LavaSpikes16" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(67, 84.00001)
-rotation = 2.3561945
-
-[node name="LavaSpikes11" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(85, 115.000015)
-rotation = -0.7853982
-scale = Vector2(2, 1)
-
-[node name="LavaSpikes12" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(70.00001, 126.00001)
-rotation = -0.7853982
-scale = Vector2(1, 2)
-
-[node name="LavaSpikes13" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(63.000008, 139.00002)
-rotation = -0.7853982
-
-[node name="LavaSpikes3" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(-120, 460)
-
-[node name="LavaSpikes18" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(-170, 327)
-
-[node name="LavaSpikes17" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(-136, 407)
-
-[node name="LavaSpikes19" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(-154, 319)
-
-[node name="LavaSpikes20" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(-136, 319)
-
-[node name="LavaSpikes21" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(-392, 282)
-
-[node name="LavaSpikes22" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(-395, 344)
-
-[node name="LavaSpikes23" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(-379, 302)
-
-[node name="LavaSpikes24" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(-396, 301)
-
-[node name="LavaSpikes25" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(-315, 297)
-
-[node name="LavaSpikes26" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(-357, 281)
-scale = Vector2(4, 1)
-
-[node name="LavaSpikes27" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(-330, 281)
-
-[node name="LavaSpikes28" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(-299, 344)
-
-[node name="LavaSpikes29" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(-218, 408)
-
-[node name="LavaSpikes30" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(-640, 294)
-
-[node name="LavaSpikes31" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(-202, 393)
-
-[node name="LavaSpikes32" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(-186, 360)
-
-[node name="LavaSpikes" parent="Special Blocks/LavaSpikes" instance=ExtResource("2_5fji5")]
-position = Vector2(263, 88)
-rotation = -1.5707964
-
-[node name="Doors" type="Node2D" parent="."]
-
-[node name="Player" parent="." instance=ExtResource("2_x43ng")]
+[node name="Player" parent="." unique_id=285935025 instance=ExtResource("2_x43ng")]
 position = Vector2(7, 624)
 GodMode = true
 
-[node name="Enemies" type="Node2D" parent="."]
+[node name="Enemies" type="Node2D" parent="." unique_id=1498689271]
 
-[node name="LavaTilemap" type="TileMap" parent="."]
+[node name="LavaTilemap" type="TileMap" parent="." unique_id=22624075]
 tile_set = SubResource("TileSet_s54nx")
 format = 2
 
-[node name="Tilemap" type="TileMap" parent="."]
+[node name="Tilemap" type="TileMap" parent="." unique_id=395305933]
 position = Vector2(-2, 0)
 tile_set = SubResource("TileSet_c1pys")
 format = 2
@@ -393,4 +258,139 @@ layer_0/z_index = 1
 layer_0/tile_data = PackedInt32Array(65536, 589824, 1, 65537, 589824, 1, 65538, 589824, 1, -196607, 589824, 1, -196606, 589824, 1, -196608, 589824, 1, -131073, 589824, 1, -458755, 589824, 1, -458754, 589824, 1, -458753, 589824, 1, -458752, 589824, 1, -458751, 589824, 1, -524287, 589824, 1, -524288, 589824, 1, -524286, 589824, 1, -524285, 589824, 1, -524284, 589824, 1, -458748, 589824, 1, -458747, 589824, 1, -524283, 589824, 1, -524282, 589824, 1, -524281, 589824, 1, -524280, 589824, 1, 589831, 589824, 1, 655366, 589824, 1, 655365, 589824, 1, 851959, 589824, 1, 851958, 589824, 1, 786434, 589824, 1, 786435, 589824, 1, 786436, 589824, 1, 720901, 589824, 1, 327682, 589824, 1, 262146, 589824, 1, 196610, 589824, 1, 131074, 589824, 1, 786423, 589824, 1, -983034, 589824, 1, 655361, 589824, 1, 589825, 589824, 1, 524289, 589824, 1, 458753, 589824, 1, 393217, 589824, 1, 327681, 589824, 1, 262145, 589824, 1, 196609, 589824, 1, 131073, 589824, 1, 589830, 589824, 1, 720900, 589824, 1, 393218, 589824, 1, 589827, 589824, 1, 655363, 589824, 1, 720899, 589824, 1, 655364, 589824, 1, 589828, 589824, 1, 524292, 589824, 1, 327683, 589824, 1, 458757, 589824, 1, 524293, 589824, 1, 589829, 589824, 1, 524294, 589824, 1, 458758, 589824, 1, 393222, 589824, 1, 262148, 589824, 1, 262147, 589824, 1, 917495, 589824, 1, 983031, 589824, 1, 1048567, 589824, 1, 1114103, 589824, 1, 1179639, 589824, 1, 1245175, 589824, 1, 1310711, 589824, 1, 1900537, 589824, 1, 1900538, 589824, 1, 1966072, 589824, 1, 1966073, 589824, 1, 2031609, 589824, 1, 1834995, 589824, 1, -786434, 589824, 1, -851970, 589824, 1, 1900531, 589824, 1, 1769463, 589824, 1, 1703928, 589824, 1, 1638393, 589824, 1, 1966071, 589824, 1, 1966070, 589824, 1, 1966069, 589824, 1, 1966068, 589824, 1, 1966067, 589824, 1, 1572858, 589824, 1, 1507322, 589824, 1, 1441786, 589824, 1, 1441785, 589824, 1, 1376249, 589824, 1, 1376248, 589824, 1, 1769459, 589824, 1, 1703925, 589824, 1, 1769460, 589824, 1, 1638389, 589824, 1, 1572853, 589824, 1, 1507317, 589824, 1, 1507321, 589824, 1, 1572857, 589824, 1, 1441784, 589824, 1, 1966066, 589824, 1, 1966065, 589824, 1, 1310710, 589824, 1, 1310709, 589824, 1, 1245174, 589824, 1, 1245173, 589824, 1, 1179637, 589824, 1, 1179638, 589824, 1, 1114101, 589824, 1, 1114102, 589824, 1, 1048566, 589824, 1, 983030, 589824, 1, 917494, 589824, 1, 1048565, 589824, 1, 1900539, 589824, 1, 1966075, 589824, 1, 2031611, 589824, 1, 2031612, 589824, 1, 2097148, 589824, 1, 2162685, 589824, 1, 2228221, 589824, 1, 2293757, 589824, 1, 2359294, 589824, 1, 2424830, 589824, 1, 2490366, 589824, 1, 2555902, 589824, 1, 2555903, 589824, 1, 2621439, 589824, 1, 2686975, 589824, 1, 2686976, 589824, 1, 2752512, 589824, 1, 2818048, 589824, 1, 2621440, 589824, 1, 2621441, 589824, 1, 2555905, 589824, 1, 2490369, 589824, 1, 2490370, 589824, 1, 2424834, 589824, 1, 2359298, 589824, 1, 2293762, 589824, 1, 2228226, 589824, 1, 2162690, 589824, 1, 2097154, 589824, 1, 2031618, 589824, 1, 2031619, 589824, 1, 1769476, 589824, 1, 1966083, 589824, 1, 1900547, 589824, 1, 1703941, 589824, 1, 1179653, 589824, 1, 1114117, 589824, 1, 1114116, 589824, 1, 1048580, 589824, 1, 983044, 589824, 1, 983043, 589824, 1, 917507, 589824, 1, 851971, 589824, 1, 851970, 589824, 1, 1835012, 589824, 1, 1638405, 589824, 1, 1572869, 589824, 1, 1507333, 589824, 1, 1441797, 589824, 1, 1376261, 589824, 1, 1245189, 589824, 1, 1245188, 589824, 1, 1179652, 589824, 1, 1310724, 589824, 1, 1376260, 589824, 1, 1310725, 589824, 1, 1048579, 589824, 1, 1114115, 589824, 1, 917506, 589824, 1, 983042, 589824, 1, 1310712, 589824, 1, 1245176, 589824, 1, 1179640, 589824, 1, 1114104, 589824, 1, 1048568, 589824, 1, 1114105, 589824, 1, 1245177, 589824, 1, 1310713, 589824, 1, 1376250, 589824, 1, 1310714, 589824, 1, 1179641, 589824, 1, 917496, 589824, 1, 983032, 589824, 1, 1114100, 589824, 1, 1179636, 589824, 1, 1245172, 589824, 1, 1572852, 589824, 1, 1638388, 589824, 1, 1703923, 589824, 1, 1703924, 589824, 1, 1834994, 589824, 1, 1769458, 589824, 1, 1900530, 589824, 1, 1900529, 589824, 1, 1834993, 589824, 1, 1900528, 589824, 1, 1834992, 589824, 1, 1769452, 589824, 1, 1638380, 589824, 1, 1834986, 589824, 1, 1245171, 589824, 1, 1572845, 589824, 1, 1507309, 589824, 1, 1376236, 589824, 1, 1572844, 589824, 1, 1507308, 589824, 1, 1441772, 589824, 1, 1572843, 589824, 1, 1507307, 589824, 1, 1441771, 589824, 1, 1310700, 589824, 1, 1179634, 589824, 1, 1114098, 589824, 1, 1114099, 589824, 1, 1179635, 589824, 1, 1114097, 589824, 1, 983029, 589824, 1, 1048564, 589824, 1, 1048563, 589824, 1, 1572839, 589824, 1, 1507303, 589824, 1, 1441766, 589824, 1, 1245159, 589824, 1, 1245160, 589824, 1, 1245161, 589824, 1, 1245162, 589824, 1, 1245163, 589824, 1, 1310699, 589824, 1, 1310698, 589824, 1, 1310697, 589824, 1, 1376235, 589824, 1, 1376234, 589824, 1, 524295, 589824, 1, 458759, 589824, 1, 393223, 589824, 1, 393224, 589824, 1, 393225, 589824, 1, 393226, 589824, 1, 393232, 589824, 1, 262158, 589824, 1, 196622, 589824, 1, 131086, 589824, 1, 65550, 589824, 1, 196612, 589824, 1, 131076, 589824, 1, 131077, 589824, 1, 131078, 589824, 1, 131079, 589824, 1, 131080, 589824, 1, 65544, 589824, 1, 65545, 589824, 1, 65546, 589824, 1, 65547, 589824, 1, 65548, 589824, 1, 65549, 589824, 1, 131075, 589824, 1, 65539, 589824, 1, 65540, 589824, 1, 65541, 589824, 1, 65542, 589824, 1, 65543, 589824, 1, 196611, 589824, 1, 458760, 589824, 1, 458761, 589824, 1, 524296, 589824, 1, 589832, 589824, 1, 655367, 589824, 1, 720902, 589824, 1, 786437, 589824, 1, 851972, 589824, 1, 917509, 589824, 1, 851973, 589824, 1, 983045, 589824, 1, 1048581, 589824, 1, 917508, 589824, 1, 851974, 589824, 1, 786438, 589824, 1, 917510, 589824, 1, 720903, 589824, 1, 786439, 589824, 1, 196613, 589824, 1, -196610, 589824, 1, -262146, 589824, 1, -327683, 589824, 1, -393219, 589824, 1, -589826, 589824, 1, -589825, 589824, 1, -655361, 589824, 1, -655362, 589824, 1, -720898, 589824, 1, -720897, 589824, 1, -851968, 589824, 1, -917504, 589824, 1, -262141, 589824, 1, -262140, 589824, 1, -262139, 589824, 1, -262138, 589824, 1, -262137, 589824, 1, -262136, 589824, 1, -262135, 589824, 1, -327671, 589824, 1, -327670, 589824, 1, -393206, 589824, 1, -458742, 589824, 1, -458743, 589824, 1, -524279, 589824, 1, 327697, 589824, 1, 327694, 589824, 1, -327682, 589824, 1)
 layer_1/name = "Background"
 
-[node name="CheckPoints" type="Node2D" parent="."]
+[node name="CheckPoints" type="Node2D" parent="." unique_id=538145185]
+
+[node name="Special Blocks" type="Node2D" parent="." unique_id=497647987]
+
+[node name="Falling Blocks" type="Node2D" parent="Special Blocks" unique_id=1117506897]
+
+[node name="Lucky Blocks" type="Node2D" parent="Special Blocks" unique_id=1006295325]
+
+[node name="Floors" type="Node2D" parent="Special Blocks" unique_id=594993263]
+
+[node name="Clouds" type="Node2D" parent="Special Blocks" unique_id=1660485746]
+
+[node name="Jump Orbs" type="Node2D" parent="Special Blocks" unique_id=2001220486]
+
+[node name="Ice Spikes" type="Node2D" parent="Special Blocks" unique_id=368907393]
+
+[node name="Ice Hitboxes" type="Node2D" parent="Special Blocks" unique_id=1036705663]
+
+[node name="LavaSpikes" type="Node2D" parent="Special Blocks" unique_id=576245119]
+
+[node name="LavaSpikes2" parent="Special Blocks/LavaSpikes" unique_id=1242110449 instance=ExtResource("2_5fji5")]
+position = Vector2(-138, 431)
+
+[node name="LavaSpikes10" parent="Special Blocks/LavaSpikes" unique_id=401261668 instance=ExtResource("2_5fji5")]
+position = Vector2(76, 91)
+rotation = 2.3561945
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="LavaSpikes9" parent="Special Blocks/LavaSpikes" unique_id=1936277381 instance=ExtResource("2_5fji5")]
+position = Vector2(57.999996, 106)
+rotation = 2.3561945
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="LavaSpikes4" parent="Special Blocks/LavaSpikes" unique_id=1159115969 instance=ExtResource("2_5fji5")]
+position = Vector2(72, 85.00001)
+rotation = 2.3561945
+
+[node name="LavaSpikes5" parent="Special Blocks/LavaSpikes" unique_id=676136706 instance=ExtResource("2_5fji5")]
+position = Vector2(56.000004, 137.00002)
+rotation = -0.7853982
+
+[node name="LavaSpikes6" parent="Special Blocks/LavaSpikes" unique_id=1050467314 instance=ExtResource("2_5fji5")]
+position = Vector2(88, 103)
+rotation = -0.7853982
+
+[node name="LavaSpikes7" parent="Special Blocks/LavaSpikes" unique_id=2036835229 instance=ExtResource("2_5fji5")]
+position = Vector2(72.00001, 119.00001)
+rotation = -0.7853982
+
+[node name="LavaSpikes8" parent="Special Blocks/LavaSpikes" unique_id=365442696 instance=ExtResource("2_5fji5")]
+position = Vector2(42, 118.00001)
+rotation = 2.3561945
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="LavaSpikes14" parent="Special Blocks/LavaSpikes" unique_id=933168186 instance=ExtResource("2_5fji5")]
+position = Vector2(65, 97.00001)
+rotation = 2.3561945
+
+[node name="LavaSpikes15" parent="Special Blocks/LavaSpikes" unique_id=915937807 instance=ExtResource("2_5fji5")]
+position = Vector2(47.000008, 107.00001)
+rotation = 2.3561945
+scale = Vector2(3, 1)
+
+[node name="LavaSpikes16" parent="Special Blocks/LavaSpikes" unique_id=1157552895 instance=ExtResource("2_5fji5")]
+position = Vector2(67, 84.00001)
+rotation = 2.3561945
+
+[node name="LavaSpikes11" parent="Special Blocks/LavaSpikes" unique_id=820719197 instance=ExtResource("2_5fji5")]
+position = Vector2(85, 115.000015)
+rotation = -0.7853982
+scale = Vector2(2, 1)
+
+[node name="LavaSpikes12" parent="Special Blocks/LavaSpikes" unique_id=55549066 instance=ExtResource("2_5fji5")]
+position = Vector2(70.00001, 126.00001)
+rotation = -0.7853982
+scale = Vector2(1, 2)
+
+[node name="LavaSpikes13" parent="Special Blocks/LavaSpikes" unique_id=1319499285 instance=ExtResource("2_5fji5")]
+position = Vector2(63.000008, 139.00002)
+rotation = -0.7853982
+
+[node name="LavaSpikes3" parent="Special Blocks/LavaSpikes" unique_id=901439945 instance=ExtResource("2_5fji5")]
+position = Vector2(-120, 460)
+
+[node name="LavaSpikes18" parent="Special Blocks/LavaSpikes" unique_id=349977718 instance=ExtResource("2_5fji5")]
+position = Vector2(-170, 327)
+
+[node name="LavaSpikes17" parent="Special Blocks/LavaSpikes" unique_id=1382581432 instance=ExtResource("2_5fji5")]
+position = Vector2(-136, 407)
+
+[node name="LavaSpikes19" parent="Special Blocks/LavaSpikes" unique_id=862287706 instance=ExtResource("2_5fji5")]
+position = Vector2(-154, 319)
+
+[node name="LavaSpikes20" parent="Special Blocks/LavaSpikes" unique_id=712536953 instance=ExtResource("2_5fji5")]
+position = Vector2(-136, 319)
+
+[node name="LavaSpikes21" parent="Special Blocks/LavaSpikes" unique_id=364003681 instance=ExtResource("2_5fji5")]
+position = Vector2(-392, 282)
+
+[node name="LavaSpikes22" parent="Special Blocks/LavaSpikes" unique_id=969006250 instance=ExtResource("2_5fji5")]
+position = Vector2(-395, 344)
+
+[node name="LavaSpikes23" parent="Special Blocks/LavaSpikes" unique_id=1148466054 instance=ExtResource("2_5fji5")]
+position = Vector2(-379, 302)
+
+[node name="LavaSpikes24" parent="Special Blocks/LavaSpikes" unique_id=1849289996 instance=ExtResource("2_5fji5")]
+position = Vector2(-396, 301)
+
+[node name="LavaSpikes25" parent="Special Blocks/LavaSpikes" unique_id=239630987 instance=ExtResource("2_5fji5")]
+position = Vector2(-315, 297)
+
+[node name="LavaSpikes26" parent="Special Blocks/LavaSpikes" unique_id=1168556394 instance=ExtResource("2_5fji5")]
+position = Vector2(-357, 281)
+scale = Vector2(4, 1)
+
+[node name="LavaSpikes27" parent="Special Blocks/LavaSpikes" unique_id=1411838117 instance=ExtResource("2_5fji5")]
+position = Vector2(-330, 281)
+
+[node name="LavaSpikes28" parent="Special Blocks/LavaSpikes" unique_id=1939154449 instance=ExtResource("2_5fji5")]
+position = Vector2(-299, 344)
+
+[node name="LavaSpikes29" parent="Special Blocks/LavaSpikes" unique_id=653717698 instance=ExtResource("2_5fji5")]
+position = Vector2(-218, 408)
+
+[node name="LavaSpikes30" parent="Special Blocks/LavaSpikes" unique_id=2014729160 instance=ExtResource("2_5fji5")]
+position = Vector2(-640, 294)
+
+[node name="LavaSpikes31" parent="Special Blocks/LavaSpikes" unique_id=117222800 instance=ExtResource("2_5fji5")]
+position = Vector2(-202, 393)
+
+[node name="LavaSpikes32" parent="Special Blocks/LavaSpikes" unique_id=621978793 instance=ExtResource("2_5fji5")]
+position = Vector2(-186, 360)
+
+[node name="LavaSpikes" parent="Special Blocks/LavaSpikes" unique_id=76394888 instance=ExtResource("2_5fji5")]
+position = Vector2(263, 88)
+rotation = -1.5707964

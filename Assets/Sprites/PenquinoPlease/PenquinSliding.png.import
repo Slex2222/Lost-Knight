@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vp3ns80xwa30"
-path="res://.godot/imported/PenquinGoingDown.png-809d156c684a26d6f77141958b185a6e.ctex"
+uid="uid://1ey11q4hrfhe"
+path="res://.godot/imported/PenquinSliding.png-4fdafb3ede40e9320993e97a49960426.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/PenquinGoingDown.png"
-dest_files=["res://.godot/imported/PenquinGoingDown.png-809d156c684a26d6f77141958b185a6e.ctex"]
+source_file="res://Assets/Sprites/PenquinoPlease/PenquinSliding.png"
+dest_files=["res://.godot/imported/PenquinSliding.png-4fdafb3ede40e9320993e97a49960426.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://oiqtmpyybl2"
-path="res://.godot/imported/PenquinWalking.png-c92ccc21f1877d7f2caf41b646590711.ctex"
+uid="uid://b8hc0u1ckur5j"
+path="res://.godot/imported/DragonDesert.png-a5cdf9149603b1d02d0348a584a09fc0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/PenquinWalking.png"
-dest_files=["res://.godot/imported/PenquinWalking.png-c92ccc21f1877d7f2caf41b646590711.ctex"]
+source_file="res://Assets/Sprites/DragonDesert.png"
+dest_files=["res://.godot/imported/DragonDesert.png-a5cdf9149603b1d02d0348a584a09fc0.ctex"]
 
 [params]
 

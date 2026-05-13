@@ -218,11 +218,11 @@ UnlockWallJump = true
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1344452359]
 
-[node name="Penquin" parent="Enemies" unique_id=993553728 instance=ExtResource("3_c50hu")]
-position = Vector2(-5, 127)
-
 [node name="SnowMan" parent="Enemies" unique_id=1063469290 instance=ExtResource("4_g1tth")]
 position = Vector2(188, 105)
+
+[node name="Penquin" parent="Enemies" unique_id=993553728 instance=ExtResource("3_c50hu")]
+position = Vector2(-13, 128)
 
 [node name="Doors" type="Node2D" parent="." unique_id=1286562327]
 

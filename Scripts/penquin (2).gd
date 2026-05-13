@@ -1,9 +1,10 @@
 extends Area2D
-@onready var Ray_Cast_Right = $RayCastRight
-@onready var Ray_Cast_Left = $RayCastLeft
-@onready var animated_sprite = $AnimatedSprite2D
+@onready var Ray_Cast_Right: RayCast2D = $RayCastRight
+@onready var Ray_Cast_Left: RayCast2D = $RayCastLeft
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var player: CharacterBody2D = $"../../Player"
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+
 const SPEED = 40
 enum PenquinStates {Walking, GoingDown, GoingUp, Sliding}
 @onready var PenquinState = PenquinStates.Walking
@@ -13,12 +14,16 @@ var min_SlidingSpeed = SPEED
 enum EyesStates {Awake, Tired}
 @onready var EyesState = EyesStates.Awake
 
+
+
 func DecidingSpeed():
 	if PenquinState == PenquinStates.Sliding:
 		SlidingSpeed += -1
 	if PenquinState == PenquinStates.Walking:
 		SlidingSpeed += 100
 	SlidingSpeed = clamp(SlidingSpeed, min_SlidingSpeed, max_SlidingSpeed)
+
+
 #Movement
 var direction = -1
 func _process(delta):
