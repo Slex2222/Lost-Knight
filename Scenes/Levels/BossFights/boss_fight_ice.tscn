@@ -270,8 +270,6 @@ UnlockWallJump = true
 
 [node name="YetiBoss" parent="Enemies" unique_id=1484623882 instance=ExtResource("6_vvxr4")]
 position = Vector2(-307, 62)
-Speed = 200
-ChargeSpeed = 3000
 
 [node name="LavaTilemap" type="TileMap" parent="." unique_id=1444826910]
 tile_set = SubResource("TileSet_7apa2")

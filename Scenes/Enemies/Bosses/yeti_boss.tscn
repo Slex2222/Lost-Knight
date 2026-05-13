@@ -1,10 +1,10 @@
-[gd_scene load_steps=10 format=3 uid="uid://ckjxr57cf8ha"]
+[gd_scene format=3 uid="uid://ckjxr57cf8ha"]
 
 [ext_resource type="Texture2D" uid="uid://cmei8s2gnhlny" path="res://Assets/Sprites/Yeti.png" id="1_a4fye"]
 [ext_resource type="Script" uid="uid://brv7q84stgnu8" path="res://Scripts/yeti_boss.gd" id="1_draab"]
 [ext_resource type="Texture2D" uid="uid://ljyweb7yxa2u" path="res://Assets/Sprites/GUI/ProgressBar/UnderTestBar.png" id="3_bhimp"]
 [ext_resource type="Texture2D" uid="uid://dfcy2aey1wee7" path="res://Assets/Sprites/GUI/ProgressBar/ProgressTestBar.png" id="4_qfvif"]
-[ext_resource type="Script" uid="uid://chicn01a42rgy" path="res://Scripts/progress_bar.gd" id="5_eejhc"]
+[ext_resource type="Script" uid="uid://q5jg1syenihe" path="res://Scripts/yetiprogress_bar.gd" id="5_bhimp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_draab"]
 atlas = ExtResource("1_a4fye")
@@ -27,27 +27,27 @@ size = Vector2(28, 37)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhimp"]
 size = Vector2(32.000027, 46.6865)
 
-[node name="YetiBoss" type="CharacterBody2D" groups=["Yeti"]]
+[node name="YetiBoss" type="CharacterBody2D" unique_id=244708563 groups=["Yeti"]]
 script = ExtResource("1_draab")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=257297170]
 sprite_frames = SubResource("SpriteFrames_3p1pu")
 
-[node name="HurtBox" type="CollisionShape2D" parent="."]
+[node name="HurtBox" type="CollisionShape2D" parent="." unique_id=1799088122]
 position = Vector2(1, 13.5)
 shape = SubResource("RectangleShape2D_dr712")
 
-[node name="HitBox" type="Area2D" parent="."]
+[node name="HitBox" type="Area2D" parent="." unique_id=876318760]
 scale = Vector2(1, 0.8139398)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=375834384]
 position = Vector2(0.99999845, 14.743102)
 scale = Vector2(0.999999, 0.9999998)
 shape = SubResource("RectangleShape2D_bhimp")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2117268787]
 
-[node name="ProgressBar" type="TextureProgressBar" parent="CanvasLayer"]
+[node name="ProgressBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=1645857616]
 anchors_preset = -1
 anchor_left = 0.98
 anchor_top = 0.02
@@ -62,7 +62,7 @@ max_value = 4.0
 value = 4.0
 texture_under = ExtResource("3_bhimp")
 texture_progress = ExtResource("4_qfvif")
-script = ExtResource("5_eejhc")
+script = ExtResource("5_bhimp")
 metadata/_edit_use_anchors_ = true
 
 [connection signal="body_entered" from="HitBox" to="." method="PlayerEntered"]

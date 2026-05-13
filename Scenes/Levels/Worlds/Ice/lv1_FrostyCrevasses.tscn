@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://pieifhsshs04"]
+[gd_scene format=3 uid="uid://spliaftedn2e"]
 
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="1_yrl3q"]
 [ext_resource type="PackedScene" uid="uid://bone1auovv22c" path="res://Scenes/Doors/ice_door.tscn" id="2_y563p"]

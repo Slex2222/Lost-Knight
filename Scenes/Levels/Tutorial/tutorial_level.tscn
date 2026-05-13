@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://b2gm8p7q2tomb"]
+[gd_scene format=3 uid="uid://b2gm8p7q2tomb"]
 
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="1_dbsss"]
 [ext_resource type="PackedScene" uid="uid://bklh35gdwq5tr" path="res://Scenes/Other/background_tutorial.tscn" id="1_xtent"]
@@ -6,7 +6,6 @@
 [ext_resource type="FontFile" uid="uid://bny7e5xl0c57d" path="res://Assets/fonts/PixelOperator8.ttf" id="4_qn7il"]
 [ext_resource type="PackedScene" uid="uid://degxv8ru5m7en" path="res://Scenes/Doors/mini_level_door.tscn" id="5_ddnop"]
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="5_xmq1d"]
-[ext_resource type="PackedScene" uid="uid://cxa7mhhn1glb8" path="res://Scenes/Npc's/npc_priest.tscn" id="6_ddnop"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dbsss"]
 texture = ExtResource("5_xmq1d")
@@ -197,21 +196,21 @@ texture = ExtResource("5_xmq1d")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_dbsss")
 
-[node name="TutorialLevel" type="Node2D"]
+[node name="TutorialLevel" type="Node2D" unique_id=358903913]
 
-[node name="BackgroundTutorial" parent="." instance=ExtResource("1_xtent")]
+[node name="BackgroundTutorial" parent="." unique_id=323291117 instance=ExtResource("1_xtent")]
 position = Vector2(0, -8)
 scale = Vector2(14, 14)
 
-[node name="Player" parent="." instance=ExtResource("1_dbsss")]
+[node name="Player" parent="." unique_id=1547072642 instance=ExtResource("1_dbsss")]
 position = Vector2(-104, 0)
 
-[node name="Enemies" type="Node2D" parent="."]
+[node name="Enemies" type="Node2D" parent="." unique_id=1313742536]
 
-[node name="Death zone" parent="." instance=ExtResource("4_nw6pe")]
+[node name="Death zone" parent="." unique_id=1539005568 instance=ExtResource("4_nw6pe")]
 position = Vector2(24, 264)
 
-[node name="Tilemap" type="TileMap" parent="."]
+[node name="Tilemap" type="TileMap" parent="." unique_id=1761565482]
 tile_set = SubResource("TileSet_ne8ca")
 format = 2
 layer_0/name = "Frontground"
@@ -219,19 +218,19 @@ layer_0/z_index = 1
 layer_0/tile_data = PackedInt32Array(131069, 0, 0, 131070, 0, 0, 131071, 0, 0, 65536, 0, 0, 65537, 0, 0, 65538, 0, 0, 65539, 0, 0, 65540, 0, 0, 65541, 0, 0, 65542, 0, 0, 65543, 0, 0, 65544, 0, 0, 131068, 0, 0, 131067, 0, 0, 131066, 0, 0, 131065, 0, 0, 131064, 0, 0, 196600, 65536, 1, 262136, 0, 1, 262137, 65536, 0, 196601, 0, 1, 262138, 0, 1, 196602, 0, 1, 196603, 0, 1, 262139, 0, 1, 262140, 65536, 1, 196604, 0, 1, 262141, 0, 1, 196605, 0, 1, 196606, 0, 1, 262142, 0, 1, 262143, 0, 1, 196607, 0, 1, 131072, 0, 1, 131073, 65536, 0, 196608, 0, 1, 196609, 0, 1, 196610, 0, 1, 131074, 0, 1, 196611, 0, 1, 131075, 0, 1, 131076, 0, 1, 196612, 0, 1, 131077, 0, 1, 196613, 0, 1, 196614, 65536, 1, 131078, 0, 1, 131079, 0, 1, 131080, 65536, 0, 196616, 0, 1, 196615, 0, 1, 65545, 0, 0, 65546, 0, 0, 65547, 0, 0, 65548, 0, 0, 65549, 0, 0, 65550, 0, 0, 65551, 0, 1, 131081, 0, 1, 196617, 0, 1, 131082, 0, 1, 196618, 0, 1, 131083, 65536, 1, 196619, 0, 1, 131084, 0, 1, 196620, 0, 1, 131085, 0, 1, 196621, 0, 1, 131086, 0, 1, 196622, 65536, 1, 131087, 0, 1, 196623, 0, 1, -65521, 0, 0, 15, 0, 1, -65520, 0, 0, -65519, 0, 0, -65518, 0, 0, -65517, 0, 0, -65516, 0, 0, -65515, 0, 0, -65514, 0, 0, 16, 0, 1, 17, 65536, 1, 18, 0, 1, 19, 0, 1, 20, 0, 1, 21, 0, 1, 22, 0, 1, 65558, 0, 1, 65557, 65536, 1, 65556, 0, 1, 65555, 0, 1, 65554, 0, 1, 65553, 0, 1, 65552, 0, 1, -65511, 0, 0, -65510, 0, 0, -65509, 0, 0, -65508, 0, 0, -65507, 0, 0, 25, 0, 1, 65561, 0, 1, 65562, 65536, 1, 26, 0, 1, 65563, 0, 1, 27, 0, 1, 28, 0, 1, 65564, 0, 1, 65565, 0, 1, 29, 65536, 1)
 layer_1/name = "Background"
 
-[node name="Special Blocks" type="Node2D" parent="."]
+[node name="Special Blocks" type="Node2D" parent="." unique_id=926250477]
 
-[node name="Falling Blocks" type="Node2D" parent="Special Blocks"]
+[node name="Falling Blocks" type="Node2D" parent="Special Blocks" unique_id=262168069]
 
-[node name="Lucky Blocks" type="Node2D" parent="Special Blocks"]
+[node name="Lucky Blocks" type="Node2D" parent="Special Blocks" unique_id=1060032613]
 
-[node name="Floors" type="Node2D" parent="Special Blocks"]
+[node name="Floors" type="Node2D" parent="Special Blocks" unique_id=405053816]
 
-[node name="Clouds" type="Node2D" parent="Special Blocks"]
+[node name="Clouds" type="Node2D" parent="Special Blocks" unique_id=1972605529]
 
-[node name="Labels" type="Node2D" parent="."]
+[node name="Labels" type="Node2D" parent="." unique_id=689945731]
 
-[node name="Label" type="Label" parent="Labels"]
+[node name="Label" type="Label" parent="Labels" unique_id=921368037]
 offset_left = -112.0
 offset_top = -32.0
 offset_right = 113.0
@@ -241,12 +240,9 @@ theme_override_fonts/font = ExtResource("4_qn7il")
 theme_override_font_sizes/font_size = 8
 text = "Use A-D or The arrow keys to walk."
 
-[node name="Doors" type="Node2D" parent="."]
+[node name="Doors" type="Node2D" parent="." unique_id=1970769932]
 
-[node name="MiniLevel" type="Node2D" parent="Doors"]
+[node name="MiniLevel" type="Node2D" parent="Doors" unique_id=321470280]
 
-[node name="MiniLevelDoor" parent="Doors/MiniLevel" instance=ExtResource("5_ddnop")]
+[node name="MiniLevelDoor" parent="Doors/MiniLevel" unique_id=1468805884 instance=ExtResource("5_ddnop")]
 position = Vector2(464, -32)
-
-[node name="Npc Priest" parent="." instance=ExtResource("6_ddnop")]
-position = Vector2(217, 1)

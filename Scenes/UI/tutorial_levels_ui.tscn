@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://dgqncdq2gugbb"]
+[gd_scene format=3 uid="uid://dgqncdq2gugbb"]
 
 [ext_resource type="Script" uid="uid://djpxegnid5wyb" path="res://Scripts/tutorial_levels_ui.gd" id="1_h3rhx"]
 [ext_resource type="Texture2D" uid="uid://cfb51570nsyfd" path="res://Assets/Sprites/GUI/Level/Button/Unlocked/Default.png" id="1_rhvmw"]
@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://s16q3notnxjg" path="res://Assets/Sprites/GUI/Level/Button/Locked/Hover.png" id="6_dq732"]
 [ext_resource type="Texture2D" uid="uid://2xc7si36nx5x" path="res://Assets/Sprites/GUI/Buttons/Square-Medium/Home/Hover.png" id="6_mnia8"]
 
-[node name="TutorialLevelsUI" type="Control"]
+[node name="TutorialLevelsUI" type="Control" unique_id=1667305206]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,7 +21,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_h3rhx")
 
-[node name="Level1Unable" type="TextureButton" parent="."]
+[node name="Level1Unable" type="TextureButton" parent="." unique_id=1722657784]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.167
@@ -36,7 +36,7 @@ grow_vertical = 2
 texture_normal = ExtResource("1_rhvmw")
 texture_hover = ExtResource("2_b3lhg")
 
-[node name="Label" type="Label" parent="Level1Unable"]
+[node name="Label" type="Label" parent="Level1Unable" unique_id=1218919796]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -54,7 +54,7 @@ theme_override_font_sizes/font_size = 36
 text = "1"
 horizontal_alignment = 1
 
-[node name="Level1Locked" type="TextureButton" parent="."]
+[node name="Level1Locked" type="TextureButton" parent="." unique_id=1539683722]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -70,7 +70,7 @@ grow_vertical = 2
 texture_normal = ExtResource("5_bs26s")
 texture_hover = ExtResource("6_dq732")
 
-[node name="Level2Unable" type="TextureButton" parent="."]
+[node name="Level2Unable" type="TextureButton" parent="." unique_id=684424983]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -88,7 +88,7 @@ disabled = true
 texture_normal = ExtResource("1_rhvmw")
 texture_hover = ExtResource("2_b3lhg")
 
-[node name="Label" type="Label" parent="Level2Unable"]
+[node name="Label" type="Label" parent="Level2Unable" unique_id=1774654352]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -106,7 +106,7 @@ theme_override_font_sizes/font_size = 36
 text = "2"
 horizontal_alignment = 1
 
-[node name="Level2Locked" type="TextureButton" parent="."]
+[node name="Level2Locked" type="TextureButton" parent="." unique_id=1650062655]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.334
@@ -121,7 +121,7 @@ grow_vertical = 2
 texture_normal = ExtResource("5_bs26s")
 texture_hover = ExtResource("6_dq732")
 
-[node name="Level3Unable" type="TextureButton" parent="."]
+[node name="Level3Unable" type="TextureButton" parent="." unique_id=1639483456]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -138,7 +138,7 @@ disabled = true
 texture_normal = ExtResource("1_rhvmw")
 texture_hover = ExtResource("2_b3lhg")
 
-[node name="Label" type="Label" parent="Level3Unable"]
+[node name="Label" type="Label" parent="Level3Unable" unique_id=578186402]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -156,7 +156,7 @@ theme_override_font_sizes/font_size = 36
 text = "3"
 horizontal_alignment = 1
 
-[node name="Level3Locked" type="TextureButton" parent="."]
+[node name="Level3Locked" type="TextureButton" parent="." unique_id=404118865]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.501
@@ -171,7 +171,7 @@ grow_vertical = 2
 texture_normal = ExtResource("5_bs26s")
 texture_hover = ExtResource("6_dq732")
 
-[node name="Level4Unable" type="TextureButton" parent="."]
+[node name="Level4Unable" type="TextureButton" parent="." unique_id=1682048247]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -188,7 +188,7 @@ disabled = true
 texture_normal = ExtResource("1_rhvmw")
 texture_hover = ExtResource("2_b3lhg")
 
-[node name="Label" type="Label" parent="Level4Unable"]
+[node name="Label" type="Label" parent="Level4Unable" unique_id=1457198163]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -206,7 +206,7 @@ theme_override_font_sizes/font_size = 36
 text = "4"
 horizontal_alignment = 1
 
-[node name="Level4Locked" type="TextureButton" parent="."]
+[node name="Level4Locked" type="TextureButton" parent="." unique_id=1994823245]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.668
@@ -221,7 +221,7 @@ grow_vertical = 2
 texture_normal = ExtResource("5_bs26s")
 texture_hover = ExtResource("6_dq732")
 
-[node name="Level5Unable" type="TextureButton" parent="."]
+[node name="Level5Unable" type="TextureButton" parent="." unique_id=2073183848]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -238,7 +238,7 @@ disabled = true
 texture_normal = ExtResource("1_rhvmw")
 texture_hover = ExtResource("2_b3lhg")
 
-[node name="Label" type="Label" parent="Level5Unable"]
+[node name="Label" type="Label" parent="Level5Unable" unique_id=1028504823]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -256,7 +256,7 @@ theme_override_font_sizes/font_size = 36
 text = "5"
 horizontal_alignment = 1
 
-[node name="Level5Locked" type="TextureButton" parent="."]
+[node name="Level5Locked" type="TextureButton" parent="." unique_id=528693243]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.835
@@ -271,7 +271,7 @@ grow_vertical = 2
 texture_normal = ExtResource("5_bs26s")
 texture_hover = ExtResource("6_dq732")
 
-[node name="ArrowBack" type="TextureButton" parent="."]
+[node name="ArrowBack" type="TextureButton" parent="." unique_id=633968994]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.05
@@ -284,7 +284,7 @@ grow_vertical = 0
 texture_normal = ExtResource("3_l1d6e")
 texture_hover = ExtResource("4_bjnef")
 
-[node name="Home" type="TextureButton" parent="."]
+[node name="Home" type="TextureButton" parent="." unique_id=1114122928]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.95

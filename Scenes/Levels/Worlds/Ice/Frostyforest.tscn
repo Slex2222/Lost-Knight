@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://hl1xgcpk13pc"]
+[gd_scene format=3 uid="uid://dq4mi63wik43v"]
 
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="1_4xmdl"]
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="2_meqig"]

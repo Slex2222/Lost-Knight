@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3 uid="uid://cdqieucn5j2op"]
+[gd_scene format=3 uid="uid://cdqieucn5j2op"]
 
 [ext_resource type="Script" uid="uid://i20wpcrt3ly" path="res://Scripts/cactus_boss.gd" id="1_11nw8"]
 [ext_resource type="Texture2D" uid="uid://ucg21svl5ugd" path="res://Assets/Sprites/cactus.png" id="1_nbndn"]
@@ -212,29 +212,29 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="CactusBoss1" type="Area2D"]
+[node name="CactusBoss1" type="Area2D" unique_id=1298580867]
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_11nw8")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1069214327]
 position = Vector2(1, -17)
 shape = SubResource("CapsuleShape2D_11nw8")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=284816005]
 position = Vector2(1, -22)
 sprite_frames = SubResource("SpriteFrames_7ha3i")
 animation = &"SpikeSpit"
 frame = 10
 frame_progress = 1.0
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1899960440]
 position = Vector2(-2, 9)
 texture = ExtResource("2_xsegn")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1657845476]
 
-[node name="ProgressBar" type="TextureProgressBar" parent="CanvasLayer"]
+[node name="ProgressBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=2130302013]
 anchors_preset = -1
 anchor_left = 0.98
 anchor_top = 0.02
