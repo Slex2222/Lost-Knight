@@ -41,28 +41,29 @@ func CheckIfDuneWorldIsUnlocked():
 
 
 func Level1Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Dunes/lv_1_dunes.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Dunes/DunesLevel1.tscn")
 	GameState.current_level = [1, 1]
 	GameState.LatestCheckPointPos = null
 
 
+
 func Level2Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Dunes/lv_2_dunes.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Dunes/DunesLevel2.tscn")
 	GameState.current_level = [1, 2]
 	GameState.LatestCheckPointPos = null
 
 func Level3Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Dunes/lv_3_dunes.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Dunes/DunesLevel3.tscn")
 	GameState.current_level = [1, 3]
 	GameState.LatestCheckPointPos = null
 
 func Level4Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Dunes/lv_4_dunes.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Dunes/DunesLevel4.tscn")
 	GameState.current_level = [1, 4]
 	GameState.LatestCheckPointPos = null
 
 func Level5Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Dunes/lv_5_dunes.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Dunes/DunesLevel5.tscn")
 	GameState.current_level = [1, 5]
 	GameState.LatestCheckPointPos = null
 

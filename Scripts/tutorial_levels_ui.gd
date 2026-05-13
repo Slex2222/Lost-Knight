@@ -26,28 +26,28 @@ func UnlockNextLevel(CurrentLevel):
 	show_level_unable(CurrentLevel + 1)
 
 func Level1Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Mini/mini_level_1.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Mini/TutLevel1.tscn")
 	GameState.current_level = [0, 1]
 	GameState.LatestCheckPointPos = null
 
 
 func Level2Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Mini/mini_level_2.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Mini/TutLevel2.tscn")
 	GameState.current_level = [0, 2]
 	GameState.LatestCheckPointPos = null
 
 func Level3Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Mini/mini_level_3.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Mini/TutLevel3.tscn")
 	GameState.current_level = [0, 3]
 	GameState.LatestCheckPointPos = null
 
 func Level4Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Mini/mini_level_4.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Mini/TutLevel4.tscn")
 	GameState.current_level = [0, 4]
 	GameState.LatestCheckPointPos = null
 
 func Level5Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Mini/mini_level_5.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Mini/TutLevel5.tscn")
 	GameState.current_level = [0, 5]
 	GameState.LatestCheckPointPos = null
 
