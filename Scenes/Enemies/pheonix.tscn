@@ -1,0 +1,126 @@
+[gd_scene load_steps=19 format=3 uid="uid://bcujwajetcycr"]
+
+[ext_resource type="Script" uid="uid://cps660tqfb8fx" path="res://Scripts/pheonix.gd" id="1_i3od0"]
+[ext_resource type="Texture2D" uid="uid://b2cyvxvn8b625" path="res://Assets/Sprites/Pheonix/PheonixFlyAnimation.png" id="2_yp3j8"]
+[ext_resource type="Texture2D" uid="uid://ux2cf3hd5nwb" path="res://Assets/Sprites/Pheonix/PheonixKnockBackAnimation.png" id="3_551bk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tgnr7"]
+radius = 6.0827627
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqnsr"]
+atlas = ExtResource("2_yp3j8")
+region = Rect2(0, 0, 30, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epb0v"]
+atlas = ExtResource("2_yp3j8")
+region = Rect2(30, 0, 30, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80330"]
+atlas = ExtResource("2_yp3j8")
+region = Rect2(60, 0, 30, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7ojd"]
+atlas = ExtResource("2_yp3j8")
+region = Rect2(90, 0, 30, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0us0"]
+atlas = ExtResource("2_yp3j8")
+region = Rect2(120, 0, 30, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oxgmw"]
+atlas = ExtResource("2_yp3j8")
+region = Rect2(150, 0, 30, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ky40y"]
+atlas = ExtResource("3_551bk")
+region = Rect2(0, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qg2i5"]
+atlas = ExtResource("3_551bk")
+region = Rect2(48, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_er4h0"]
+atlas = ExtResource("3_551bk")
+region = Rect2(96, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ia852"]
+atlas = ExtResource("3_551bk")
+region = Rect2(144, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fwynf"]
+atlas = ExtResource("3_551bk")
+region = Rect2(192, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmtpe"]
+atlas = ExtResource("3_551bk")
+region = Rect2(240, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqca1"]
+atlas = ExtResource("3_551bk")
+region = Rect2(288, 0, 48, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xqtcy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fqnsr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epb0v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_80330")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g7ojd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n0us0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oxgmw")
+}],
+"loop": true,
+"name": &"Fly",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ky40y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qg2i5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_er4h0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ia852")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fwynf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmtpe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eqca1")
+}],
+"loop": false,
+"name": &"KnockBackAttack",
+"speed": 10.0
+}]
+
+[node name="Pheonix" type="Area2D"]
+script = ExtResource("1_i3od0")
+
+[node name="Hitbox" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tgnr7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -11)
+sprite_frames = SubResource("SpriteFrames_xqtcy")
+animation = &"Fly"
+autoplay = "Fly"
+frame_progress = 0.73265296

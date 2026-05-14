@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cqetrjf1kwh2b"]
+[gd_scene load_steps=15 format=3 uid="uid://cqetrjf1kwh2b"]
 
 [ext_resource type="PackedScene" uid="uid://bklh35gdwq5tr" path="res://Scenes/Other/background_tutorial.tscn" id="1_85tjp"]
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="1_x3i34"]
@@ -247,57 +247,59 @@ texture = ExtResource("3_m8hxg")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_8omyy")
 
-[node name="MiniLevel5" type="Node2D" unique_id=935845161]
+[node name="MiniLevel5" type="Node2D"]
 
-[node name="BackgroundTutorial" parent="." unique_id=1360811371 instance=ExtResource("1_85tjp")]
+[node name="BackgroundTutorial" parent="." instance=ExtResource("1_85tjp")]
 position = Vector2(8, -88)
 scale = Vector2(12, 12)
 
-[node name="Player" parent="." unique_id=1110088720 instance=ExtResource("1_x3i34")]
+[node name="Player" parent="." instance=ExtResource("1_x3i34")]
 position = Vector2(8, 8)
 
-[node name="Enemies" type="Node2D" parent="." unique_id=610598388]
+[node name="Enemies" type="Node2D" parent="."]
 
-[node name="Blue_Enemy" parent="Enemies" unique_id=964944571 instance=ExtResource("2_6etbk")]
+[node name="Blue_Enemy" parent="Enemies" instance=ExtResource("2_6etbk")]
 position = Vector2(624, -112)
 ShootDelay = 1.5
 
-[node name="Red_Enemy" parent="Enemies" unique_id=2046423901 instance=ExtResource("3_afiyf")]
+[node name="Red_Enemy" parent="Enemies" instance=ExtResource("3_afiyf")]
 position = Vector2(192, -240)
 
-[node name="Death zone" parent="." unique_id=327568815 instance=ExtResource("2_7w2kp")]
+[node name="Death zone" parent="." instance=ExtResource("2_7w2kp")]
 position = Vector2(24, 184)
 
-[node name="Special Blocks" type="Node2D" parent="." unique_id=636726460]
+[node name="Special Blocks" type="Node2D" parent="."]
 
-[node name="Falling Blocks" type="Node2D" parent="Special Blocks" unique_id=155846438]
+[node name="Falling Blocks" type="Node2D" parent="Special Blocks"]
 
-[node name="Lucky Blocks" type="Node2D" parent="Special Blocks" unique_id=316706642]
+[node name="Lucky Blocks" type="Node2D" parent="Special Blocks"]
 
-[node name="Floors" type="Node2D" parent="Special Blocks" unique_id=182661358]
+[node name="Floors" type="Node2D" parent="Special Blocks"]
 
-[node name="Floor" parent="Special Blocks/Floors" unique_id=963750682 instance=ExtResource("5_85tjp")]
+[node name="Floor" parent="Special Blocks/Floors" instance=ExtResource("5_85tjp")]
 position = Vector2(288, 8)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Special Blocks/Floors/Floor" unique_id=1326567227]
-libraries/ = SubResource("AnimationLibrary_yula5")
-autoplay = &"fly"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Special Blocks/Floors/Floor"]
+libraries = {
+&"": SubResource("AnimationLibrary_yula5")
+}
+autoplay = "fly"
 
-[node name="Clouds" type="Node2D" parent="Special Blocks" unique_id=1895431702]
+[node name="Clouds" type="Node2D" parent="Special Blocks"]
 
-[node name="Cloud" parent="Special Blocks/Clouds" unique_id=1826883323 instance=ExtResource("6_ax6fw")]
+[node name="Cloud" parent="Special Blocks/Clouds" instance=ExtResource("6_ax6fw")]
 position = Vector2(520, -112)
 
-[node name="Cloud2" parent="Special Blocks/Clouds" unique_id=1259987023 instance=ExtResource("6_ax6fw")]
+[node name="Cloud2" parent="Special Blocks/Clouds" instance=ExtResource("6_ax6fw")]
 position = Vector2(592, -152)
 
-[node name="Cloud3" parent="Special Blocks/Clouds" unique_id=1451491146 instance=ExtResource("6_ax6fw")]
+[node name="Cloud3" parent="Special Blocks/Clouds" instance=ExtResource("6_ax6fw")]
 position = Vector2(520, -184)
 
-[node name="Cloud4" parent="Special Blocks/Clouds" unique_id=1868111326 instance=ExtResource("6_ax6fw")]
+[node name="Cloud4" parent="Special Blocks/Clouds" instance=ExtResource("6_ax6fw")]
 position = Vector2(-72, -280)
 
-[node name="Tilemap" type="TileMap" parent="." unique_id=717842895]
+[node name="Tilemap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_tpica")
 format = 2
 layer_0/name = "Frontground"
@@ -305,8 +307,8 @@ layer_0/z_index = 1
 layer_0/tile_data = PackedInt32Array(131071, 0, 0, 65536, 0, 0, 65537, 0, 0, 65538, 0, 0, 6, 0, 0, 7, 0, 0, 8, 0, 0, 9, 0, 0, 12, 720896, 0, 13, 0, 0, 14, 0, 0, 15, 0, 0, 16, 0, 0, -327653, 0, 0, -327652, 0, 0, -327651, 0, 0, -327650, 0, 0, -851941, 0, 0, -851940, 0, 0, -917481, 0, 0, -917480, 0, 0, -983021, 0, 0, -983020, 0, 0, -983024, 0, 0, -983025, 0, 0, -983026, 0, 0, -983027, 0, 0, -983028, 0, 0, -983029, 0, 0, -983030, 0, 0, -983031, 0, 0, -983032, 65536, 0, -983023, 0, 1, -1048559, 0, 0, -1048568, 0, 0, -917487, 65536, 1, -917488, 65536, 1, -917489, 0, 1, -917490, 0, 1, -917491, 0, 1, -917492, 0, 1, -917493, 65536, 1, -917494, 0, 1, -917495, 0, 1, -917496, 0, 1, -1048569, 720896, 0, -1048573, 0, 0, -1048572, 0, 0, -1179648, 0, 0, -1179647, 0, 0, -1114112, 65536, 0, -1114111, 0, 1, -983037, 0, 1, -983036, 65536, 1, -917485, 0, 1, -917484, 0, 1, -851945, 65536, 1, -851944, 0, 1, -786405, 65536, 1, -786404, 0, 1, -262117, 65536, 1, -196581, 0, 1, -196580, 0, 1, -262116, 0, 1, -262115, 65536, 1, -196579, 65536, 1, -262114, 0, 1, 65549, 0, 1, 65550, 65536, 0, 65551, 0, 1, 65552, 65536, 1, 65542, 0, 1, 65543, 65536, 1, 65544, 0, 1, 65545, 0, 1, 196607, 0, 1, 131072, 65536, 0, 131073, 0, 1, 131074, 0, 1, -1114122, 0, 0, -1114123, 0, 0, -1114124, 0, 0, -1114125, 0, 0, -1048586, 0, 1, -1048587, 0, 1, -1048588, 0, 1, -1048589, 65536, 1, -1048590, 0, 1, -1114126, 0, 0, -983053, 0, 1, -983052, 0, 1, -983051, 65536, 0, -1245180, 0, 3, -1179644, 0, 4, -1114108, 0, 5, -1048556, 65536, 3, -917477, 65536, 6, -1179661, 65536, 4, 196608, 0, 1, 196609, 0, 1, 262144, 65536, 1, 327680, 0, 1, 196615, 0, 1, 196616, 0, 1, 262152, 0, 1, 131080, 65536, 1, 131081, 0, 1, 131079, 0, 1, 131085, 0, 1, 131086, 0, 1, 131087, 0, 1, 196623, 0, 1, 196622, 0, 1, 131088, 0, 1, 262158, 65536, 1, -131044, 65536, 1, -65508, 65536, 1, 65565, 0, 1, -65507, 0, 1, -131043, 0, 1, 29, 65536, 1, -131045, 0, 1, -196578, 0, 1, -720868, 65536, 1, -786409, 0, 1, -786408, 0, 1, -720873, 0, 1, -851949, 0, 1, -851948, 65536, 0, -786412, 65536, 0, -851959, 0, 1, -851958, 65536, 1, -851957, 0, 1, -786421, 0, 1, -720884, 65536, 1, -655348, 0, 1, -589811, 0, 1, -655346, 0, 1, -720882, 65536, 1, -720881, 0, 1, -720880, 0, 1, -786416, 0, 1, -851952, 65536, 1, -851951, 0, 1, -786422, 0, 1, -655347, 65536, 1, -720883, 65536, 1, -786419, 0, 1, -851955, 0, 1, -851956, 0, 1, -786420, 65536, 1, -786418, 0, 1, -786417, 0, 1, -851953, 0, 1, -851954, 65536, 1, -917500, 0, 1, -917501, 0, 1, -851964, 65536, 1, -1048576, 0, 1, -983040, 65536, 1, -1048575, 65536, 1, -983054, 65536, 1, -917517, 0, 1, -851981, 65536, 1, -851980, 0, 1, -786444, 0, 1, -917516, 65536, 1, -917515, 0, 1)
 layer_1/name = "Background"
 
-[node name="Doors" type="Node2D" parent="." unique_id=2053093396]
+[node name="Doors" type="Node2D" parent="."]
 
-[node name="MiniLevelDoor" parent="Doors" unique_id=73131280 instance=ExtResource("8_afiyf")]
+[node name="MiniLevelDoor" parent="Doors" instance=ExtResource("8_afiyf")]
 position = Vector2(-168, -304)
 current_level = 5

@@ -243,7 +243,6 @@ shape = SubResource("RectangleShape2D_al0t6")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(2, 2)
-position_smoothing_speed = 2.0
 script = ExtResource("2_mtuoh")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

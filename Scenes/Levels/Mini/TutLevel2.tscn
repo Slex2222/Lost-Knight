@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dptgi3injirii"]
+[gd_scene load_steps=18 format=3 uid="uid://dptgi3injirii"]
 
 [ext_resource type="PackedScene" uid="uid://bklh35gdwq5tr" path="res://Scenes/Other/background_tutorial.tscn" id="1_7obeu"]
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="1_r73wk"]
@@ -310,21 +310,21 @@ _data = {
 &"RESET": SubResource("Animation_oqgv5")
 }
 
-[node name="MiniLevel4" type="Node2D" unique_id=579302834]
+[node name="MiniLevel4" type="Node2D"]
 
-[node name="BackgroundTutorial" parent="." unique_id=776047451 instance=ExtResource("1_7obeu")]
+[node name="BackgroundTutorial" parent="." instance=ExtResource("1_7obeu")]
 position = Vector2(8, -8)
 scale = Vector2(12, 12)
 
-[node name="Player" parent="." unique_id=770878970 instance=ExtResource("1_r73wk")]
+[node name="Player" parent="." instance=ExtResource("1_r73wk")]
 position = Vector2(8, 8)
 
-[node name="Enemies" type="Node2D" parent="." unique_id=776572048]
+[node name="Enemies" type="Node2D" parent="."]
 
-[node name="Death zone" parent="." unique_id=111678611 instance=ExtResource("2_r34c4")]
+[node name="Death zone" parent="." instance=ExtResource("2_r34c4")]
 position = Vector2(24, 264)
 
-[node name="Tilemap" type="TileMap" parent="." unique_id=55024836]
+[node name="Tilemap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_vrb7v")
 format = 2
 layer_0/name = "Frontground"
@@ -332,39 +332,45 @@ layer_0/z_index = 1
 layer_0/tile_data = PackedInt32Array(131071, 0, 0, 65536, 0, 0, 65537, 0, 0, 65538, 0, 0, 262151, 0, 0, 262152, 0, 0, 262153, 0, 0, 262154, 0, 0, 262174, 0, 0, 262175, 0, 0, 262176, 0, 0, 262177, 0, 0, -524252, 0, 0, -524251, 0, 0, -524250, 0, 0, -524249, 0, 0, -1114058, 0, 0, -1114056, 0, 0, -1114055, 0, 0, -1048522, 0, 1, -1048521, 0, 1, -1048520, 0, 1, -1048519, 0, 1, -1114057, 0, 0, 196607, 65536, 1, 131072, 0, 1, 196609, 65536, 1, 262145, 0, 1, 327681, 65536, 1, 131074, 0, 1, 131073, 0, 1, 196608, 0, 1, 262144, 65536, 1, 327687, 0, 1, 327688, 0, 1, 393224, 0, 1, 458760, 0, 1, 524296, 65536, 1, 589832, 0, 1, 458761, 65536, 1, 393225, 0, 1, 327689, 65536, 1, 327690, 0, 1, 327710, 65536, 1, 327711, 0, 1, 393247, 0, 1, 458783, 0, 1, 524319, 0, 1, 589855, 0, 1, 655392, 0, 1, 589856, 65536, 1, 524320, 0, 1, 458784, 65536, 1, 393248, 65536, 1, 327713, 0, 1, 393249, 0, 1, 327712, 0, 1, 458785, 0, 1, -458716, 0, 1, -458715, 65536, 1, -393178, 65536, 1, -327642, 65536, 1, -327641, 0, 1, -262105, 65536, 1, -196569, 65536, 1, -131034, 65536, 1, -65498, 65536, 1, -196570, 0, 1, -458713, 65536, 1, -262106, 0, 1, -458714, 0, 1, -393177, 65536, 1, -393179, 65536, 1, -327643, 65536, 1, -1114054, 0, 0, -1114053, 0, 0, -1048517, 65536, 0, -982982, 65536, 0, -917446, 65536, 0, -917447, 0, 1, -851911, 65536, 0, -786375, 65536, 0, -720840, 0, 1, -655304, 65536, 0, -589768, 65536, 0, -786376, 0, 1, -851912, 0, 1, -917449, 0, 1, -982985, 0, 1, -982986, 65536, 0, -1048518, 0, 1, -982983, 0, 1, -982984, 0, 1, -917448, 0, 1, -1310661, 0, 3, -1245125, 0, 4, -1179589, 0, 5, 196640, 65536, 4, -589788, 65536, 4)
 layer_1/name = "Background"
 
-[node name="Special Blocks" type="Node2D" parent="." unique_id=165541021]
+[node name="Special Blocks" type="Node2D" parent="."]
 
-[node name="Falling Blocks" type="Node2D" parent="Special Blocks" unique_id=1628586745]
+[node name="Falling Blocks" type="Node2D" parent="Special Blocks"]
 
-[node name="Lucky Blocks" type="Node2D" parent="Special Blocks" unique_id=636936361]
+[node name="Lucky Blocks" type="Node2D" parent="Special Blocks"]
 
-[node name="Floors" type="Node2D" parent="Special Blocks" unique_id=1007528537]
+[node name="Floors" type="Node2D" parent="Special Blocks"]
 
-[node name="Floor" parent="Special Blocks/Floors" unique_id=114263129 instance=ExtResource("4_r34c4")]
+[node name="Floor" parent="Special Blocks/Floors" instance=ExtResource("4_r34c4")]
 position = Vector2(216, 72)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Special Blocks/Floors/Floor" unique_id=1797878109]
-libraries/ = SubResource("AnimationLibrary_vrb7v")
-autoplay = &"Move"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Special Blocks/Floors/Floor"]
+libraries = {
+&"": SubResource("AnimationLibrary_vrb7v")
+}
+autoplay = "Move"
 
-[node name="Floor2" parent="Special Blocks/Floors" unique_id=100355667 instance=ExtResource("4_r34c4")]
+[node name="Floor2" parent="Special Blocks/Floors" instance=ExtResource("4_r34c4")]
 position = Vector2(560, 72)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Special Blocks/Floors/Floor2" unique_id=908859580]
-libraries/ = SubResource("AnimationLibrary_fm7v2")
-autoplay = &"Move"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Special Blocks/Floors/Floor2"]
+libraries = {
+&"": SubResource("AnimationLibrary_fm7v2")
+}
+autoplay = "Move"
 
-[node name="Floor3" parent="Special Blocks/Floors" unique_id=1907243997 instance=ExtResource("4_r34c4")]
+[node name="Floor3" parent="Special Blocks/Floors" instance=ExtResource("4_r34c4")]
 position = Vector2(656, -120)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Special Blocks/Floors/Floor3" unique_id=1464293293]
-libraries/ = SubResource("AnimationLibrary_cqwky")
-autoplay = &"Move"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Special Blocks/Floors/Floor3"]
+libraries = {
+&"": SubResource("AnimationLibrary_cqwky")
+}
+autoplay = "Move"
 
-[node name="Clouds" type="Node2D" parent="Special Blocks" unique_id=1137831807]
+[node name="Clouds" type="Node2D" parent="Special Blocks"]
 
-[node name="Doors" type="Node2D" parent="." unique_id=2087051279]
+[node name="Doors" type="Node2D" parent="."]
 
-[node name="MiniLevelDoor" parent="Doors" unique_id=1368453013 instance=ExtResource("5_8yudh")]
+[node name="MiniLevelDoor" parent="Doors" instance=ExtResource("5_8yudh")]
 position = Vector2(904, -288)
 current_level = 2
