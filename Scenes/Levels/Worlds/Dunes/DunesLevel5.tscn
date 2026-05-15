@@ -307,12 +307,12 @@ position = Vector2(280, -48)
 [node name="Doors" type="Node2D" parent="."]
 
 [node name="Player" parent="." instance=ExtResource("4_37xy0")]
-position = Vector2(-7, 19)
+position = Vector2(-534, -254)
 
 [node name="Enemies" type="Node2D" parent="."]
 
 [node name="Scorpion" parent="Enemies" instance=ExtResource("5_35biq")]
-position = Vector2(130, 13)
+position = Vector2(116, 28)
 
 [node name="Vulture" parent="Enemies" instance=ExtResource("10_3nupb")]
 position = Vector2(-342, -459)
@@ -334,9 +334,9 @@ layer_1/name = "Background"
 [node name="CheckPoints" type="Node2D" parent="."]
 position = Vector2(20, -27)
 
+[node name="CheckPoint" parent="CheckPoints" instance=ExtResource("9_1dd7b")]
+position = Vector2(212, -228)
+
 [node name="DunesDoor" parent="." instance=ExtResource("8_0x4ys")]
 position = Vector2(571, 135)
 current_level = 5
-
-[node name="CheckPoint" parent="." instance=ExtResource("9_1dd7b")]
-position = Vector2(232, -255)

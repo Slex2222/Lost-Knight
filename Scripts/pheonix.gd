@@ -1,39 +1,43 @@
 extends Area2D
 
-@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-
-var Speed: int = 16
-
-var DirectionY: int = -1
-
-var Length: float = 0
+@export var KnockBackAmountHorizontal: int = 800
+@export var KnockBackAmountVertical: int = 600
 
 
-func _process(_delta: float) -> void:
-	MoveUpAndDown()
+@onready var AnimatedSprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var Player: CharacterBody2D = $"../../Player"
+
+var PlayerIsInKnockBackRange: bool = false
 
 func KnockBack() -> void:
-	animated_sprite_2d.play("KnockBackAttack")
+	AnimatedSprite.play("KnockBackAttack")
 	
-	global_position.y -= 5
+	global_position.y -= 7
 	
-	await animated_sprite_2d.animation_finished
+	await AnimatedSprite.animation_finished
 	
 	GetBackToFlying()
+	
+	if PlayerIsInKnockBackRange:
+		ApplyKnockBack()
+
+
+func ApplyKnockBack():
+	var Direction = (Player.global_position - global_position).normalized()
+	
+	#Direction * KnockBackAmount 
+	Player.velocity = Vector2(Direction.x * KnockBackAmountHorizontal, Direction.y * KnockBackAmountVertical)
 
 func GetBackToFlying() -> void:
-	animated_sprite_2d.play("Fly")
+	AnimatedSprite.play("Fly")
 	
-	global_position.y += 5
+	global_position.y += 7
 
-func MoveUpAndDown():
-	global_position.y += Speed * get_process_delta_time() * DirectionY
-	
-	Length += Speed * get_process_delta_time() * DirectionY
-	
-	if Length <= -6:
-		Length = 0
-		DirectionY = 1
-	elif Length >= 6:
-		Length = 0
-		DirectionY = -1
+func PlayerEnteredRange(Body: Node2D):
+	if Body.is_in_group("Player"):
+		KnockBack()
+		PlayerIsInKnockBackRange = true
+
+func PlayerLeftRange(Body: Node2D):
+	if Body.is_in_group("Player"):
+		PlayerIsInKnockBackRange = false

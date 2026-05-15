@@ -10,7 +10,8 @@ const JUMP_VELOCITY = -330.0
 const WallJumpVelocity = -330
 const WallPushBack = 200
 
-var DashSpeed = 350
+var DashSpeedHorizontal = 450
+var DashSpeedVertical = 300
 var DashDirection := Vector2(0 , 0)  
 
 const NormalAcceleration = 2000
@@ -139,8 +140,7 @@ func Dash():
 	
 	animated_sprite.play("Dash")
 	
-
-	velocity = DashDirection * DashSpeed
+	velocity = Vector2(DashDirection.x * DashSpeedHorizontal, DashDirection.y * DashSpeedVertical)
 	
 	collision_shape_2d.position.y = 3.0
 	collision_shape_2d.scale.y = 0.5

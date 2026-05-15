@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://c47pcgq0hd3u4"]
+[gd_scene load_steps=25 format=3 uid="uid://c47pcgq0hd3u4"]
 
 [ext_resource type="Texture2D" uid="uid://bc4605t48k80n" path="res://Assets/Sprites/Scorpion.png" id="1_2wcsg"]
 [ext_resource type="Script" uid="uid://bjvsbauq3tsvh" path="res://Scripts/scorpion.gd" id="1_ywrql"]
@@ -131,12 +131,15 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g6pus"]
-size = Vector2(24, 9)
+size = Vector2(26, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l2vv1"]
 size = Vector2(158, 57)
 
-[node name="Scorpion" type="Area2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ti2me"]
+size = Vector2(24, 10)
+
+[node name="Scorpion" type="CharacterBody2D"]
 script = ExtResource("1_ywrql")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
@@ -145,8 +148,10 @@ sprite_frames = SubResource("SpriteFrames_l2vv1")
 animation = &"Jumping"
 autoplay = "walking"
 
-[node name="Hitbox" type="CollisionShape2D" parent="."]
-position = Vector2(1, -5.5)
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="Hitbox2" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(1, -5)
 shape = SubResource("RectangleShape2D_g6pus")
 
 [node name="JumpBox" type="Area2D" parent="."]
@@ -160,17 +165,17 @@ shape = SubResource("RectangleShape2D_l2vv1")
 
 [node name="Left" type="RayCast2D" parent="Raycasts"]
 position = Vector2(0, -4)
-target_position = Vector2(-10, 0)
+target_position = Vector2(-12, 0)
 
 [node name="Right" type="RayCast2D" parent="Raycasts"]
 position = Vector2(0, -4)
-target_position = Vector2(12, 0)
+target_position = Vector2(14, 0)
 
-[node name="Down" type="RayCast2D" parent="Raycasts"]
-position = Vector2(0, -6)
-target_position = Vector2(0, 6)
+[node name="CollisionBox" type="CollisionShape2D" parent="."]
+position = Vector2(1, -5)
+shape = SubResource("RectangleShape2D_ti2me")
 
-[connection signal="body_entered" from="." to="." method="PlayerEnteredHitBox"]
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="OnJumpFinished"]
+[connection signal="body_entered" from="Hitbox" to="." method="PlayerEnteredHitBox"]
 [connection signal="body_entered" from="JumpBox" to="." method="PlayerEnteredJumpBox"]
 [connection signal="body_exited" from="JumpBox" to="." method="PlayerExitedJumpBox"]
