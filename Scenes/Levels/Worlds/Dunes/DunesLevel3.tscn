@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bfsr5d3tsw3bg"]
+[gd_scene load_steps=15 format=3 uid="uid://bfsr5d3tsw3bg"]
 
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="1_p1xrb"]
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="2_awhw2"]
@@ -6,9 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://yx0osdjqjcrq" path="res://Scenes/Special Blocks/jump_orb.tscn" id="3_26rht"]
 [ext_resource type="PackedScene" uid="uid://bmu84xdfrj1ey" path="res://Scenes/Enemies/vulture.tscn" id="4_5nlwu"]
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="4_26rht"]
-[ext_resource type="PackedScene" uid="uid://cd3klno66er6x" path="res://Scenes/Enemies/Simple Enemies/scorpion.tscn" id="5_b8qfn"]
 [ext_resource type="PackedScene" uid="uid://bberqa4u1feaa" path="res://Scenes/Doors/dunes_door.tscn" id="5_xn2ae"]
 [ext_resource type="PackedScene" uid="uid://bmfne6f06pieo" path="res://Scenes/Special Blocks/cloud.tscn" id="7_26rht"]
+[ext_resource type="PackedScene" uid="uid://c47pcgq0hd3u4" path="res://Scenes/Enemies/scorpion.tscn" id="7_lrbxr"]
 [ext_resource type="PackedScene" uid="uid://6xys7mie22r1" path="res://Scenes/Special Blocks/cactus.tscn" id="10_jthxs"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_am141"]
@@ -237,9 +237,9 @@ physics_layer_0/collision_layer = 128
 physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_xn2ae")
 
-[node name="lv4Dunes" type="Node2D" unique_id=1516804912]
+[node name="lv4Dunes" type="Node2D"]
 
-[node name="Tilemap" type="TileMap" parent="." unique_id=246443278]
+[node name="Tilemap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_eah2a")
 format = 2
 layer_0/name = "Frontground"
@@ -247,68 +247,68 @@ layer_0/z_index = 1
 layer_0/tile_data = PackedInt32Array(131069, 131072, 0, 131070, 131072, 2, 131071, 131072, 0, 65536, 131072, 2, 65537, 131072, 0, 65538, 131072, 0, 196605, 131072, 1, 196606, 131072, 1, 196607, 131072, 1, 131072, 131072, 1, 131073, 196608, 0, 131074, 131072, 1, 196609, 131072, 1, 196608, 131072, 1, 262143, 196608, 1, 262142, 196608, 1, 131079, 131072, 0, 196616, 131072, 0, 196617, 131072, 0, 196618, 131072, 0, 196619, 131072, 0, 196620, 131072, 2, 196621, 131072, 0, 196622, 131072, 0, 131087, 131072, 0, 262153, 196608, 1, 196615, 131072, 1, 262151, 131072, 1, 262152, 131072, 1, 262154, 131072, 1, 262155, 131072, 1, 262156, 131072, 1, 262157, 131072, 1, 262158, 131072, 1, 196623, 196608, 1, 262159, 131072, 1, 65555, 131072, 0, 65556, 131072, 0, 131091, 196608, 1, 131092, 131072, 1, -131052, 131072, 0, -131053, 131072, 2, -196585, 131072, 0, -196584, 131072, 2, -131049, 131072, 1, -131048, 196608, 1, -589810, 131072, 2, -589811, 131072, 0, -524275, 196608, 1, -524276, 131072, 1, -524277, 131072, 1, -589814, 131072, 0, -589813, 131072, 0, -589812, 131072, 0, 131082, 524288, 3, -262120, 65536, 7, -589820, 131072, 0, -589821, 131072, 0, -589822, 131072, 2, -524286, 131072, 1, -524285, 196608, 0, -524284, 131072, 1, -589823, 131072, 0, -655358, 262144, 8, -589826, 131072, 0, -589827, 131072, 0, -524291, 196608, 1, -524290, 131072, 1, -786435, 131072, 0, -786434, 131072, 2, -589840, 131072, 0, -589839, 131072, 0, -589838, 131072, 2, -589837, 131072, 0, -589841, 131072, 2, -589842, 131072, 0, -524306, 131072, 1, -524305, 131072, 1, -524304, 131072, 1, -524303, 131072, 1, -524302, 196608, 0, -524301, 131072, 1, -458769, 131072, 1, -458768, 196608, 1, -458767, 131072, 1, -458766, 131072, 1, -393231, 131072, 1, -327695, 131072, 1, -262159, 131072, 1, -196623, 131072, 1, -131087, 131072, 1, -65551, 131072, 1, -15, 131072, 1, 65521, 131072, 1, 131057, 131072, 1, 196593, 196608, 1, 262130, 131072, 1, 262131, 131072, 1, 262132, 131072, 1, 262133, 131072, 1, 262134, 131072, 1, 262135, 131072, 1, 262136, 131072, 0, 262137, 131072, 0, 262138, 131072, 2, 262139, 131072, 0, 196604, 131072, 0, 262140, 131072, 1, 327676, 196608, 1, 327675, 196608, 1, 327674, 131072, 1, 262129, 196608, 1, 196592, 196608, 1, 131056, 196608, 1, 65519, 131072, 1, -17, 131072, 1, -65554, 131072, 1, -131089, 196608, 1, -196625, 131072, 1, -131090, 131072, 1, -65553, 131072, 1, -131088, 131072, 1, 131059, 131072, 0, 131060, 131072, 0, 196597, 131072, 2, 196598, 131072, 0, 196599, 131072, 0, 327673, 131072, 1, 262144, 131072, 1, 393215, 131072, 1, 393214, 131072, 1, 393213, 131072, 1, 393212, 131072, 1, 393211, 196608, 1, 393210, 196608, 1, 393209, 196608, 1, 393208, 131072, 1, 393207, 131072, 1, 393206, 131072, 1, 393205, 131072, 1, 327668, 131072, 1, 327667, 131072, 1, 327687, 131072, 1, 327688, 131072, 1, 393225, 131072, 1, 393226, 131072, 1, 393227, 196608, 1, 327692, 131072, 1, 196628, 131072, 1, -393233, 131072, 1, -327697, 196608, 1, -262161, 196608, 1, -458770, 131072, 1, -393234, 196608, 1, -327698, 131072, 1, -262162, 131072, 1, -196626, 131072, 1, -327696, 131072, 1, -393232, 131072, 1, -262160, 196608, 1, -196624, 131072, 1, -65552, 131072, 1, -16, 131072, 1, 65520, 131072, 1, 131058, 131072, 1, 196594, 131072, 1, 196595, 196608, 1, 196596, 131072, 1, 327669, 196608, 1, 327670, 131072, 1, 327671, 131072, 1, 327672, 131072, 1, 327677, 131072, 1, 327678, 131072, 1, 327679, 131072, 1, 262141, 196608, 1, 327689, 131072, 1, 327690, 131072, 1, 327691, 131072, 1, -589843, 131072, 2, -524307, 196608, 1, -458771, 196608, 1, -393235, 131072, 1, -327699, 131072, 1, -589844, 131072, 0, -524308, 131072, 1, -458741, 131072, 1, -458740, 196608, 1, 65522, 131072, 0, 196636, 655360, 2, 196637, 655360, 2, 262173, 655360, 2, 196638, 655360, 2, -131083, 131072, 4, -65547, 131072, 5, -131082, 196608, 4, -65546, 196608, 5, -131081, 262144, 4, -65545, 262144, 5, -10, 196608, 6, 65526, 196608, 7, 131062, 196608, 8, -458754, 131072, 1, -393218, 131072, 1, -458755, 131072, 1, -458750, 131072, 1, -458749, 131072, 1, -393214, 131072, 1, -393204, 131072, 1, -524278, 131072, 1, -65512, 131072, 1, 24, 131072, 1, -65513, 131072, 1, 65559, 131072, 1, 23, 196608, 1)
 layer_1/name = "Background"
 
-[node name="Death zone" parent="." unique_id=1020942199 instance=ExtResource("1_p1xrb")]
+[node name="Death zone" parent="." instance=ExtResource("1_p1xrb")]
 position = Vector2(24, 264)
 
-[node name="Special Blocks" type="Node2D" parent="." unique_id=471083484]
+[node name="Special Blocks" type="Node2D" parent="."]
 
-[node name="Falling Blocks" type="Node2D" parent="Special Blocks" unique_id=588162027]
+[node name="Falling Blocks" type="Node2D" parent="Special Blocks"]
 
-[node name="Lucky Blocks" type="Node2D" parent="Special Blocks" unique_id=346426356]
+[node name="Lucky Blocks" type="Node2D" parent="Special Blocks"]
 
-[node name="Floors" type="Node2D" parent="Special Blocks" unique_id=596951059]
+[node name="Floors" type="Node2D" parent="Special Blocks"]
 
-[node name="Clouds" type="Node2D" parent="Special Blocks" unique_id=622466686]
+[node name="Clouds" type="Node2D" parent="Special Blocks"]
 
-[node name="Cloud" parent="Special Blocks/Clouds" unique_id=1696598897 instance=ExtResource("7_26rht")]
+[node name="Cloud" parent="Special Blocks/Clouds" instance=ExtResource("7_26rht")]
 position = Vector2(320, -80)
 
-[node name="Cloud2" parent="Special Blocks/Clouds" unique_id=1223927379 instance=ExtResource("7_26rht")]
+[node name="Cloud2" parent="Special Blocks/Clouds" instance=ExtResource("7_26rht")]
 position = Vector2(384, -112)
 
-[node name="Cloud3" parent="Special Blocks/Clouds" unique_id=1213755280 instance=ExtResource("7_26rht")]
+[node name="Cloud3" parent="Special Blocks/Clouds" instance=ExtResource("7_26rht")]
 position = Vector2(320, -144)
 
-[node name="Jump Orbs" type="Node2D" parent="Special Blocks" unique_id=282637593]
+[node name="Jump Orbs" type="Node2D" parent="Special Blocks"]
 
-[node name="JumpOrb" parent="Special Blocks/Jump Orbs" unique_id=1221532750 instance=ExtResource("3_26rht")]
+[node name="JumpOrb" parent="Special Blocks/Jump Orbs" instance=ExtResource("3_26rht")]
 position = Vector2(-126, -193)
 
-[node name="Ice Spikes" type="Node2D" parent="Special Blocks" unique_id=1813726275]
+[node name="Ice Spikes" type="Node2D" parent="Special Blocks"]
 
-[node name="Ice Hitboxes" type="Node2D" parent="Special Blocks" unique_id=465100741]
+[node name="Ice Hitboxes" type="Node2D" parent="Special Blocks"]
 
-[node name="LavaSpikes" type="Node2D" parent="Special Blocks" unique_id=1056830996]
+[node name="LavaSpikes" type="Node2D" parent="Special Blocks"]
 
-[node name="Doors" type="Node2D" parent="." unique_id=1935074200]
+[node name="Doors" type="Node2D" parent="."]
 
-[node name="DunesDoor" parent="Doors" unique_id=1949139839 instance=ExtResource("5_xn2ae")]
+[node name="DunesDoor" parent="Doors" instance=ExtResource("5_xn2ae")]
 position = Vector2(-248, -184)
 current_level = 3
 
-[node name="Player" parent="." unique_id=921457769 instance=ExtResource("2_awhw2")]
+[node name="Player" parent="." instance=ExtResource("2_awhw2")]
 position = Vector2(6, 4)
 
-[node name="Enemies" type="Node2D" parent="." unique_id=2013318489]
+[node name="Enemies" type="Node2D" parent="."]
 
-[node name="Scorpion" parent="Enemies" unique_id=848591242 instance=ExtResource("5_b8qfn")]
-position = Vector2(156, 30)
+[node name="Scorpion" parent="Enemies" instance=ExtResource("7_lrbxr")]
+position = Vector2(223, 47)
 
-[node name="Vulture" parent="Enemies" unique_id=744670536 instance=ExtResource("4_5nlwu")]
+[node name="Vulture" parent="Enemies" instance=ExtResource("4_5nlwu")]
 position = Vector2(493, -256)
 PosA = Vector2(488, -256)
 PosB = Vector2(264, -256)
 
-[node name="Vulture3" parent="Enemies" unique_id=391416884 instance=ExtResource("4_5nlwu")]
+[node name="Vulture3" parent="Enemies" instance=ExtResource("4_5nlwu")]
 position = Vector2(300, -297)
 PosA = Vector2(296, -320)
 PosB = Vector2(-16, -320)
 
-[node name="LavaTilemap" type="TileMap" parent="." unique_id=1014066735]
+[node name="LavaTilemap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_qtwoe")
 format = 2
 
-[node name="CheckPoints" type="Node2D" parent="." unique_id=58286387]
+[node name="CheckPoints" type="Node2D" parent="."]
 
-[node name="Cactus" parent="." unique_id=40133208 instance=ExtResource("10_jthxs")]
+[node name="Cactus" parent="." instance=ExtResource("10_jthxs")]
 position = Vector2(-213, -16)

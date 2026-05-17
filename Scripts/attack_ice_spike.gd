@@ -121,7 +121,7 @@ func FlyToMiddle():
 	animated_sprite_2d.play("default")
 	
 	var Angle = (Vector2.ZERO - global_position).angle()
-	animated_sprite_2d.rotation = Angle + PI / 2
+	rotation = Angle + PI / 2
 	
 
 	var Direction = Vector2(0, 0) - global_position
@@ -173,7 +173,7 @@ func StopSpinning():
 
 func FaceBoss():
 	var Angle = (YetiBoss.global_position - global_position).angle()
-	animated_sprite_2d.rotation = Angle + PI / 2
+	rotation = Angle + PI / 2
 
 func WriteBackStartPos(): # make the spawn pos be a correct spawning pos for other icicles
 	BossFightIce.PossibleIcicleTiles.append(SpawnPos)

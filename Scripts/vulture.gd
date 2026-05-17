@@ -77,11 +77,11 @@ func GoRight():
 	animated_sprite_2d.flip_h = true
 
 func PlayerInHitbox(body: Node2D):
-	if body is CharacterBody2D:
+	if body.is_in_group("Player"):
 		GameState.OpenInGameSettings()
 
 func PlayerInDiveRange(body: Node2D):
-	if body is CharacterBody2D:
+	if body.is_in_group("Player"):
 		VultureState = VultureStates.Dive
 		DivePos = player.global_position
 		DiveDirection = (DivePos - global_position).normalized()

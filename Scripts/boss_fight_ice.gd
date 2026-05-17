@@ -20,6 +20,8 @@ var AttackIcicleScene = preload("res://Scenes/Enemies/BossAttackProjectiles/atta
 
 @onready var player: CharacterBody2D = $Player
 
+var IciclesSpawned: int = 30
+
 func _ready() -> void:
 	PossibleIcicleTiles = FindIciclePlacements($Tilemap)
 	
@@ -51,7 +53,7 @@ func SpawnIcicle():
 	var AttackIcicleInstance = AttackIcicleScene.instantiate()
 	
 	if len(PossibleIcicleTiles) != 0 :
-		if RNG.randi_range(0, 15) != 14:
+		if IciclesSpawned != 30:
 			PossibleIcicleTiles.shuffle()
 			var SpawnPos = PossibleIcicleTiles[0]
 			PossibleIcicleTiles.pop_front()
@@ -61,6 +63,8 @@ func SpawnIcicle():
 			$"Special Blocks/Icicles".add_child(IcicleInstance)
 			
 			TimerIcicleSpawner()
+			
+			IciclesSpawned += 1
 		else:
 			PossibleIcicleTiles.shuffle()
 			var SpawnPos = PossibleIcicleTiles[0]
@@ -71,8 +75,8 @@ func SpawnIcicle():
 			$"Special Blocks/Icicles".add_child(AttackIcicleInstance)
 			
 			TimerIcicleSpawner()
-			print("spawned attack icicle")
-
+			IciclesSpawned = 0
+			
 
 func TimerIcicleSpawner():
 	await get_tree().create_timer(RNG.randf_range(0.5, 2.0)).timeout

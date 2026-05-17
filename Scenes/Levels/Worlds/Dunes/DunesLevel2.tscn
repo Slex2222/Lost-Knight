@@ -1,8 +1,8 @@
-[gd_scene format=3 uid="uid://dk1vp5e21xujc"]
+[gd_scene load_steps=11 format=3 uid="uid://dk1vp5e21xujc"]
 
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="1_n1la5"]
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="2_5o1xm"]
-[ext_resource type="PackedScene" uid="uid://cd3klno66er6x" path="res://Scenes/Enemies/Simple Enemies/scorpion.tscn" id="3_4yln4"]
+[ext_resource type="PackedScene" uid="uid://c47pcgq0hd3u4" path="res://Scenes/Enemies/scorpion.tscn" id="4_0pjbe"]
 [ext_resource type="PackedScene" uid="uid://bberqa4u1feaa" path="res://Scenes/Doors/dunes_door.tscn" id="4_5o1xm"]
 [ext_resource type="Texture2D" uid="uid://lj6rqmfiwym3" path="res://Assets/Sprites/lava-sheet.png" id="4_sskfw"]
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="5_x4oba"]
@@ -233,47 +233,47 @@ texture = ExtResource("5_x4oba")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_ph6it")
 
-[node name="lv3Dunes" type="Node2D" unique_id=1617407626]
+[node name="lv3Dunes" type="Node2D"]
 
-[node name="Death zone" parent="." unique_id=2020590990 instance=ExtResource("1_n1la5")]
+[node name="Death zone" parent="." instance=ExtResource("1_n1la5")]
 position = Vector2(24, 264)
 
-[node name="Special Blocks" type="Node2D" parent="." unique_id=1568846698]
+[node name="Special Blocks" type="Node2D" parent="."]
 
-[node name="Falling Blocks" type="Node2D" parent="Special Blocks" unique_id=2088786376]
+[node name="Falling Blocks" type="Node2D" parent="Special Blocks"]
 
-[node name="Lucky Blocks" type="Node2D" parent="Special Blocks" unique_id=1630135270]
+[node name="Lucky Blocks" type="Node2D" parent="Special Blocks"]
 
-[node name="Floors" type="Node2D" parent="Special Blocks" unique_id=39590469]
+[node name="Floors" type="Node2D" parent="Special Blocks"]
 
-[node name="Clouds" type="Node2D" parent="Special Blocks" unique_id=1503300979]
+[node name="Clouds" type="Node2D" parent="Special Blocks"]
 
-[node name="Jump Orbs" type="Node2D" parent="Special Blocks" unique_id=1181115755]
+[node name="Jump Orbs" type="Node2D" parent="Special Blocks"]
 
-[node name="Ice Spikes" type="Node2D" parent="Special Blocks" unique_id=671639836]
+[node name="Ice Spikes" type="Node2D" parent="Special Blocks"]
 
-[node name="Ice Hitboxes" type="Node2D" parent="Special Blocks" unique_id=139210994]
+[node name="Ice Hitboxes" type="Node2D" parent="Special Blocks"]
 
-[node name="LavaSpikes" type="Node2D" parent="Special Blocks" unique_id=759972337]
+[node name="LavaSpikes" type="Node2D" parent="Special Blocks"]
 
-[node name="Doors" type="Node2D" parent="." unique_id=403607217]
+[node name="Doors" type="Node2D" parent="."]
 
-[node name="DunesDoor" parent="Doors" unique_id=1667101939 instance=ExtResource("4_5o1xm")]
+[node name="DunesDoor" parent="Doors" instance=ExtResource("4_5o1xm")]
 position = Vector2(896, -136)
 current_level = 2
 
-[node name="Player" parent="." unique_id=526113044 instance=ExtResource("2_5o1xm")]
+[node name="Player" parent="." instance=ExtResource("2_5o1xm")]
 
-[node name="Enemies" type="Node2D" parent="." unique_id=1015872608]
+[node name="Enemies" type="Node2D" parent="."]
 
-[node name="Scorpion" parent="Enemies" unique_id=335461490 instance=ExtResource("3_4yln4")]
-position = Vector2(504, -16)
+[node name="Scorpion" parent="Enemies" instance=ExtResource("4_0pjbe")]
+position = Vector2(502, -5)
 
-[node name="LavaTilemap" type="TileMap" parent="." unique_id=300884136]
+[node name="LavaTilemap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_hp4vw")
 format = 2
 
-[node name="Tilemap" type="TileMap" parent="." unique_id=1867143323]
+[node name="Tilemap" type="TileMap" parent="."]
 position = Vector2(-8, 0)
 tile_set = SubResource("TileSet_1gdqd")
 format = 2
@@ -282,4 +282,4 @@ layer_0/z_index = 1
 layer_0/tile_data = PackedInt32Array(131069, 131072, 0, 131070, 131072, 0, 131071, 131072, 0, 65536, 131072, 2, 65537, 131072, 0, 65538, 131072, 0, 6, 131072, 0, 7, 131072, 2, 13, 131072, 2, 14, 131072, 2, 15, 131072, 0, 16, 131072, 0, 17, 131072, 0, 18, 131072, 2, 19, 131072, 0, -65512, 131072, 2, 25, 131072, 0, 24, 131072, 1, 26, 131072, 2, 27, 131072, 0, 28, 131072, 0, 29, 131072, 0, 30, 131072, 0, 31, 131072, 2, 32, 131072, 0, -65503, 131072, 2, 33, 131072, 1, 65569, 131072, 1, 65568, 196608, 1, 65567, 131072, 1, 65566, 131072, 1, 65565, 131072, 1, 65564, 196608, 0, 65563, 131072, 1, 65562, 131072, 1, 65561, 131072, 1, 65560, 196608, 1, -65507, 262144, 8, -262111, 196608, 1, -458717, 131072, 0, -458716, 131072, 2, -393181, 196608, 1, -393180, 131072, 1, -458710, 131072, 0, -458709, 131072, 0, -393174, 131072, 1, -393173, 196608, 0, -458708, 786432, 1, -458707, 851968, 1, -458706, 851968, 1, -458705, 917504, 1, -458704, 131072, 2, -458703, 131072, 0, -393168, 196608, 1, -393167, 131072, 1, -458697, 131072, 0, -458696, 131072, 0, -458695, 131072, 0, -458694, 131072, 0, -458693, 131072, 0, -393161, 131072, 1, -393160, 196608, 1, -393159, 131072, 1, -393158, 131072, 1, -393157, 131072, 1, -327624, 131072, 1, -327623, 131072, 1, -327622, 196608, 0, -524253, 65536, 7, 65550, 131072, 1, 131087, 131072, 1, 131088, 131072, 1, 196624, 131072, 1, 196625, 131072, 1, 262162, 131072, 1, 327698, 131072, 1, 327699, 131072, 1, 393236, 131072, 1, 393237, 131072, 1, 393238, 131072, 1, 393239, 131072, 1, 393240, 131072, 1, 393241, 196608, 1, 393242, 131072, 1, 327707, 131072, 1, 327708, 131072, 1, 262173, 131072, 1, 196637, 131072, 1, 131102, 131072, 1, 131103, 131072, 1, 131104, 131072, 1, 131101, 131072, 1, 131100, 196608, 0, 196635, 131072, 1, 262171, 131072, 1, 262172, 131072, 1, 196636, 131072, 1, 131098, 196608, 1, 131099, 131072, 1, 131097, 131072, 1, 131096, 131072, 1, 196632, 131072, 1, 262168, 131072, 1, 327704, 131072, 1, 327705, 131072, 1, 327706, 131072, 1, 262170, 131072, 1, 196633, 131072, 1, 262169, 131072, 1, 196634, 196608, 1, 262167, 131072, 1, 327702, 131072, 1, 262166, 131072, 1, 262165, 131072, 1, 262164, 131072, 1, 196628, 131072, 1, 131091, 131072, 1, 65555, 131072, 1, 65554, 131072, 1, 65553, 131072, 1, 65552, 131072, 1, 65551, 131072, 1, 131090, 196608, 1, 196627, 131072, 1, 327701, 196608, 1, 327703, 131072, 1, 327700, 196608, 1, 262163, 131072, 1, 196626, 131072, 1, 131089, 131072, 1, 196631, 131072, 1, 131073, 131072, 1, 131072, 131072, 1, 196608, 131072, 1, 262143, 196608, 1, 262142, 131072, 1, 196606, 196608, 1, 196605, 131072, 1, 196607, 131072, 1, 327679, 131072, 1, 327678, 131072, 1, 393214, 131072, 1, 262141, 131072, 1, 196609, 131072, 1, 262144, 131072, 1, 393215, 131072, 1, 458751, 131072, 1, 131074, 131072, 1, -327625, 131072, 1, -262089, 131072, 1, -196554, 131072, 1, -131018, 131072, 1, -131019, 131072, 1, -131020, 131072, 1, -196558, 131072, 1, -327631, 131072, 1, -262095, 131072, 1, -131021, 131072, 1, -262094, 131072, 1, -196557, 131072, 1, -262087, 131072, 1, -262088, 131072, 1, -196552, 131072, 1, -196553, 131072, 1, -131017, 131072, 1, -327638, 131072, 1, -262101, 131072, 1, -262100, 131072, 1, -196563, 131072, 1, -196562, 131072, 1, -131026, 196608, 0, -131025, 131072, 1, -131024, 131072, 1, -65487, 196608, 1, -65486, 131072, 1, -65485, 131072, 1, -65484, 131072, 1, -131023, 131072, 1, -131022, 196608, 1, -327637, 131072, 1, -196564, 131072, 1, -327632, 131072, 1, -262096, 131072, 1, -196560, 131072, 1, -196559, 131072, 1, -196591, 196608, 6, -131055, 196608, 7, -65519, 196608, 8, -327664, 131072, 4, -262128, 131072, 5, -327663, 196608, 4, -262127, 196608, 5, -327662, 262144, 4, -262126, 262144, 5, 65533, 262144, 8, -196561, 196608, 1, -262097, 196608, 1, -327636, 196608, 1, -262099, 196608, 1, 65542, 196608, 1, 65543, 196608, 1, 131079, 196608, 1, 131078, 131072, 1, 196614, 196608, 1, -327644, 131072, 1, -262108, 131072, 1, -327645, 131072, 1)
 layer_1/name = "Background"
 
-[node name="CheckPoints" type="Node2D" parent="." unique_id=2007765267]
+[node name="CheckPoints" type="Node2D" parent="."]
