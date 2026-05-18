@@ -6,7 +6,7 @@ Sven, D: Artist, Level designer
 
 Sven, H: Game designer
 
-Thomas, W: Level designer
+Thomas, W: Level designer, Programmer
 
 Mathijs, D: Artist
 
