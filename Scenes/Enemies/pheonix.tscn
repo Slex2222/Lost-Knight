@@ -132,7 +132,7 @@ frame_progress = 1.0
 [node name="KnockBackDetectionRange" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KnockBackDetectionRange"]
-position = Vector2(0, -10)
+position = Vector2(0, -20)
 shape = SubResource("CircleShape2D_i3od0")
 
 [connection signal="body_entered" from="KnockBackDetectionRange" to="." method="PlayerEnteredRange"]

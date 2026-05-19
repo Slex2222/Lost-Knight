@@ -1,10 +1,10 @@
 [gd_scene load_steps=8 format=3 uid="uid://clkxh84xdx2up"]
 
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="1_c0av8"]
+[ext_resource type="PackedScene" uid="uid://fka0tuia3mq" path="res://Scenes/Other/background_dunes.tscn" id="1_wplmi"]
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="3_vm7s0"]
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="4_c0av8"]
 [ext_resource type="PackedScene" uid="uid://bx66hj222xknp" path="res://Scenes/Enemies/pheonix.tscn" id="5_vm7s0"]
-[ext_resource type="PackedScene" uid="uid://bklh35gdwq5tr" path="res://Scenes/Other/background_tutorial.tscn" id="5_wplmi"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wplmi"]
 texture = ExtResource("3_vm7s0")
@@ -215,8 +215,7 @@ sources/0 = SubResource("TileSetAtlasSource_wplmi")
 
 [node name="TestLevel" type="Node2D"]
 
-[node name="BackgroundTutorial" parent="." instance=ExtResource("5_wplmi")]
-scale = Vector2(12, 12)
+[node name="BackGroundDunes" parent="." instance=ExtResource("1_wplmi")]
 
 [node name="Death zone" parent="." instance=ExtResource("1_c0av8")]
 position = Vector2(24, 264)
@@ -246,7 +245,7 @@ position = Vector2(24, 264)
 [node name="Enemies" type="Node2D" parent="."]
 
 [node name="Pheonix" parent="Enemies" instance=ExtResource("5_vm7s0")]
-position = Vector2(631, -43)
+position = Vector2(631, -60)
 
 [node name="Player" parent="." instance=ExtResource("4_c0av8")]
 position = Vector2(537, -13)
