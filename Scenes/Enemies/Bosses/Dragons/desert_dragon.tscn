@@ -1,3 +1,42 @@
-[gd_scene format=3 uid="uid://cws61u3quj660"]
+[gd_scene load_steps=7 format=3 uid="uid://cws61u3quj660"]
+
+[ext_resource type="Texture2D" uid="uid://r3rpi1ky2am8" path="res://Assets/Sprites/Dragons/Dunes/DragonDunes.png" id="1_jmfen"]
+[ext_resource type="Script" uid="uid://brp67fgti7j8x" path="res://Scripts/desert_dragon.gd" id="1_sqc1c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8ck1k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqc1c"]
+atlas = ExtResource("1_jmfen")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8ck1k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sqc1c")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_etkxs"]
+radius = 15.033297
 
 [node name="DesertDragon" type="CharacterBody2D"]
+script = ExtResource("1_sqc1c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 4)
+shape = SubResource("CircleShape2D_8ck1k")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(7, -16)
+sprite_frames = SubResource("SpriteFrames_8ck1k")
+autoplay = "default"
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(3, 1)
+shape = SubResource("CircleShape2D_etkxs")
