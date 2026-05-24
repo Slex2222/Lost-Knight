@@ -1,56 +1,70 @@
-[gd_scene load_steps=6 format=3 uid="uid://fka0tuia3mq"]
+[gd_scene load_steps=7 format=3 uid="uid://fka0tuia3mq"]
 
-[ext_resource type="Texture2D" uid="uid://jwbs76yfayjt" path="res://Assets/Sprites/Background/Dunes/DunesLayer2.png" id="1_s24c7"]
+[ext_resource type="Texture2D" uid="uid://diixms4h40gp6" path="res://Assets/Sprites/Background/Dunes/DunesLayer6.png" id="1_n1jxl"]
 [ext_resource type="Texture2D" uid="uid://wpfhm8oiw5q2" path="res://Assets/Sprites/Background/Dunes/DunesLayer3.png" id="2_n1jxl"]
 [ext_resource type="Texture2D" uid="uid://14mnpvhje8xk" path="res://Assets/Sprites/Background/Dunes/DunesLayer4.png" id="3_e07sh"]
 [ext_resource type="Texture2D" uid="uid://dps0e4er6g1fq" path="res://Assets/Sprites/Background/Dunes/DunesLayer5.png" id="4_dvyow"]
+[ext_resource type="Texture2D" uid="uid://b3simjs5lc13t" path="res://Assets/Sprites/Background/Dunes/DunesLayer2 (2).png" id="5_e07sh"]
 [ext_resource type="Texture2D" uid="uid://ctaexulhc5imq" path="res://Assets/Sprites/Background/Dunes/DunesLayer1.png" id="5_wts3n"]
 
 [node name="BackGroundDunes" type="Node2D"]
-scale = Vector2(14, 14)
 
 [node name="Parallax2D" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0, 0)
+scale = Vector2(14, 14)
+scroll_scale = Vector2(0.05, 0)
 repeat_size = Vector2(160, 0)
-autoscroll = Vector2(-5, 3)
-repeat_times = 9
+repeat_times = 6
 follow_viewport = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D"]
-texture = ExtResource("1_s24c7")
+texture = ExtResource("1_n1jxl")
 
 [node name="Parallax2D2" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0, 0)
+scale = Vector2(14, 14)
+scroll_scale = Vector2(0.3, 0)
 repeat_size = Vector2(160, 0)
-repeat_times = 9
+repeat_times = 6
 follow_viewport = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D2"]
 texture = ExtResource("2_n1jxl")
 
 [node name="Parallax2D3" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0, 0)
+scale = Vector2(14, 14)
+scroll_scale = Vector2(0.4, 0)
 repeat_size = Vector2(160, 0)
-repeat_times = 9
+repeat_times = 6
 follow_viewport = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D3"]
 texture = ExtResource("3_e07sh")
 
 [node name="Parallax2D4" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0, 0)
+scale = Vector2(14, 14)
+scroll_scale = Vector2(0.5, 0)
 repeat_size = Vector2(160, 0)
-repeat_times = 9
+repeat_times = 6
 follow_viewport = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D4"]
 texture = ExtResource("4_dvyow")
 
+[node name="Parallax2D6" type="Parallax2D" parent="."]
+scale = Vector2(0.99999964, 0.99999964)
+scroll_scale = Vector2(0, 0)
+repeat_size = Vector2(160, 90)
+autoscroll = Vector2(15, 9)
+repeat_times = 30
+follow_viewport = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D6"]
+texture = ExtResource("5_e07sh")
+
 [node name="Parallax2D5" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0, 0)
-repeat_size = Vector2(160, 0)
-autoscroll = Vector2(-3, 3)
-repeat_times = 9
+repeat_size = Vector2(160, 90)
+autoscroll = Vector2(-9, 10)
+repeat_times = 50
 follow_viewport = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D5"]

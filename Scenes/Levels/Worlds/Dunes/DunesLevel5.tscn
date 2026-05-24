@@ -1,6 +1,7 @@
-[gd_scene load_steps=15 format=3 uid="uid://cbxlx3ct081dc"]
+[gd_scene load_steps=16 format=3 uid="uid://cbxlx3ct081dc"]
 
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="1_rwbov"]
+[ext_resource type="PackedScene" uid="uid://fka0tuia3mq" path="res://Scenes/Other/background_dunes.tscn" id="1_vqsa3"]
 [ext_resource type="PackedScene" uid="uid://bmfne6f06pieo" path="res://Scenes/Special Blocks/cloud.tscn" id="2_3nupb"]
 [ext_resource type="PackedScene" uid="uid://6xys7mie22r1" path="res://Scenes/Special Blocks/cactus.tscn" id="3_v1e7d"]
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="4_37xy0"]
@@ -239,8 +240,11 @@ sources/0 = SubResource("TileSetAtlasSource_h4lhg")
 
 [node name="TestDunes" type="Node2D"]
 
+[node name="BackGroundDunes" parent="." instance=ExtResource("1_vqsa3")]
+position = Vector2(10, -291)
+
 [node name="Death zone" parent="." instance=ExtResource("1_rwbov")]
-position = Vector2(24, 264)
+position = Vector2(21, 213)
 
 [node name="Special Blocks" type="Node2D" parent="."]
 

@@ -216,9 +216,10 @@ sources/0 = SubResource("TileSetAtlasSource_wplmi")
 [node name="TestLevel" type="Node2D"]
 
 [node name="BackGroundDunes" parent="." instance=ExtResource("1_wplmi")]
+position = Vector2(6.9999995, -347.99997)
 
 [node name="Death zone" parent="." instance=ExtResource("1_c0av8")]
-position = Vector2(24, 264)
+position = Vector2(43, 57)
 
 [node name="Special Blocks" type="Node2D" parent="."]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jwbs76yfayjt"
-path="res://.godot/imported/DunesLayer2.png-93737e2d2b7513d080eb7b3d15d7150d.ctex"
+uid="uid://b3simjs5lc13t"
+path="res://.godot/imported/DunesLayer2 (2).png-a59bf1fc8c5670fdedf340be7342d916.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Background/Dunes/DunesLayer2.png"
-dest_files=["res://.godot/imported/DunesLayer2.png-93737e2d2b7513d080eb7b3d15d7150d.ctex"]
+source_file="res://Assets/Sprites/Background/Dunes/DunesLayer2 (2).png"
+dest_files=["res://.godot/imported/DunesLayer2 (2).png-a59bf1fc8c5670fdedf340be7342d916.ctex"]
 
 [params]
 
