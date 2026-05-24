@@ -1,0 +1,82 @@
+[gd_scene load_steps=13 format=3 uid="uid://curggiqk5kr6d"]
+
+[ext_resource type="Script" uid="uid://biug1mh5ahgf6" path="res://Scripts/dunes_nether_vulture.gd" id="1_1urno"]
+[ext_resource type="Texture2D" uid="uid://b3fjniwfk67jk" path="res://Assets/Sprites/Vulture-Flying-sheet.png" id="2_8cbwt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2j7iy"]
+radius = 3.1622777
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6j0c"]
+atlas = ExtResource("2_8cbwt")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bi26"]
+atlas = ExtResource("2_8cbwt")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7tsd"]
+atlas = ExtResource("2_8cbwt")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_evddl"]
+atlas = ExtResource("2_8cbwt")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4qlfp"]
+atlas = ExtResource("2_8cbwt")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16b02"]
+atlas = ExtResource("2_8cbwt")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_akhif"]
+atlas = ExtResource("2_8cbwt")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k5pdh"]
+atlas = ExtResource("2_8cbwt")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pqkwb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6j0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0bi26")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d7tsd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_evddl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4qlfp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_16b02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_akhif")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k5pdh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="DunesNetherVulture" type="Area2D"]
+script = ExtResource("1_1urno")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_2j7iy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -5)
+sprite_frames = SubResource("SpriteFrames_pqkwb")
+frame_progress = 0.5525478
