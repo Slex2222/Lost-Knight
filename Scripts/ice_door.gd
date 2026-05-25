@@ -1,8 +1,6 @@
 extends Area2D
 
 
-@onready var label: Label = $Label
-
 enum States {Idle, PlayerInRange, Opened}
 
 var DoorState: States = States.Idle
@@ -11,20 +9,9 @@ var DoorState: States = States.Idle
 @export var current_world: int = 2
 
 func _process(_delta: float) -> void:
-	if DoorState == States.Idle:
-		MakeLabelInvisible()
-	elif DoorState == States.PlayerInRange:
-		MakeLabelVisible()
 	if DoorState == States.PlayerInRange and Input.is_action_just_pressed("Interact"):
 		LevelComplete()
 
-
-
-func MakeLabelVisible():
-	label.visible = true
-
-func MakeLabelInvisible():
-	label.visible = false
 
 func LevelComplete():
 	get_tree().call_deferred("change_scene_to_file", "res://Scenes/UI/ice_levels_ui.tscn")

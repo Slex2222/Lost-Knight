@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3iqolxquqxtq"
-path="res://.godot/imported/DragonIce.png-ae69b0fc44762dfae8b80b1927adc37c.ctex"
+uid="uid://23cgv1hxldxj"
+path="res://.godot/imported/RedMiniPlatform.png-3f5613ec587f9ab16707878b0b497a34.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Dragons/Ice/DragonIce.png"
-dest_files=["res://.godot/imported/DragonIce.png-ae69b0fc44762dfae8b80b1927adc37c.ctex"]
+source_file="res://Assets/Sprites/RedMiniPlatform.png"
+dest_files=["res://.godot/imported/RedMiniPlatform.png-3f5613ec587f9ab16707878b0b497a34.ctex"]
 
 [params]
 

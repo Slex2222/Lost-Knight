@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3 uid="uid://c24f3l3odeeiv"]
+
+[ext_resource type="Script" uid="uid://bkm3vorntlsfs" path="res://Scripts/nether_door.gd" id="1_6jqgm"]
+[ext_resource type="Texture2D" uid="uid://p5t2tpl5o62r" path="res://Assets/Sprites/Nether Door.png" id="2_3k41n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i2en2"]
+size = Vector2(20, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qcd8p"]
+atlas = ExtResource("2_3k41n")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ow0yo"]
+atlas = ExtResource("2_3k41n")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5dvo"]
+atlas = ExtResource("2_3k41n")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hutpy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qcd8p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ow0yo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5dvo")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="NetherDoor" type="Area2D"]
+script = ExtResource("1_6jqgm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_i2en2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_hutpy")
+frame_progress = 0.15236424

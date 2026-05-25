@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crrpg52vns1ij"
-path="res://.godot/imported/DragonNether.png-99b378bf7efb1313c90ace552a5924cf.ctex"
+uid="uid://c4xfr6vx0h4xv"
+path="res://.godot/imported/BlueGem.png-b82560a434a6cebd99cc21073bde6b48.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Dragons/Nether/DragonNether.png"
-dest_files=["res://.godot/imported/DragonNether.png-99b378bf7efb1313c90ace552a5924cf.ctex"]
+source_file="res://Assets/Sprites/BlueGem.png"
+dest_files=["res://.godot/imported/BlueGem.png-b82560a434a6cebd99cc21073bde6b48.ctex"]
 
 [params]
 

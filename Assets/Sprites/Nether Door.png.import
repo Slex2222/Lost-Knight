@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://r3rpi1ky2am8"
-path="res://.godot/imported/DragonDunes.png-d87a024ff4afc3b25f7cb9ed66709d28.ctex"
+uid="uid://p5t2tpl5o62r"
+path="res://.godot/imported/Nether Door.png-9ca5d6f7ad1998bf07ab3c9cbbf90ad9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Dragons/Dunes/DragonDunes.png"
-dest_files=["res://.godot/imported/DragonDunes.png-d87a024ff4afc3b25f7cb9ed66709d28.ctex"]
+source_file="res://Assets/Sprites/Nether Door.png"
+dest_files=["res://.godot/imported/Nether Door.png-9ca5d6f7ad1998bf07ab3c9cbbf90ad9.ctex"]
 
 [params]
 

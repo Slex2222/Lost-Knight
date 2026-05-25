@@ -1,0 +1,334 @@
+[gd_scene load_steps=13 format=3 uid="uid://qdveoav1w758"]
+
+[ext_resource type="Texture2D" uid="uid://cfb51570nsyfd" path="res://Assets/Sprites/GUI/Level/Button/Unlocked/Default.png" id="1_brii0"]
+[ext_resource type="Script" uid="uid://ct3c4gpsyy7ao" path="res://Scripts/nether_levels_ui.gd" id="1_s1fmb"]
+[ext_resource type="Texture2D" uid="uid://hb2wooy74v7x" path="res://Assets/Sprites/GUI/Level/Button/Unlocked/Hover.png" id="2_s1fmb"]
+[ext_resource type="FontFile" uid="uid://p2amirlskx3n" path="res://Assets/fonts/PixelOperator8-Bold.ttf" id="3_gcvkf"]
+[ext_resource type="Texture2D" uid="uid://cq1gbvjtp5lqy" path="res://Assets/Sprites/GUI/Level/Button/Locked/Default.png" id="4_6mbto"]
+[ext_resource type="Texture2D" uid="uid://s16q3notnxjg" path="res://Assets/Sprites/GUI/Level/Button/Locked/Hover.png" id="5_61auy"]
+[ext_resource type="Texture2D" uid="uid://c7ypwpqd307m4" path="res://Assets/Sprites/GUI/Level/Button/Unlocked/BossDefault.png" id="6_i5887"]
+[ext_resource type="Texture2D" uid="uid://bqiwsjgste0w1" path="res://Assets/Sprites/GUI/Level/Button/Unlocked/BossHover.png" id="7_vb43g"]
+[ext_resource type="Texture2D" uid="uid://b27opr3m322ps" path="res://Assets/Sprites/GUI/Buttons/Square-Medium/ArrowLeft/Default.png" id="8_4e1il"]
+[ext_resource type="Texture2D" uid="uid://bof0ywdg1sppj" path="res://Assets/Sprites/GUI/Buttons/Square-Medium/ArrowLeft/Hover.png" id="9_5dipw"]
+[ext_resource type="Texture2D" uid="uid://maicnnu8eyks" path="res://Assets/Sprites/GUI/Buttons/Square-Medium/Home/Default.png" id="10_fkvf3"]
+[ext_resource type="Texture2D" uid="uid://2xc7si36nx5x" path="res://Assets/Sprites/GUI/Buttons/Square-Medium/Home/Hover.png" id="11_4gys4"]
+
+[node name="NetherLevelsUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_s1fmb")
+
+[node name="Level1Unable" type="TextureButton" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.167
+anchor_top = 0.5
+anchor_right = 0.16700001
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -44.0
+offset_right = 44.0
+offset_bottom = 44.0
+grow_vertical = 2
+disabled = true
+texture_normal = ExtResource("1_brii0")
+texture_hover = ExtResource("2_s1fmb")
+
+[node name="Label" type="Label" parent="Level1Unable"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -18.5
+offset_right = 20.0
+offset_bottom = 18.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_gcvkf")
+theme_override_font_sizes/font_size = 36
+text = "1"
+horizontal_alignment = 1
+
+[node name="Level1Locked" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.167
+anchor_top = 0.5
+anchor_right = 0.16700001
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -44.0
+offset_right = 44.0
+offset_bottom = 44.0
+grow_vertical = 2
+texture_normal = ExtResource("4_6mbto")
+texture_hover = ExtResource("5_61auy")
+
+[node name="Level2Unable" type="TextureButton" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.334
+anchor_top = 0.5
+anchor_right = 0.334
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -44.0
+offset_right = 44.0
+offset_bottom = 44.0
+grow_horizontal = 0
+grow_vertical = 2
+disabled = true
+texture_normal = ExtResource("1_brii0")
+texture_hover = ExtResource("2_s1fmb")
+
+[node name="Label" type="Label" parent="Level2Unable"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -18.5
+offset_right = 20.0
+offset_bottom = 18.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_gcvkf")
+theme_override_font_sizes/font_size = 36
+text = "2"
+horizontal_alignment = 1
+
+[node name="Level2Locked" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.334
+anchor_top = 0.5
+anchor_right = 0.334
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -44.0
+offset_right = 44.0
+offset_bottom = 44.0
+grow_vertical = 2
+texture_normal = ExtResource("4_6mbto")
+texture_hover = ExtResource("5_61auy")
+
+[node name="Level3Unable" type="TextureButton" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.501
+anchor_top = 0.5
+anchor_right = 0.501
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -44.0
+offset_right = 44.0
+offset_bottom = 44.0
+grow_vertical = 2
+disabled = true
+texture_normal = ExtResource("1_brii0")
+texture_hover = ExtResource("2_s1fmb")
+
+[node name="Label" type="Label" parent="Level3Unable"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -18.5
+offset_right = 20.0
+offset_bottom = 18.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_gcvkf")
+theme_override_font_sizes/font_size = 36
+text = "3"
+horizontal_alignment = 1
+
+[node name="Level3Locked" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.501
+anchor_top = 0.5
+anchor_right = 0.501
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -44.0
+offset_right = 44.0
+offset_bottom = 44.0
+grow_vertical = 2
+texture_normal = ExtResource("4_6mbto")
+texture_hover = ExtResource("5_61auy")
+
+[node name="Level4Unable" type="TextureButton" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.668
+anchor_top = 0.5
+anchor_right = 0.668
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -44.0
+offset_right = 44.0
+offset_bottom = 44.0
+grow_vertical = 2
+disabled = true
+texture_normal = ExtResource("1_brii0")
+texture_hover = ExtResource("2_s1fmb")
+
+[node name="Label" type="Label" parent="Level4Unable"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -18.5
+offset_right = 20.0
+offset_bottom = 18.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_gcvkf")
+theme_override_font_sizes/font_size = 36
+text = "4"
+horizontal_alignment = 1
+
+[node name="Level4Locked" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.668
+anchor_top = 0.5
+anchor_right = 0.668
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -44.0
+offset_right = 44.0
+offset_bottom = 44.0
+grow_vertical = 2
+texture_normal = ExtResource("4_6mbto")
+texture_hover = ExtResource("5_61auy")
+
+[node name="Level5Unable" type="TextureButton" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.835
+anchor_top = 0.5
+anchor_right = 0.835
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -44.0
+offset_right = 44.0
+offset_bottom = 44.0
+grow_vertical = 2
+disabled = true
+texture_normal = ExtResource("1_brii0")
+texture_hover = ExtResource("2_s1fmb")
+
+[node name="Label" type="Label" parent="Level5Unable"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -18.5
+offset_right = 20.0
+offset_bottom = 18.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_gcvkf")
+theme_override_font_sizes/font_size = 36
+text = "5"
+horizontal_alignment = 1
+
+[node name="Level5Locked" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.835
+anchor_top = 0.5
+anchor_right = 0.835
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -44.0
+offset_right = 44.0
+offset_bottom = 44.0
+grow_vertical = 2
+texture_normal = ExtResource("4_6mbto")
+texture_hover = ExtResource("5_61auy")
+
+[node name="BossLevelUnlocked" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.7
+anchor_right = 0.5
+anchor_bottom = 0.7
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("6_i5887")
+texture_hover = ExtResource("7_vb43g")
+
+[node name="BossLevelLocked" type="TextureButton" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.7
+anchor_right = 0.5
+anchor_bottom = 0.7
+offset_left = -44.0
+offset_top = -44.0
+offset_right = 44.0
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("4_6mbto")
+texture_hover = ExtResource("5_61auy")
+
+[node name="ArrowBack" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.95
+anchor_right = 0.05
+anchor_bottom = 0.95
+offset_top = -88.0
+offset_right = 88.0
+grow_vertical = 0
+texture_normal = ExtResource("8_4e1il")
+texture_hover = ExtResource("9_5dipw")
+
+[node name="Home" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95
+anchor_top = 0.95
+anchor_right = 0.95
+anchor_bottom = 0.95
+offset_left = -88.0
+offset_top = -88.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("10_fkvf3")
+texture_hover = ExtResource("11_4gys4")

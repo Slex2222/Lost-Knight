@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2ib4wtliiie5"
-path="res://.godot/imported/NetherDragon.png-bf8432c0ce20b18d23cc1177be0adcce.ctex"
+uid="uid://d2byd74cg58wp"
+path="res://.godot/imported/RedGem.png-9fff74ce34817bedb68853e449579fb9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Dragons/Ice/NetherDragon.png"
-dest_files=["res://.godot/imported/NetherDragon.png-bf8432c0ce20b18d23cc1177be0adcce.ctex"]
+source_file="res://Assets/Sprites/RedGem.png"
+dest_files=["res://.godot/imported/RedGem.png-9fff74ce34817bedb68853e449579fb9.ctex"]
 
 [params]
 

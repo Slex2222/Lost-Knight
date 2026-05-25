@@ -24,9 +24,6 @@ func CalcSpawnTiles():
 	for atlas_coords in tile_types:
 		var spawnable_tiles = tilemap.get_used_cells_by_id(0, 0, atlas_coords)
 
-		print("Checking:", atlas_coords)
-		print("Found:", spawnable_tiles)
-
 		for tile in spawnable_tiles:
 			var world_pos = tilemap.map_to_local(tile)
 			SpawnablesTilesWorldPos.append(world_pos)

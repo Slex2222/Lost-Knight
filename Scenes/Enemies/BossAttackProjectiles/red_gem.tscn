@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://b5aenrvibcvgt"]
+
+[ext_resource type="Texture2D" uid="uid://d2byd74cg58wp" path="res://Assets/Sprites/RedGem.png" id="1_vd8bl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5nqh3"]
+
+[node name="RedGem" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_vd8bl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+rotation = -0.7853982
+scale = Vector2(0.3519504, 0.32590342)
+shape = SubResource("RectangleShape2D_5nqh3")

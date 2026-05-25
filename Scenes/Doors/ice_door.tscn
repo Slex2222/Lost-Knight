@@ -1,8 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://bone1auovv22c"]
+[gd_scene load_steps=4 format=3 uid="uid://bone1auovv22c"]
 
 [ext_resource type="Script" uid="uid://c40f4xfvk63c4" path="res://Scripts/ice_door.gd" id="1_v5ikf"]
 [ext_resource type="Texture2D" uid="uid://hkkjk10j0qac" path="res://Assets/Sprites/ice door .png" id="2_v5ikf"]
-[ext_resource type="FontFile" uid="uid://p2amirlskx3n" path="res://Assets/fonts/PixelOperator8-Bold.ttf" id="3_yp88c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nujg3"]
 size = Vector2(32, 48)
@@ -15,23 +14,6 @@ shape = SubResource("RectangleShape2D_nujg3")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_v5ikf")
-
-[node name="Label" type="Label" parent="."]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -53.0
-offset_top = -66.0
-offset_right = 55.0
-offset_bottom = -43.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_yp88c")
-text = "Press E"
-horizontal_alignment = 1
 
 [connection signal="body_entered" from="." to="." method="PlayerEnteredRange"]
 [connection signal="body_exited" from="." to="." method="PlayerLeavingRange"]

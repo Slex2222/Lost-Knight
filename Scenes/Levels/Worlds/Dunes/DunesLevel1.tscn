@@ -257,10 +257,13 @@ PosA = Vector2(1032, -255)
 PosB = Vector2(573, -255)
 
 [node name="Scorpion2" parent="Enemies" instance=ExtResource("5_3rgyl")]
-position = Vector2(264, 80)
+position = Vector2(269, 90)
 
 [node name="Scorpion3" parent="Enemies" instance=ExtResource("5_3rgyl")]
-position = Vector2(509, 92)
+position = Vector2(509, 107)
+
+[node name="Scorpion4" parent="Enemies" instance=ExtResource("5_3rgyl")]
+position = Vector2(429, -67)
 
 [node name="Tilemap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_3rgyl")
