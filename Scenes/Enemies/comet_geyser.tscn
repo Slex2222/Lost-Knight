@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://bi847nfj1bwgi"]
+
+[ext_resource type="Script" uid="uid://bbkxccld4m33o" path="res://Scripts/comet_geyser.gd" id="1_hwqdj"]
+[ext_resource type="Texture2D" uid="uid://cu4uvpxbhr80x" path="res://Assets/Sprites/LavaEnemies/CometFlying.png" id="2_nernm"]
+[ext_resource type="Texture2D" uid="uid://dcy3tjrhy6oj3" path="res://Assets/Sprites/LavaEnemies/CometImpact.png" id="3_kdx8s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g5p3c"]
+radius = 5.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tui2"]
+atlas = ExtResource("2_nernm")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0je5"]
+atlas = ExtResource("2_nernm")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eshw2"]
+atlas = ExtResource("2_nernm")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obdkf"]
+atlas = ExtResource("2_nernm")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bpneg"]
+atlas = ExtResource("2_nernm")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u8i0r"]
+atlas = ExtResource("3_kdx8s")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_huw3d"]
+atlas = ExtResource("3_kdx8s")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2akap"]
+atlas = ExtResource("3_kdx8s")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x0dfx"]
+atlas = ExtResource("3_kdx8s")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jny02"]
+atlas = ExtResource("3_kdx8s")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r1gpa"]
+atlas = ExtResource("3_kdx8s")
+region = Rect2(480, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rrvbm"]
+atlas = ExtResource("3_kdx8s")
+region = Rect2(576, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2820"]
+atlas = ExtResource("3_kdx8s")
+region = Rect2(672, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_88udm"]
+atlas = ExtResource("3_kdx8s")
+region = Rect2(768, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4aln"]
+atlas = ExtResource("3_kdx8s")
+region = Rect2(864, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_101k0"]
+atlas = ExtResource("3_kdx8s")
+region = Rect2(960, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tlskt"]
+atlas = ExtResource("3_kdx8s")
+region = Rect2(1056, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wcq4j"]
+atlas = ExtResource("3_kdx8s")
+region = Rect2(1152, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgorq"]
+atlas = ExtResource("3_kdx8s")
+region = Rect2(1248, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3h0c"]
+atlas = ExtResource("3_kdx8s")
+region = Rect2(1344, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vf3nk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1tui2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0je5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eshw2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obdkf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bpneg")
+}],
+"loop": true,
+"name": &"Flying",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u8i0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_huw3d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2akap")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x0dfx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jny02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r1gpa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rrvbm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2820")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_88udm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k4aln")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_101k0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tlskt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wcq4j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgorq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w3h0c")
+}],
+"loop": false,
+"name": &"Impact",
+"speed": 11.0
+}]
+
+[node name="CometGeyser" type="Area2D" unique_id=193393536]
+scale = Vector2(1.2, 1.2)
+script = ExtResource("1_hwqdj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1450201955]
+shape = SubResource("CircleShape2D_g5p3c")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1048267458]
+position = Vector2(-3, 25)
+sprite_frames = SubResource("SpriteFrames_vf3nk")
+animation = &"Flying"
+autoplay = "Flying"

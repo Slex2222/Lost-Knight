@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://bi48lq1xu87uo"]
+[gd_scene format=3 uid="uid://bi48lq1xu87uo"]
 
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="1_dpblb"]
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="2_eutkw"]
+[ext_resource type="PackedScene" uid="uid://c2c6f6ox1pf04" path="res://Scenes/Enemies/LavaGeyser.tscn" id="3_eutkw"]
 [ext_resource type="Texture2D" uid="uid://lj6rqmfiwym3" path="res://Assets/Sprites/lava-sheet.png" id="3_fypqe"]
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="4_qjlax"]
 
@@ -231,45 +232,49 @@ texture = ExtResource("4_qjlax")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_aa8d6")
 
-[node name="lv1Nether" type="Node2D"]
+[node name="lv1Nether" type="Node2D" unique_id=378299645]
 
-[node name="Death zone" parent="." instance=ExtResource("1_dpblb")]
+[node name="Death zone" parent="." unique_id=739173284 instance=ExtResource("1_dpblb")]
 position = Vector2(24, 264)
 
-[node name="Special Blocks" type="Node2D" parent="."]
+[node name="Enemies" type="Node2D" parent="." unique_id=2096012215]
 
-[node name="Falling Blocks" type="Node2D" parent="Special Blocks"]
+[node name="LavaGeyser" parent="Enemies" unique_id=1986056396 instance=ExtResource("3_eutkw")]
+position = Vector2(294, -76)
 
-[node name="Lucky Blocks" type="Node2D" parent="Special Blocks"]
+[node name="Special Blocks" type="Node2D" parent="." unique_id=1446068575]
 
-[node name="Floors" type="Node2D" parent="Special Blocks"]
+[node name="Falling Blocks" type="Node2D" parent="Special Blocks" unique_id=1756976060]
 
-[node name="Clouds" type="Node2D" parent="Special Blocks"]
+[node name="Lucky Blocks" type="Node2D" parent="Special Blocks" unique_id=1894718019]
 
-[node name="Jump Orbs" type="Node2D" parent="Special Blocks"]
+[node name="Floors" type="Node2D" parent="Special Blocks" unique_id=1012034041]
 
-[node name="Ice Spikes" type="Node2D" parent="Special Blocks"]
+[node name="Clouds" type="Node2D" parent="Special Blocks" unique_id=475933689]
 
-[node name="Ice Hitboxes" type="Node2D" parent="Special Blocks"]
+[node name="Jump Orbs" type="Node2D" parent="Special Blocks" unique_id=1164181156]
 
-[node name="LavaSpikes" type="Node2D" parent="Special Blocks"]
+[node name="Ice Spikes" type="Node2D" parent="Special Blocks" unique_id=1830480123]
 
-[node name="Doors" type="Node2D" parent="."]
+[node name="Ice Hitboxes" type="Node2D" parent="Special Blocks" unique_id=616353051]
 
-[node name="Player" parent="." instance=ExtResource("2_eutkw")]
+[node name="LavaSpikes" type="Node2D" parent="Special Blocks" unique_id=1124895628]
 
-[node name="Enemies" type="Node2D" parent="."]
+[node name="Doors" type="Node2D" parent="." unique_id=1734640572]
 
-[node name="LavaTilemap" type="TileMap" parent="."]
+[node name="Player" parent="." unique_id=175445521 instance=ExtResource("2_eutkw")]
+position = Vector2(1, 5)
+
+[node name="LavaTilemap" type="TileMap" parent="." unique_id=972415878]
 tile_set = SubResource("TileSet_s54nx")
 format = 2
 
-[node name="Tilemap" type="TileMap" parent="."]
+[node name="Tilemap" type="TileMap" parent="." unique_id=2018420411]
 tile_set = SubResource("TileSet_c1pys")
 format = 2
 layer_0/name = "Frontground"
 layer_0/z_index = 1
-layer_0/tile_data = PackedInt32Array(131070, 589824, 0, 131071, 589824, 0, 65536, 589824, 0, 65537, 589824, 0)
+layer_0/tile_data = PackedInt32Array(131070, 589824, 0, 131071, 589824, 0, 65536, 589824, 0, 65537, 589824, 0, 65538, 589824, 1, 65539, 589824, 1, 65540, 589824, 1, 65541, 589824, 1, 65542, 589824, 1, 65543, 589824, 1, 65544, 589824, 1, 65545, 589824, 1, 65546, 589824, 1, 65547, 589824, 1, 65548, 589824, 1, 65549, 589824, 1, 65550, 589824, 1, 65551, 589824, 1, 65552, 589824, 1, 65553, 589824, 1, 65554, 589824, 1, 131091, 589824, 1, 65555, 589824, 1, 20, 589824, 1, -65516, 589824, 1, -131052, 589824, 1, -196588, 589824, 1, -262124, 589824, 1, -327660, 589824, 1, -393196, 589824, 1, -458732, 589824, 1, -524268, 589824, 1, -589805, 589824, 1, -655342, 589824, 1, -720878, 589824, 1, -720879, 589824, 1, -720880, 589824, 1, -720881, 589824, 1, -720882, 589824, 1, -720883, 589824, 1, -655347, 589824, 1, -655348, 589824, 1, -655349, 589824, 1, -589814, 589824, 1, -589815, 589824, 1, -524280, 589824, 1, -458745, 589824, 1, -458746, 589824, 1, -393211, 589824, 1, -393212, 589824, 1, -327676, 589824, 1, -262141, 589824, 1, -262142, 589824, 1, -196606, 589824, 1, -131071, 589824, 1)
 layer_1/name = "Background"
 
-[node name="CheckPoints" type="Node2D" parent="."]
+[node name="CheckPoints" type="Node2D" parent="." unique_id=1310276000]

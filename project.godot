@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Lost Knight"
 run/main_scene="uid://dudh0vdxv58vb"
-config/features=PackedStringArray("4.5", "Forward Plus")
+config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
 [audio]
@@ -27,7 +27,7 @@ buses/default_bus_layout="res://Sound/Bus/default_bus_layout.tres"
 
 GameState="*res://Scripts/GameState.gd"
 SoundScript="*res://Scripts/Sound.gd"
-Dialogic="*res://addons/dialogic/Core/DialogicGameHandler.gd"
+Dialogic="*uid://ds2q0uclmolvu"
 LineCounter="*res://Scripts/LineCounter.gd"
 
 [dialogic]
@@ -82,7 +82,6 @@ audio/channel_defaults={
 
 window/size/viewport_width=1366
 window/size/viewport_height=768
-window/size/mode=3
 window/stretch/mode="canvas_items"
 
 [editor_plugins]
