@@ -1,0 +1,93 @@
+[gd_scene load_steps=13 format=3 uid="uid://bpuo5lmu87q4w"]
+
+[ext_resource type="Texture2D" uid="uid://bvme0y42buf3r" path="res://Assets/Sprites/FireBalls/FireBallRedExplode.png" id="1_0x0eo"]
+[ext_resource type="Script" uid="uid://f6rxgtx3nywp" path="res://Scripts/fire_ball.gd" id="1_4hvwu"]
+[ext_resource type="Texture2D" uid="uid://clvrqhwrgarkk" path="res://Assets/Sprites/FireBalls/FireBallRedShoot.png" id="2_4hvwu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qlvu"]
+atlas = ExtResource("1_0x0eo")
+region = Rect2(0, 0, 32, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w5xaa"]
+atlas = ExtResource("1_0x0eo")
+region = Rect2(32, 0, 32, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83mxi"]
+atlas = ExtResource("1_0x0eo")
+region = Rect2(64, 0, 32, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvmgy"]
+atlas = ExtResource("2_4hvwu")
+region = Rect2(0, 0, 32, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3mq5w"]
+atlas = ExtResource("2_4hvwu")
+region = Rect2(32, 0, 32, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7a4y"]
+atlas = ExtResource("2_4hvwu")
+region = Rect2(64, 0, 32, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mvkct"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3qlvu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w5xaa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83mxi")
+}],
+"loop": false,
+"name": &"Explode",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wvmgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3mq5w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7a4y")
+}],
+"loop": true,
+"name": &"Fly",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x0j7o"]
+size = Vector2(13, 22)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oxsck"]
+radius = 23.021729
+
+[node name="FireBall" type="Node2D"]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_4hvwu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_mvkct")
+animation = &"Fly"
+autoplay = "Fly"
+
+[node name="Body" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, 24)
+shape = SubResource("RectangleShape2D_x0j7o")
+
+[node name="Explosion" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion"]
+position = Vector2(0, 29)
+shape = SubResource("CircleShape2D_oxsck")
+disabled = true
+
+[connection signal="body_entered" from="Body" to="." method="PlayerEnteredBody"]
+[connection signal="body_entered" from="Explosion" to="." method="PlayerEnteredExplosion"]

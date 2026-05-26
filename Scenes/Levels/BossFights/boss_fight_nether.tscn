@@ -1,12 +1,12 @@
 [gd_scene load_steps=57 format=3 uid="uid://b4bwpgl7h84fi"]
 
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="1_g7rbi"]
-[ext_resource type="PackedScene" path="res://Scenes/Special Blocks/RedPlatform.tscn" id="2_2jpwq"]
+[ext_resource type="PackedScene" uid="uid://dk34esd8xmyy5" path="res://Scenes/Special Blocks/RedPlatform.tscn" id="2_2jpwq"]
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="2_ui5p6"]
 [ext_resource type="Texture2D" uid="uid://lj6rqmfiwym3" path="res://Assets/Sprites/lava-sheet.png" id="3_2jpwq"]
-[ext_resource type="PackedScene" path="res://Scenes/Special Blocks/red_mini_platform.tscn" id="3_d02b8"]
+[ext_resource type="PackedScene" uid="uid://r5qs8icld6k4" path="res://Scenes/Special Blocks/red_mini_platform.tscn" id="3_d02b8"]
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="4_d02b8"]
-[ext_resource type="PackedScene" uid="uid://cvu6p2o7dymx3" path="res://Scenes/Enemies/BossAttackProjectiles/blue_gem.tscn" id="7_d02b8"]
+[ext_resource type="PackedScene" uid="uid://b5aenrvibcvgt" path="res://Scenes/Enemies/BossAttackProjectiles/red_gem.tscn" id="8_tgoxf"]
 [ext_resource type="PackedScene" uid="uid://c4umuipggdk7n" path="res://Scenes/Other/wind_particles.tscn" id="8_v7i2p"]
 
 [sub_resource type="Animation" id="Animation_v7i2p"]
@@ -684,7 +684,8 @@ texture = ExtResource("4_d02b8")
 2:4/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_dp311"]
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 17
+physics_layer_0/collision_mask = 17
 sources/0 = SubResource("TileSetAtlasSource_2g446")
 pattern_0 = SubResource("TileMapPattern_ui5p6")
 pattern_1 = SubResource("TileMapPattern_2jpwq")
@@ -859,10 +860,10 @@ rotation = 3.1415927
 
 [node name="Gems" type="Node2D" parent="."]
 
-[node name="BlueGem" parent="Gems" instance=ExtResource("7_d02b8")]
-position = Vector2(-38, 88)
+[node name="RedGem" parent="Gems" instance=ExtResource("8_tgoxf")]
+position = Vector2(-38, 131)
 
 [node name="Player" parent="." instance=ExtResource("2_ui5p6")]
-position = Vector2(-40, 186)
+position = Vector2(-38, 194)
 UnlockDash = true
 UnlockWallJump = true

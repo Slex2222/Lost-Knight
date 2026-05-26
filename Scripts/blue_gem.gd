@@ -6,7 +6,7 @@ var RotationSpeed: int = 45 # in degrees per second
 var LaserRotationSpeed: float = 30
 
 var WindDirection: int  = 1
-var WindPower: int = 18
+var WindPower: int = 1300
 
 @onready var Lasers: Node2D = $Lasers
 @onready var CollisionShapesLasers: Array[CollisionShape2D] = [$Lasers/LaserLD/CollisionShape2D, $Lasers/LaserRD/CollisionShape2D, $Lasers/LaserU/CollisionShape2D]
@@ -15,19 +15,19 @@ var WindPower: int = 18
 @onready var WindParticlesLeft: GPUParticles2D = $"../../Wind/WindParticlesL/GPUParticles2D"
 
 
+
+
+
 enum BlueGemStates  {
 	Chase,
 	Lasers,
 	Wind,
-	Shockwaves,
 	RotatingLasers
 }
 
 var BlueGemState: BlueGemStates = BlueGemStates.Chase
 
-func _ready() -> void:
-	StartWind()
-	StopWind()
+
 
 func _process(_delta: float) -> void:
 	match BlueGemState:
@@ -38,8 +38,6 @@ func _process(_delta: float) -> void:
 			StartLasers()
 		BlueGemStates.Wind:
 			AddVeloctity()
-		BlueGemStates.Shockwaves:
-			pass
 		BlueGemStates.RotatingLasers:
 			RotateLasers()
 
@@ -120,10 +118,8 @@ func StopWind():
 	BlueGemState = BlueGemStates.Chase
 
 
-
-
 func AddVeloctity():
-	Player.velocity.x += WindDirection * WindPower 
+	Player.velocity.x += WindDirection * WindPower * get_process_delta_time()
 
 func PlayerEnteredLasers(Body: Node2D):
 	if Body.is_in_group("Player"):

@@ -93,6 +93,8 @@ sprite_frames = SubResource("SpriteFrames_nhxn0")
 autoplay = "default"
 frame_progress = 0.7004608
 
+[node name="ShockWave" type="Node2D" parent="."]
+
 [connection signal="body_entered" from="." to="." method="PlayerEnteredGem"]
 [connection signal="body_entered" from="Lasers/LaserLD" to="." method="PlayerEnteredLasers"]
 [connection signal="body_entered" from="Lasers/LaserRD" to="." method="PlayerEnteredLasers"]
