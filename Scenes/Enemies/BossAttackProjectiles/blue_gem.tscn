@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dpmdmh1w3yg7n"]
+[gd_scene load_steps=9 format=3 uid="uid://cvu6p2o7dymx3"]
 
 [ext_resource type="Script" uid="uid://cxjeoo5lkp2sf" path="res://Scripts/blue_gem.gd" id="1_r2yl2"]
 [ext_resource type="Texture2D" uid="uid://c4xfr6vx0h4xv" path="res://Assets/Sprites/BlueGem.png" id="1_s6nj6"]
@@ -92,3 +92,8 @@ rotation = 3.1415927
 sprite_frames = SubResource("SpriteFrames_nhxn0")
 autoplay = "default"
 frame_progress = 0.7004608
+
+[connection signal="body_entered" from="." to="." method="PlayerEnteredGem"]
+[connection signal="body_entered" from="Lasers/LaserLD" to="." method="PlayerEnteredLasers"]
+[connection signal="body_entered" from="Lasers/LaserRD" to="." method="PlayerEnteredLasers"]
+[connection signal="body_entered" from="Lasers/LaserU" to="." method="PlayerEnteredLasers"]
