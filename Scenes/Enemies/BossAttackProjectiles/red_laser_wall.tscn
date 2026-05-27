@@ -1,0 +1,88 @@
+[gd_scene load_steps=11 format=3 uid="uid://bnx5aktbqfgtw"]
+
+[ext_resource type="Script" uid="uid://bi7boam8eqq5t" path="res://Scripts/red_laser_wall.gd" id="1_hmb2y"]
+[ext_resource type="Texture2D" uid="uid://colfilhg88gu6" path="res://Assets/Sprites/LaserRed.png" id="1_ujovu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hmb2y"]
+atlas = ExtResource("1_ujovu")
+region = Rect2(0, 0, 10, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0a8ao"]
+atlas = ExtResource("1_ujovu")
+region = Rect2(10, 0, 10, 800)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ymx4s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hmb2y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0a8ao")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pt5dw"]
+size = Vector2(4, 676)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shuoq"]
+atlas = ExtResource("1_ujovu")
+region = Rect2(0, 0, 10, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q581q"]
+atlas = ExtResource("1_ujovu")
+region = Rect2(10, 0, 10, 800)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u5x31"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_shuoq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q581q")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f4eh4"]
+size = Vector2(5, 797)
+
+[node name="RedLaserWall" type="Node2D"]
+script = ExtResource("1_hmb2y")
+
+[node name="UpperLaser" type="Area2D" parent="."]
+position = Vector2(0, -430)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UpperLaser"]
+position = Vector2(0, 64)
+rotation = 3.1415927
+scale = Vector2(1, 0.847)
+sprite_frames = SubResource("SpriteFrames_ymx4s")
+autoplay = "default"
+frame_progress = 0.13706443
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperLaser"]
+position = Vector2(0, 63)
+shape = SubResource("RectangleShape2D_pt5dw")
+
+[node name="LowerLaser" type="Area2D" parent="."]
+position = Vector2(0, -410)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="LowerLaser"]
+position = Vector2(1, 835)
+sprite_frames = SubResource("SpriteFrames_u5x31")
+autoplay = "default"
+frame_progress = 0.3823528
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowerLaser"]
+position = Vector2(1, 835)
+shape = SubResource("RectangleShape2D_f4eh4")
+
+[connection signal="body_entered" from="UpperLaser" to="." method="PlayerEnteredLasers"]
+[connection signal="body_entered" from="LowerLaser" to="." method="PlayerEnteredLasers"]

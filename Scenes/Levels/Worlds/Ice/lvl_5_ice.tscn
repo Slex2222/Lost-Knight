@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cls5gogrpypvp"]
+[gd_scene load_steps=0 format=3 uid="uid://cls5gogrpypvp"]
 
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="1_bcu50"]
 [ext_resource type="PackedScene" uid="uid://bow3psg0o1k30" path="res://Scenes/Special Blocks/ice_spikes.tscn" id="2_hwpry"]

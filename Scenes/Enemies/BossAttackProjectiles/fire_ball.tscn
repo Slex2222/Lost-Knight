@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://bpuo5lmu87q4w"]
+[gd_scene load_steps=12 format=3 uid="uid://bpuo5lmu87q4w"]
 
 [ext_resource type="Texture2D" uid="uid://bvme0y42buf3r" path="res://Assets/Sprites/FireBalls/FireBallRedExplode.png" id="1_0x0eo"]
 [ext_resource type="Script" uid="uid://f6rxgtx3nywp" path="res://Scripts/fire_ball.gd" id="1_4hvwu"]
@@ -60,13 +60,12 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x0j7o"]
-size = Vector2(13, 22)
+size = Vector2(16, 31)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_oxsck"]
-radius = 23.021729
-
-[node name="FireBall" type="Node2D"]
+[node name="FireBall" type="Area2D"]
 scale = Vector2(0.5, 0.5)
+collision_layer = 0
+collision_mask = 16
 script = ExtResource("1_4hvwu")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
@@ -74,20 +73,8 @@ sprite_frames = SubResource("SpriteFrames_mvkct")
 animation = &"Fly"
 autoplay = "Fly"
 
-[node name="Body" type="Area2D" parent="."]
-collision_layer = 16
-collision_mask = 16
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
-position = Vector2(0, 24)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 19.5)
 shape = SubResource("RectangleShape2D_x0j7o")
 
-[node name="Explosion" type="Area2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion"]
-position = Vector2(0, 29)
-shape = SubResource("CircleShape2D_oxsck")
-disabled = true
-
-[connection signal="body_entered" from="Body" to="." method="PlayerEnteredBody"]
-[connection signal="body_entered" from="Explosion" to="." method="PlayerEnteredExplosion"]
+[connection signal="body_entered" from="." to="." method="PlayerEnteredBody"]

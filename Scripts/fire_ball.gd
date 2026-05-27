@@ -1,4 +1,4 @@
-extends Node2D
+extends Area2D
 
 var Speed = 200
 
@@ -11,34 +11,27 @@ enum FireBallStates {
 }
 
 var FireBallState: FireBallStates = FireBallStates.Flying
-
-@onready var ExplosionCollisionShape: CollisionShape2D = $Explosion/CollisionShape2D
-@onready var BodyCollisionShape: CollisionShape2D = $Body/CollisionShape2D
 @onready var AnimatedSprite: AnimatedSprite2D = $AnimatedSprite2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Direction = Vector2.DOWN.rotated(rotation)
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	match FireBallState:
 		FireBallStates.Flying:
-			Fly()
+			Fly(delta)
 		FireBallStates.Exploding:
 			Explode()
 		FireBallStates.Idle:
 			pass
 
-func Fly():
-	global_position += Speed * Direction * get_process_delta_time()
+func Fly(delta):
+	global_position += Speed * Direction * delta
 
 func Explode():
 	FireBallState = FireBallStates.Idle
-	
-	BodyCollisionShape.disabled = true
-	ExplosionCollisionShape.disabled = false
 	
 	AnimatedSprite.play("Explode")
 	
@@ -47,13 +40,9 @@ func Explode():
 	queue_free()
 
 
-func PlayerEnteredBody(body: Node2D) -> void:
-	if body.is_in_group("Player"):
-		GameState.OpenInGameSettings()
-	elif body is not CharacterBody2D:
-		FireBallState = FireBallStates.Exploding
-
-
-func PlayerEnteredExplosion(Body: Node2D) -> void:
+func PlayerEnteredBody(Body: Node2D):
 	if Body.is_in_group("Player"):
 		GameState.OpenInGameSettings()
+
+	elif Body is not CharacterBody2D:
+		FireBallState = FireBallStates.Exploding

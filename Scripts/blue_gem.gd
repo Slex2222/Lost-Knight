@@ -27,6 +27,9 @@ enum BlueGemStates  {
 
 var BlueGemState: BlueGemStates = BlueGemStates.Chase
 
+func _ready() -> void:
+	StartWind()
+	StopWind()
 
 
 func _process(_delta: float) -> void:
@@ -106,7 +109,6 @@ func StartWind():
 
 func StopWind():
 	await get_tree().create_timer(5.0).timeout
-	
 	
 	if WindDirection == -1:
 		WindParticlesRight.emitting = false
