@@ -4,13 +4,15 @@ var Speed: int = 40
 
 var RotationSpeed: int = 90
 
+var LaserDirectionX = 1
+
 enum RedGemStates {
 	Chase,
 	FireBalls,
 	RedLasers,
 }
 
-var RedGemState: RedGemStates = RedGemStates.RedLasers
+var RedGemState: RedGemStates = RedGemStates.Chase
 
 
 @onready var Player: CharacterBody2D = $"../../Player"
@@ -19,6 +21,10 @@ var FireBallScene = preload("res://Scenes/Enemies/BossAttackProjectiles/fire_bal
 var RedLaserWallScene = preload("res://Scenes/Enemies/BossAttackProjectiles/red_laser_wall.tscn")
 
 var RNG = RandomNumberGenerator.new()
+
+func _ready() -> void:
+	await get_tree().create_timer(RNG.randf_range(1.0, 2.0)).timeout
+	ChooseNextAttack()
 
 func _process(_delta: float) -> void:
 	match RedGemState:
@@ -64,13 +70,32 @@ func SpawnFireballs(Amount):
 			FireBallStartRotation -= 90
 		
 		await get_tree().create_timer(RNG.randf_range(1.0, 2.0)).timeout
+	
+	ChooseNextAttack()
 
 func SpawnRedLasers():
 	var RedLaserWallInstance = RedLaserWallScene.instantiate()
-	RedLaserWallInstance.Init(global_position)
+	RedLaserWallInstance.Init(global_position, LaserDirectionX)
 	get_tree().current_scene.add_child(RedLaserWallInstance)
 	RedGemState = RedGemStates.Chase
+	LaserDirectionX *= -1
+	
+	ChooseNextAttack()
+
+func ChooseNextAttack():
+	if RNG.randi_range(0, 1):
+		await get_tree().create_timer(RNG.randf_range(6.0, 12.0)).timeout
+		RedGemState = RedGemStates.FireBalls
+	else:
+		await get_tree().create_timer(RNG.randf_range(3.0, 4.0)).timeout
+		RedGemState = RedGemStates.RedLasers
+
 
 func PlayerEnteredGem(Body: Node2D):
 	if Body.is_in_group("Player"):
-		GameState.OpenInGameSettings()
+		DamagePlayer(-2)
+
+func DamagePlayer(Damage):
+	var PlayerHealthBar = get_tree().get_first_node_in_group("PlayerHealthBossFight")
+	
+	PlayerHealthBar.UpdateHealth(Damage)

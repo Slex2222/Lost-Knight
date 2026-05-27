@@ -1,4 +1,0 @@
-[gd_scene format=3 uid="uid://b7omvlnr3jiee"]
-
-[node name="NetherDragon" type="CharacterBody2D"]
-position = Vector2(0, -1)

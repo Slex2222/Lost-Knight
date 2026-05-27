@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3 uid="uid://dlej1odjj31e3"]
+
+[ext_resource type="Script" uid="uid://dpkjh6dypo4mq" path="res://Scripts/red_dragon.gd" id="1_m744p"]
+[ext_resource type="Texture2D" uid="uid://b2ib4wtliiie5" path="res://Assets/Sprites/Dragons/RedDragon/NetherDragon.png" id="2_h0443"]
+[ext_resource type="Texture2D" uid="uid://cxldo8ckcu3xd" path="res://Assets/Sprites/Dragons/RedDragon/RedDragonShoot.png" id="3_8vpq1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j53nr"]
+atlas = ExtResource("2_h0443")
+region = Rect2(0, 0, 92, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xgf0r"]
+atlas = ExtResource("3_8vpq1")
+region = Rect2(0, 0, 92, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ymclg"]
+atlas = ExtResource("3_8vpq1")
+region = Rect2(92, 0, 92, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3n7m5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j53nr")
+}],
+"loop": true,
+"name": &"Fly",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xgf0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ymclg")
+}],
+"loop": false,
+"name": &"Shoot",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kh3ix"]
+size = Vector2(82, 7.5)
+
+[node name="RedDragon" type="Node2D"]
+script = ExtResource("1_m744p")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(45, -17)
+sprite_frames = SubResource("SpriteFrames_3n7m5")
+animation = &"Shoot"
+autoplay = "Fly"
+frame_progress = 0.7359795
+
+[node name="HitBoxes" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBoxes"]
+position = Vector2(47, 1)
+shape = SubResource("RectangleShape2D_kh3ix")
+
+[connection signal="body_entered" from="HitBoxes" to="." method="PlayerEnteredDragon"]

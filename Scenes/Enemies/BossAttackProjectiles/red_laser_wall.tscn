@@ -57,7 +57,7 @@ size = Vector2(5, 797)
 script = ExtResource("1_hmb2y")
 
 [node name="UpperLaser" type="Area2D" parent="."]
-position = Vector2(0, -430)
+position = Vector2(0, -460)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UpperLaser"]
 position = Vector2(0, 64)
@@ -72,7 +72,7 @@ position = Vector2(0, 63)
 shape = SubResource("RectangleShape2D_pt5dw")
 
 [node name="LowerLaser" type="Area2D" parent="."]
-position = Vector2(0, -410)
+position = Vector2(0, -380)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="LowerLaser"]
 position = Vector2(1, 835)

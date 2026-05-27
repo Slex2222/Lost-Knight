@@ -1,6 +1,6 @@
 extends Area2D
 
-var Speed = 200
+var Speed = 150
 
 var Direction: Vector2
 
@@ -42,7 +42,12 @@ func Explode():
 
 func PlayerEnteredBody(Body: Node2D):
 	if Body.is_in_group("Player"):
-		GameState.OpenInGameSettings()
+		DamagePlayer(-1)
 
 	elif Body is not CharacterBody2D:
 		FireBallState = FireBallStates.Exploding
+
+func DamagePlayer(Damage):
+	var PlayerHealthBar = get_tree().get_first_node_in_group("PlayerHealthBossFight")
+	
+	PlayerHealthBar.UpdateHealth(Damage)

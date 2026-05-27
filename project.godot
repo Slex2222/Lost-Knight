@@ -160,6 +160,7 @@ ScreenShot={
 
 2d_physics/layer_4="Ground"
 2d_physics/layer_8="Lava"
+2d_physics/layer_9="BouncyLava"
 
 [rendering]
 

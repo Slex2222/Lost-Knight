@@ -1,9 +1,10 @@
-[gd_scene load_steps=36 format=3 uid="uid://ccv1h1pe3j36"]
+[gd_scene load_steps=38 format=3 uid="uid://ccv1h1pe3j36"]
 
 [ext_resource type="Script" uid="uid://cu7wu3waybj3o" path="res://Scripts/player_v_2.gd" id="1_bw01b"]
 [ext_resource type="Texture2D" uid="uid://bx5nq7tjjyk4l" path="res://Assets/Sprites/knight.png" id="1_sn5cf"]
 [ext_resource type="Script" uid="uid://dhgfjqrdwf2jc" path="res://Scripts/PlayerCam.gd" id="2_mtuoh"]
 [ext_resource type="Script" uid="uid://bobwlo3cfxmni" path="res://Scripts/hitbox_player.gd" id="3_xpcdj"]
+[ext_resource type="Script" uid="uid://ckxl1ii2as10t" path="res://Scripts/bouncy_lava_hitbox.gd" id="5_htcer"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_al0t6"]
 size = Vector2(12, 19)
@@ -230,6 +231,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a3d8c"]
 size = Vector2(10, 16)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mtuoh"]
+size = Vector2(10, 16)
+
 [node name="PlayerV2" type="CharacterBody2D" groups=["Player"]]
 z_index = 5
 collision_layer = 17
@@ -252,20 +256,30 @@ sprite_frames = SubResource("SpriteFrames_bw01b")
 animation = &"Dash"
 autoplay = "Idle"
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="HitboxLava" type="Area2D" parent="."]
 collision_mask = 128
 script = ExtResource("3_xpcdj")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxLava"]
 modulate = Color(0.7764706, 1, 1, 1)
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_a3d8c")
 debug_color = Color(0.9228008, 5.0248505e-05, 0.68806285, 0.41960785)
+
+[node name="BouncyLavaHitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 32
+script = ExtResource("5_htcer")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BouncyLavaHitbox"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_mtuoh")
 
 [node name="CayotteTimer" type="Timer" parent="."]
 wait_time = 0.15
 one_shot = true
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="DashAnimationFinished"]
-[connection signal="body_entered" from="Hitbox" to="Hitbox" method="PlayerEnteredLava"]
+[connection signal="body_entered" from="HitboxLava" to="HitboxLava" method="PlayerEnteredLava"]
+[connection signal="body_entered" from="BouncyLavaHitbox" to="BouncyLavaHitbox" method="PlayerEnteredBouncyLava"]
 [connection signal="timeout" from="CayotteTimer" to="." method="_on_cayotte_timer_timeout"]

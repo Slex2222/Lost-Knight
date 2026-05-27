@@ -15,6 +15,7 @@ var WindPower: int = 1300
 @onready var WindParticlesLeft: GPUParticles2D = $"../../Wind/WindParticlesL/GPUParticles2D"
 
 
+var RNG = RandomNumberGenerator.new()
 
 
 
@@ -28,9 +29,10 @@ enum BlueGemStates  {
 var BlueGemState: BlueGemStates = BlueGemStates.Chase
 
 func _ready() -> void:
-	StartWind()
-	StopWind()
-
+	await get_tree().create_timer(2.0).timeout
+	
+	ChooseNextAttack()
+	
 
 func _process(_delta: float) -> void:
 	match BlueGemState:
@@ -93,6 +95,10 @@ func StopRotateLasersTimer():
 	StopLasers()
 	LaserRotationSpeed *= -1 
 	rotation = 0
+	await get_tree().create_timer(2.0).timeout
+	ChooseNextAttack()
+
+# to start wind StartWind() StopWind()
 
 func StartWind():
 	WindDirection *= -1
@@ -102,7 +108,7 @@ func StartWind():
 	elif WindDirection == 1:
 		WindParticlesLeft.emitting = true
 	
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(1.0).timeout
 	
 	BlueGemState = BlueGemStates.Wind
 
@@ -116,17 +122,31 @@ func StopWind():
 		WindParticlesLeft.emitting = false
 	
 	await get_tree().create_timer(0.5).timeout
-	
 	BlueGemState = BlueGemStates.Chase
+	
+	await get_tree().create_timer(2.0).timeout
+	ChooseNextAttack()
 
 
 func AddVeloctity():
 	Player.velocity.x += WindDirection * WindPower * get_process_delta_time()
 
+func ChooseNextAttack():
+	if RNG.randi_range(0, 1):
+		BlueGemState = BlueGemStates.Lasers
+	else:
+		StartWind() 
+		StopWind()
+
 func PlayerEnteredLasers(Body: Node2D):
 	if Body.is_in_group("Player"):
-		GameState.OpenInGameSettings()
+		DamagePlayer(-1)
 
 func PlayerEnteredGem(Body: Node2D):
 	if Body.is_in_group("Player"):
-		GameState.OpenInGameSettings()
+		DamagePlayer(-2)
+
+func DamagePlayer(Damage):
+	var PlayerHealthBar = get_tree().get_first_node_in_group("PlayerHealthBossFight")
+	
+	PlayerHealthBar.UpdateHealth(Damage)
