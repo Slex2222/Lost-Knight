@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://em68nu5bd636"]
+[gd_scene format=3 uid="uid://em68nu5bd636"]
 
 [ext_resource type="Script" uid="uid://8frvi3myiaf2" path="res://Scripts/snow_man.gd" id="1_vifc1"]
 [ext_resource type="Texture2D" uid="uid://dvsr5e7hl2j1b" path="res://Assets/Sprites/SnowMan/SnowMan-sheet-Regrowing.png" id="1_wtp50"]
@@ -125,32 +125,32 @@ animations = [{
 size = Vector2(13, 28)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vifc1"]
-size = Vector2(456, 69.5)
+size = Vector2(456, 332.5)
 
-[node name="SnowMan" type="Area2D"]
+[node name="SnowMan" type="Area2D" unique_id=615977388]
 script = ExtResource("1_vifc1")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=135196607]
 position = Vector2(-1, 6)
 sprite_frames = SubResource("SpriteFrames_cylco")
 animation = &"Walking"
 autoplay = "Walking"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2125633316]
 position = Vector2(0, 8)
 shape = SubResource("RectangleShape2D_qabu0")
 
-[node name="DetectionBox" type="Area2D" parent="."]
+[node name="DetectionBox" type="Area2D" parent="." unique_id=1069799409]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionBox"]
-position = Vector2(0, -12.25)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionBox" unique_id=1006179163]
+position = Vector2(0, -143.75)
 shape = SubResource("RectangleShape2D_vifc1")
 
-[node name="Left" type="RayCast2D" parent="."]
+[node name="Left" type="RayCast2D" parent="." unique_id=448413628]
 position = Vector2(-10, 13)
 target_position = Vector2(0, 14)
 
-[node name="Right" type="RayCast2D" parent="."]
+[node name="Right" type="RayCast2D" parent="." unique_id=1346947550]
 position = Vector2(9, 13)
 target_position = Vector2(0, 14)
 

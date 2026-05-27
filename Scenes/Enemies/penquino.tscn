@@ -1,4 +1,4 @@
-[gd_scene load_steps=0 format=3 uid="uid://biiyypevtex0i"]
+[gd_scene format=3 uid="uid://biiyypevtex0i"]
 
 [ext_resource type="Script" uid="uid://kp5nyvuy7es2" path="res://Scripts/penquino.gd" id="1_ujcs6"]
 [ext_resource type="Texture2D" uid="uid://vp3ns80xwa30" path="res://Assets/Sprites/PenquinoPlease/PenquinGoingDown.png" id="2_ujcs6"]
