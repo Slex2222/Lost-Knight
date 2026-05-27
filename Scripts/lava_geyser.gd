@@ -8,7 +8,6 @@ extends Area2D
 @onready var BurnedToLava: Area2D = $BurnedToLava
 @onready var Explosion: Area2D = $Explosion
 @onready var EarthSense: Area2D = $EarthSense
-@onready var Comet: Area2D = $FireBall
 @onready var WallCollider: RayCast2D = $WallCollider
 @onready var CanShoot = false
 @onready var PlayerInRange = false
@@ -18,6 +17,8 @@ enum LoadedStates {Loaded, Unloaded}
 @onready var player: CharacterBody2D = $"../../Player"
 enum GeyserStates {Smoking, Shooting, Growing}
 @onready var GeyserState = GeyserStates.Smoking
+
+var CometScene = preload("res://Scenes/Enemies/comet_geyser.tscn")
 
 func _ready() -> void:
 	HitboxCocktailSmoking()
@@ -104,4 +105,6 @@ func _on_animated_sprite_2d_animation_finished():
 
 
 func LoadComet():
-	pass
+	var CometInstance = CometScene.instantiate()
+	CometInstance.Init(player.global_position, global_position)
+	$Comets.add_child(CometInstance)

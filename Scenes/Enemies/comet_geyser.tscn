@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bi847nfj1bwgi"]
+[gd_scene load_steps=26 format=3 uid="uid://y8rwbxv0nwj6"]
 
 [ext_resource type="Script" uid="uid://bbkxccld4m33o" path="res://Scripts/comet_geyser.gd" id="1_hwqdj"]
 [ext_resource type="Texture2D" uid="uid://cu4uvpxbhr80x" path="res://Assets/Sprites/LavaEnemies/CometFlying.png" id="2_nernm"]
@@ -160,15 +160,17 @@ animations = [{
 "speed": 11.0
 }]
 
-[node name="CometGeyser" type="Area2D" unique_id=193393536]
+[node name="CometGeyser" type="Area2D"]
 scale = Vector2(1.2, 1.2)
 script = ExtResource("1_hwqdj")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1450201955]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_g5p3c")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1048267458]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(-3, 25)
 sprite_frames = SubResource("SpriteFrames_vf3nk")
-animation = &"Flying"
+animation = &"Impact"
 autoplay = "Flying"
+
+[connection signal="body_entered" from="." to="." method="BodyEntered"]

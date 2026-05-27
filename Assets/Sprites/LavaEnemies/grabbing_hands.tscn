@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cfohj2ny7kdbj"]
+[gd_scene load_steps=0 format=3 uid="uid://cfohj2ny7kdbj"]
 
 [ext_resource type="Script" uid="uid://d0hfckvfuf3e3" path="res://Scripts/grabbing_hands.gd" id="1_v4jvo"]
 [ext_resource type="Texture2D" uid="uid://cmnxp38p7bdig" path="res://Assets/Sprites/LavaEnemies/ScaryhandsInDirt.png" id="2_b2b7y"]

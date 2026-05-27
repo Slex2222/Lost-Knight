@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://c2c6f6ox1pf04"]
+[gd_scene load_steps=105 format=3 uid="uid://c2c6f6ox1pf04"]
 
 [ext_resource type="Texture2D" uid="uid://cgpsaoxhlypq6" path="res://Assets/Sprites/LavaEnemies/Tryingtosmoke.png" id="1_jnaq3"]
-[ext_resource type="Script" uid="uid://cgv8887p6n5nf" path="res://Scripts/lava_geyser.gd" id="1_k07h0"]
+[ext_resource type="Script" path="res://Scripts/lava_geyser.gd" id="1_k07h0"]
 [ext_resource type="Texture2D" uid="uid://cu4uvpxbhr80x" path="res://Assets/Sprites/LavaEnemies/CometFlying.png" id="2_774yf"]
 [ext_resource type="Texture2D" uid="uid://fl8vdj71xnsp" path="res://Assets/Sprites/LavaEnemies/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHhhhhhhhhhhhhhhhhhhgeyserdontshootright.png" id="2_iod1s"]
 [ext_resource type="Texture2D" uid="uid://dcy3tjrhy6oj3" path="res://Assets/Sprites/LavaEnemies/CometImpact.png" id="3_rv246"]
@@ -678,10 +678,10 @@ size = Vector2(344, 234)
 [sub_resource type="CircleShape2D" id="CircleShape2D_iod1s"]
 radius = 29.068884
 
-[node name="LavaGeyser" type="Area2D" unique_id=1986056396]
+[node name="LavaGeyser" type="Area2D"]
 script = ExtResource("1_k07h0")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=512825589]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(-3, 32)
 scale = Vector2(1.283, 1.265)
 sprite_frames = SubResource("SpriteFrames_8q2lt")
@@ -689,57 +689,59 @@ animation = &"Shooting"
 frame = 8
 frame_progress = 1.0
 
-[node name="GeyserBody" type="CharacterBody2D" parent="." unique_id=2123648890]
+[node name="GeyserBody" type="CharacterBody2D" parent="."]
 position = Vector2(0, 38)
 
-[node name="Tower1" type="CollisionShape2D" parent="GeyserBody" unique_id=1438864317]
+[node name="Tower1" type="CollisionShape2D" parent="GeyserBody"]
 position = Vector2(-8.3125, 48)
 shape = SubResource("RectangleShape2D_jnaq3")
 
-[node name="Tower2" type="CollisionShape2D" parent="GeyserBody" unique_id=667017994]
+[node name="Tower2" type="CollisionShape2D" parent="GeyserBody"]
 position = Vector2(10.75, 46)
 shape = SubResource("RectangleShape2D_k07h0")
 
-[node name="Tower3" type="CollisionShape2D" parent="GeyserBody" unique_id=1319237443]
+[node name="Tower3" type="CollisionShape2D" parent="GeyserBody"]
 position = Vector2(2.5, 34)
 shape = SubResource("RectangleShape2D_iod1s")
 
-[node name="Tower4" type="CollisionShape2D" parent="GeyserBody" unique_id=530457676]
+[node name="Tower4" type="CollisionShape2D" parent="GeyserBody"]
 position = Vector2(-2.5, 30.5)
 shape = SubResource("RectangleShape2D_rv246")
 
-[node name="BurnedToLava" type="Area2D" parent="." unique_id=997395264]
+[node name="BurnedToLava" type="Area2D" parent="."]
 position = Vector2(0, 38)
 
-[node name="Lava" type="CollisionShape2D" parent="BurnedToLava" unique_id=583690699]
+[node name="Lava" type="CollisionShape2D" parent="BurnedToLava"]
 position = Vector2(-13.71875, 40)
 shape = SubResource("RectangleShape2D_7fw8a")
 
-[node name="Lava2" type="CollisionShape2D" parent="BurnedToLava" unique_id=2048684040]
+[node name="Lava2" type="CollisionShape2D" parent="BurnedToLava"]
 position = Vector2(11.5, 36)
 shape = SubResource("RectangleShape2D_4s3b2")
 
-[node name="Lava3" type="CollisionShape2D" parent="BurnedToLava" unique_id=1023374522]
+[node name="Lava3" type="CollisionShape2D" parent="BurnedToLava"]
 position = Vector2(2.5, 12)
 shape = SubResource("RectangleShape2D_774yf")
 
-[node name="EarthSense" type="Area2D" parent="." unique_id=1959007249]
+[node name="EarthSense" type="Area2D" parent="."]
 position = Vector2(0, 38)
 
-[node name="EarthSensor" type="CollisionShape2D" parent="EarthSense" unique_id=1785798850]
+[node name="EarthSensor" type="CollisionShape2D" parent="EarthSense"]
 position = Vector2(2, -63)
 shape = SubResource("RectangleShape2D_kxxcd")
 
-[node name="Explosion" type="Area2D" parent="." unique_id=1263333273]
+[node name="Explosion" type="Area2D" parent="."]
 position = Vector2(0, 38)
 
-[node name="ExplosionRange" type="CollisionShape2D" parent="Explosion" unique_id=904613948]
+[node name="ExplosionRange" type="CollisionShape2D" parent="Explosion"]
 position = Vector2(0, 26)
 shape = SubResource("CircleShape2D_iod1s")
 
-[node name="WallCollider" type="RayCast2D" parent="." unique_id=1513645464]
+[node name="WallCollider" type="RayCast2D" parent="."]
 visible = false
 position = Vector2(2, 15)
+
+[node name="Comets" type="Node2D" parent="."]
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="BurnedToLava" to="." method="PlayerBurnedToLava"]
