@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://dl83xuwdpa7gr"]
+
+[ext_resource type="Script" uid="uid://c2fedeub8ipus" path="res://Scripts/cannon_ball.gd" id="1_myah6"]
+[ext_resource type="Texture2D" uid="uid://7pjvt5uxar5f" path="res://Assets/Sprites/Canon/CannonBall.png" id="2_ftuuj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2ne6q"]
+radius = 4.0
+
+[node name="CannonBall" type="Area2D"]
+collision_mask = 512
+script = ExtResource("1_myah6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_ftuuj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_2ne6q")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+enabled = false
+zoom = Vector2(2, 2)
+
+[connection signal="area_entered" from="." to="." method="DragonEntered"]
+[connection signal="body_entered" from="." to="." method="BodyEntered"]

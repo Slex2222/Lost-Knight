@@ -10,7 +10,7 @@ var WindPower: int = 1100
 
 @onready var Lasers: Node2D = $Lasers
 @onready var CollisionShapesLasers: Array[CollisionShape2D] = [$Lasers/LaserLD/CollisionShape2D, $Lasers/LaserRD/CollisionShape2D, $Lasers/LaserU/CollisionShape2D]
-@onready var Player: CharacterBody2D = $"../../Player"
+@onready var Player: CharacterBody2D = $"../../PlayerV2"
 @onready var WindParticlesRight: GPUParticles2D = $"../../Wind/WindParticlesR/GPUParticles2D"
 @onready var WindParticlesLeft: GPUParticles2D = $"../../Wind/WindParticlesL/GPUParticles2D"
 
@@ -47,13 +47,15 @@ func _process(_delta: float) -> void:
 
 
 func Chase():
-	var Direction = CalcDirection()
-	
-	global_position += Direction * Speed * get_process_delta_time()
+	if Player:
+		var Direction = CalcDirection()
+		
+		global_position += Direction * Speed * get_process_delta_time()
 
 
 func CalcDirection():
-	return (Player.global_position - global_position).normalized()
+	if Player:
+		return (Player.global_position - global_position).normalized()
 
 
 func Rotate():
@@ -134,7 +136,9 @@ func StopWind():
 
 
 func AddVeloctity():
-	Player.velocity.x += WindDirection * WindPower * get_process_delta_time()
+	Player = $"../../PlayerV2"
+	if Player:
+		Player.velocity.x += WindDirection * WindPower * get_process_delta_time()
 
 func ChooseNextAttack():
 	if RNG.randi_range(0, 2):

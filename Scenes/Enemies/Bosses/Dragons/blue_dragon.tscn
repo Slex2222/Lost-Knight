@@ -52,9 +52,8 @@ autoplay = "Fly"
 flip_h = true
 
 [node name="HitBoxes" type="Area2D" parent="."]
+collision_layer = 512
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBoxes"]
 position = Vector2(-43, 0)
 shape = SubResource("RectangleShape2D_1mna6")
-
-[connection signal="body_entered" from="HitBoxes" to="." method="PlayerEnteredDragon"]

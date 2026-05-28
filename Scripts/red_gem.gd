@@ -16,7 +16,7 @@ var RedGemState: RedGemStates = RedGemStates.Chase
 
 var CanDoAttack: bool = true
 
-@onready var Player: CharacterBody2D = $"../../Player"
+@onready var Player: CharacterBody2D = $"../../PlayerV2"
 
 var FireBallScene = preload("res://Scenes/Enemies/BossAttackProjectiles/fire_ball.tscn")
 var RedLaserWallScene = preload("res://Scenes/Enemies/BossAttackProjectiles/red_laser_wall.tscn")
@@ -32,6 +32,7 @@ func _process(_delta: float) -> void:
 		RedGemStates.Chase:
 			Chase()
 			Rotate()
+			Player = $"../../PlayerV2"
 		RedGemStates.FireBalls:
 			SpawnFireballs(ChooseAmount())
 			RedGemState = RedGemStates.Chase
@@ -41,13 +42,15 @@ func _process(_delta: float) -> void:
 
 
 func Chase():
-	var Direction = CalcDirection()
-	
-	global_position += Direction * Speed * get_process_delta_time()
+	if Player:
+		var Direction = CalcDirection()
+		
+		global_position += Direction * Speed * get_process_delta_time()
 
 
 func CalcDirection():
-	return (Player.global_position - global_position).normalized()
+	if Player:
+		return (Player.global_position - global_position).normalized()
 
 
 func Rotate():

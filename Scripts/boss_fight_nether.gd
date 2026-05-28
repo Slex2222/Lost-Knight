@@ -3,6 +3,8 @@ extends Node2D
 var NetherPhase = 1
 var SpawnNewFlyBy = true
 
+var PlayerHealth: int = 6
+var BossHealth: int = 6
 
 enum BossfightNetherStates {
 	idle,
@@ -62,7 +64,9 @@ func SpawnBlueDragon(ShootGem: bool):
 func AddPlayerHealthSystem():
 	var scene = preload("res://Scenes/Player/boss_fight_health_system.tscn")
 	var instance = scene.instantiate()
-	$Player.add_child(instance)
+	$PlayerV2.add_child(instance)
+	
+	DamagePlayer(PlayerHealth - 6)
 	
 
 func StartPhase1() -> void:
@@ -78,7 +82,7 @@ func StartPhase3() -> void:
 	NetherPhase = 3
 
 func SpawnFlyBys() -> void:
-	await get_tree().create_timer(15.0).timeout
+	await get_tree().create_timer(30.0).timeout
 	if NetherPhase == 1:
 		BossFightNetherState = BossfightNetherStates.BlueDragonFlyBy
 	if NetherPhase == 2:
@@ -91,3 +95,8 @@ func SpawnFlyBys() -> void:
 	
 	
 	SpawnNewFlyBy = true
+
+func DamagePlayer(Damage):
+	var PlayerHealthBar = get_tree().get_first_node_in_group("PlayerHealthBossFight")
+	
+	PlayerHealthBar.UpdateHealth(Damage)

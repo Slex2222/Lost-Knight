@@ -1,4 +1,4 @@
-[gd_scene load_steps=58 format=3 uid="uid://b4bwpgl7h84fi"]
+[gd_scene load_steps=62 format=3 uid="uid://b4bwpgl7h84fi"]
 
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="1_g7rbi"]
 [ext_resource type="Script" uid="uid://cftuknyh6sv2f" path="res://Scripts/boss_fight_nether.gd" id="1_v7i2p"]
@@ -8,7 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://byi7e7pp3jrvd" path="res://Scenes/Special Blocks/red_mini_platform.tscn" id="3_d02b8"]
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="4_d02b8"]
 [ext_resource type="PackedScene" uid="uid://c4umuipggdk7n" path="res://Scenes/Other/wind_particles.tscn" id="8_v7i2p"]
-[ext_resource type="PackedScene" path="res://Scenes/Other/lava_tilemap_nether.tscn" id="9_tgoxf"]
+[ext_resource type="PackedScene" uid="uid://1u0k3ewrby7n" path="res://Scenes/Other/lava_tilemap_nether.tscn" id="9_tgoxf"]
+[ext_resource type="PackedScene" uid="uid://dhyusyv3ju5ar" path="res://Scenes/Special Blocks/cannon.tscn" id="10_2g446"]
+[ext_resource type="Texture2D" uid="uid://ljyweb7yxa2u" path="res://Assets/Sprites/GUI/ProgressBar/UnderTestBar.png" id="11_dsic0"]
+[ext_resource type="Texture2D" uid="uid://dfcy2aey1wee7" path="res://Assets/Sprites/GUI/ProgressBar/ProgressTestBar.png" id="12_ody8t"]
+[ext_resource type="Script" uid="uid://6yjqdwkc0noa" path="res://Scripts/NetherHealthBar.gd" id="13_dsic0"]
 
 [sub_resource type="Animation" id="Animation_v7i2p"]
 resource_name = "Move"
@@ -685,7 +689,7 @@ texture = ExtResource("4_d02b8")
 2:4/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_dp311"]
-physics_layer_0/collision_layer = 17
+physics_layer_0/collision_layer = 529
 sources/0 = SubResource("TileSetAtlasSource_2g446")
 pattern_0 = SubResource("TileMapPattern_ui5p6")
 pattern_1 = SubResource("TileMapPattern_2jpwq")
@@ -831,6 +835,9 @@ libraries = {
 }
 autoplay = "Move"
 
+[node name="StaticBody2D10" parent="Special Blocks/RedPlatforms" instance=ExtResource("2_2jpwq")]
+position = Vector2(-38, 132)
+
 [node name="Doors" type="Node2D" parent="."]
 
 [node name="Enemies" type="Node2D" parent="."]
@@ -863,7 +870,30 @@ rotation = 3.1415927
 [node name="LavaTilemapNether" parent="." instance=ExtResource("9_tgoxf")]
 layer_0/tile_data = PackedInt32Array(1245165, 0, 0, 1245175, 0, 0, 1179655, 0, 0, 1179662, 0, 0, 1245158, 0, 0, 1245159, 0, 0, 1245160, 0, 0, 1245161, 0, 0, 1245162, 0, 0, 1245163, 0, 0, 1245164, 0, 0, 1245166, 0, 0, 1245167, 0, 0, 1245168, 0, 0, 1245169, 0, 0, 1245170, 0, 0, 1245171, 0, 0, 1245172, 0, 0, 1245173, 0, 0, 1245174, 0, 0, 1245176, 0, 0, 1245177, 0, 0, 1245178, 0, 0, 1245179, 0, 0, 1245180, 0, 0, 1245181, 0, 0, 1245182, 0, 0, 1245183, 0, 0, 1179648, 0, 0, 1179649, 0, 0, 1179650, 0, 0, 1179651, 0, 0, 1179652, 0, 0, 1179653, 0, 0, 1179654, 0, 0, 1179656, 0, 0, 1179657, 0, 0, 1179658, 0, 0, 1179659, 0, 0, 1179660, 0, 0, 1179661, 0, 0, 1179663, 0, 0, 1179664, 0, 0, 1179665, 0, 0, 1179666, 0, 0, 1179667, 0, 0, 1179668, 0, 0, 1179669, 0, 0, 1179670, 0, 0, 1179671, 0, 0, 1179672, 0, 0, 1179673, 0, 0)
 
-[node name="Player" parent="." instance=ExtResource("2_ui5p6")]
+[node name="PlayerV2" parent="." instance=ExtResource("2_ui5p6")]
 position = Vector2(-35, 192)
 UnlockDash = true
 UnlockWallJump = true
+
+[node name="Cannon" parent="." instance=ExtResource("10_2g446")]
+position = Vector2(-38, 104)
+
+[node name="BossHealthBar" type="CanvasLayer" parent="."]
+
+[node name="ProgressBar" type="TextureProgressBar" parent="BossHealthBar"]
+anchors_preset = -1
+anchor_left = 0.98
+anchor_top = 0.02
+anchor_right = 0.98
+anchor_bottom = 0.02
+offset_left = -600.0
+offset_right = -300.0
+offset_bottom = 16.0
+grow_horizontal = 0
+scale = Vector2(2, 2)
+max_value = 6.0
+value = 6.0
+texture_under = ExtResource("11_dsic0")
+texture_progress = ExtResource("12_ody8t")
+script = ExtResource("13_dsic0")
+metadata/_edit_use_anchors_ = true

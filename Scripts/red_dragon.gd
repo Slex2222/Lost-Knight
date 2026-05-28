@@ -53,7 +53,3 @@ func Shoot():
 	var RedGemInstance = RedGemScene.instantiate()
 	RedGemInstance.global_position = global_position
 	$"../../Gems".add_child(RedGemInstance)  # neutral parent
-
-func PlayerEnteredDragon(Body: Node2D):
-	if Body.is_in_group("Player"):
-		GameState.OpenInGameSettings()

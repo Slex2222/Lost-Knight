@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://dhyusyv3ju5ar"]
+
+[ext_resource type="Script" uid="uid://d3fjl067yyrr1" path="res://Scripts/cannon.gd" id="1_2g8nx"]
+[ext_resource type="Texture2D" uid="uid://dn6nta0vi1doi" path="res://Assets/Sprites/Canon/CanonBarrel.png" id="1_a0u8c"]
+[ext_resource type="Texture2D" uid="uid://dptkjuksdktri" path="res://Assets/Sprites/Canon/CanonBase.png" id="2_2g8nx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5m5sk"]
+size = Vector2(36, 33)
+
+[node name="Cannon" type="Area2D"]
+script = ExtResource("1_2g8nx")
+
+[node name="BarrelFoculPoint" type="Node2D" parent="."]
+position = Vector2(0, 14)
+
+[node name="CanonBarrol" type="Sprite2D" parent="BarrelFoculPoint"]
+position = Vector2(0, -12)
+texture = ExtResource("1_a0u8c")
+
+[node name="CanonBase" type="Sprite2D" parent="."]
+texture = ExtResource("2_2g8nx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 7)
+shape = SubResource("RectangleShape2D_5m5sk")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+enabled = false
+zoom = Vector2(2, 2)
+
+[connection signal="body_entered" from="." to="." method="BodyEntered"]
