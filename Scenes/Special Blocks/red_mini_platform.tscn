@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bp2rpmbjl2ofg" path="res://Assets/Sprites/RedPlatform.png" id="1_au10j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lg5qi"]
-size = Vector2(32, 9)
+size = Vector2(48, 9)
 
 [node name="RedMiniPlatform" type="AnimatableBody2D"]
 

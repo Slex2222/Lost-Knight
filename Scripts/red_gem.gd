@@ -1,6 +1,6 @@
 extends Area2D
 
-var Speed: int = 40
+var Speed: int = 30
 
 var RotationSpeed: int = 90
 
@@ -14,6 +14,7 @@ enum RedGemStates {
 
 var RedGemState: RedGemStates = RedGemStates.Chase
 
+var CanDoAttack: bool = true
 
 @onready var Player: CharacterBody2D = $"../../Player"
 
@@ -59,17 +60,18 @@ func ChooseAmount():
 
 func SpawnFireballs(Amount):
 	for y in range(Amount):
-		var FireBallStartRotation: int = 135
-		
-		for x in range(4):
-			var FireBallInstance = FireBallScene.instantiate()
-			FireBallInstance.rotation = deg_to_rad(FireBallStartRotation) + rotation
-			FireBallInstance.global_position = global_position
-			get_tree().current_scene.add_child(FireBallInstance)  # neutral parent
+		if CanDoAttack:
+			var FireBallStartRotation: int = 135
 			
-			FireBallStartRotation -= 90
-		
-		await get_tree().create_timer(RNG.randf_range(1.0, 2.0)).timeout
+			for x in range(4):
+				var FireBallInstance = FireBallScene.instantiate()
+				FireBallInstance.rotation = deg_to_rad(FireBallStartRotation) + rotation
+				FireBallInstance.global_position = global_position
+				get_tree().current_scene.add_child(FireBallInstance)  # neutral parent
+				
+				FireBallStartRotation -= 90
+			
+			await get_tree().create_timer(RNG.randf_range(1.0, 2.0)).timeout
 	
 	ChooseNextAttack()
 
@@ -80,20 +82,20 @@ func SpawnRedLasers():
 	RedGemState = RedGemStates.Chase
 	LaserDirectionX *= -1
 	
-	ChooseNextAttack()
 
 func ChooseNextAttack():
-	if RNG.randi_range(0, 1):
-		await get_tree().create_timer(RNG.randf_range(6.0, 12.0)).timeout
-		RedGemState = RedGemStates.FireBalls
-	else:
-		await get_tree().create_timer(RNG.randf_range(3.0, 4.0)).timeout
-		RedGemState = RedGemStates.RedLasers
+	if CanDoAttack:
+		if RNG.randi_range(0, 2):
+			await get_tree().create_timer(RNG.randf_range(3.0, 4.0)).timeout
+			RedGemState = RedGemStates.RedLasers
+		else:
+			await get_tree().create_timer(RNG.randf_range(4.0, 8.0)).timeout
+			RedGemState = RedGemStates.FireBalls
 
 
 func PlayerEnteredGem(Body: Node2D):
 	if Body.is_in_group("Player"):
-		DamagePlayer(-2)
+		DamagePlayer(-1)
 
 func DamagePlayer(Damage):
 	var PlayerHealthBar = get_tree().get_first_node_in_group("PlayerHealthBossFight")

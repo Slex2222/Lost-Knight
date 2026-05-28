@@ -1,6 +1,6 @@
 extends Area2D
 
-var Speed = 150
+var Speed = 130
 
 var Direction: Vector2
 

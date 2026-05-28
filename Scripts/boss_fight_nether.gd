@@ -1,5 +1,7 @@
 extends Node2D
 
+var NetherPhase = 1
+var SpawnNewFlyBy = true
 
 
 enum BossfightNetherStates {
@@ -20,7 +22,7 @@ var RNG = RandomNumberGenerator.new()
 func _ready() -> void:
 	AddPlayerHealthSystem()
 	
-	StartPhase3()
+	StartPhase1()
 
 
 func _process(_delta: float) -> void:
@@ -35,6 +37,11 @@ func _process(_delta: float) -> void:
 			SpawnBlueDragon(true)
 		BossfightNetherStates.RedDragonFlyByWithGem:
 			SpawnRedDragon(true)
+	
+	if SpawnNewFlyBy:
+		SpawnNewFlyBy = false
+		SpawnFlyBys()
+
 
 
 func SpawnRedDragon(ShootGem: bool):
@@ -63,7 +70,24 @@ func StartPhase1() -> void:
 
 func StartPhase2() -> void:
 	BossFightNetherState = BossfightNetherStates.RedDragonFlyByWithGem
+	NetherPhase = 2
 
 func StartPhase3() -> void:
 	SpawnBlueDragon(true)
 	SpawnRedDragon(true)
+	NetherPhase = 3
+
+func SpawnFlyBys() -> void:
+	await get_tree().create_timer(15.0).timeout
+	if NetherPhase == 1:
+		BossFightNetherState = BossfightNetherStates.BlueDragonFlyBy
+	if NetherPhase == 2:
+		BossFightNetherState = BossfightNetherStates.RedDragonFlyBy
+	if NetherPhase == 3:
+		if RNG.randi_range(0, 1):
+			SpawnBlueDragon(false)
+		else:
+			SpawnRedDragon(false)
+	
+	
+	SpawnNewFlyBy = true

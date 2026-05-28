@@ -3,10 +3,10 @@ extends Area2D
 var Speed: int = 30
 var RotationSpeed: int = 45 # in degrees per second
 
-var LaserRotationSpeed: float = 30
+var LaserRotationSpeed: float = 15
 
 var WindDirection: int  = 1
-var WindPower: int = 1300
+var WindPower: int = 1100
 
 @onready var Lasers: Node2D = $Lasers
 @onready var CollisionShapesLasers: Array[CollisionShape2D] = [$Lasers/LaserLD/CollisionShape2D, $Lasers/LaserRD/CollisionShape2D, $Lasers/LaserU/CollisionShape2D]
@@ -16,7 +16,6 @@ var WindPower: int = 1300
 
 
 var RNG = RandomNumberGenerator.new()
-
 
 
 enum BlueGemStates  {
@@ -67,6 +66,9 @@ func StartLasers():
 		x.disabled = false
 	
 	BlueGemState = BlueGemStates.RotatingLasers
+	if $"../RedGem":
+		$"../RedGem".CanDoAttack = false
+		
 	StopRotateLasersTimer()
 	SwitchLaserRotationDirTimer()
 
@@ -75,21 +77,24 @@ func StopLasers():
 	
 	for x in CollisionShapesLasers:
 		x.disabled = true
+	
+	if $"../RedGem":
+		$"../RedGem".CanDoAttack = true
 
 func RotateLasers():
 	rotation += deg_to_rad(LaserRotationSpeed * get_process_delta_time())
 
 func SwitchLaserRotationDirTimer():
-	await get_tree().create_timer(4.0).timeout
+	await get_tree().create_timer(3.0).timeout
 	
 	LaserRotationSpeed = 0 
 	
 	await get_tree().create_timer(0.5).timeout
 	
-	LaserRotationSpeed = -30
+	LaserRotationSpeed = -10
 
 func StopRotateLasersTimer():
-	await get_tree().create_timer(8.0).timeout
+	await get_tree().create_timer(6.0).timeout
 	
 	BlueGemState = BlueGemStates.Chase
 	StopLasers()
@@ -132,11 +137,11 @@ func AddVeloctity():
 	Player.velocity.x += WindDirection * WindPower * get_process_delta_time()
 
 func ChooseNextAttack():
-	if RNG.randi_range(0, 1):
-		BlueGemState = BlueGemStates.Lasers
-	else:
+	if RNG.randi_range(0, 2):
 		StartWind() 
 		StopWind()
+	else:
+		BlueGemState = BlueGemStates.Lasers
 
 func PlayerEnteredLasers(Body: Node2D):
 	if Body.is_in_group("Player"):
@@ -144,7 +149,7 @@ func PlayerEnteredLasers(Body: Node2D):
 
 func PlayerEnteredGem(Body: Node2D):
 	if Body.is_in_group("Player"):
-		DamagePlayer(-2)
+		DamagePlayer(-1)
 
 func DamagePlayer(Damage):
 	var PlayerHealthBar = get_tree().get_first_node_in_group("PlayerHealthBossFight")
