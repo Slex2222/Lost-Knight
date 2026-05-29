@@ -32,7 +32,7 @@ func _process(_delta: float) -> void:
 		RedGemStates.Chase:
 			Chase()
 			Rotate()
-			Player = $"../../PlayerV2"
+			Player = get_node_or_null("../../PlayerV2")
 		RedGemStates.FireBalls:
 			SpawnFireballs(ChooseAmount())
 			RedGemState = RedGemStates.Chase
@@ -63,18 +63,17 @@ func ChooseAmount():
 
 func SpawnFireballs(Amount):
 	for y in range(Amount):
-		if CanDoAttack:
-			var FireBallStartRotation: int = 135
+		var FireBallStartRotation: int = 135
 			
-			for x in range(4):
-				var FireBallInstance = FireBallScene.instantiate()
-				FireBallInstance.rotation = deg_to_rad(FireBallStartRotation) + rotation
-				FireBallInstance.global_position = global_position
-				get_tree().current_scene.add_child(FireBallInstance)  # neutral parent
+		for x in range(4):
+			var FireBallInstance = FireBallScene.instantiate()
+			FireBallInstance.rotation = deg_to_rad(FireBallStartRotation) + rotation
+			FireBallInstance.global_position = global_position
+			get_tree().current_scene.add_child(FireBallInstance)  # neutral parent
 				
-				FireBallStartRotation -= 90
+			FireBallStartRotation -= 90
 			
-			await get_tree().create_timer(RNG.randf_range(1.0, 2.0)).timeout
+		await get_tree().create_timer(RNG.randf_range(1.0, 2.0)).timeout
 	
 	ChooseNextAttack()
 
@@ -85,15 +84,16 @@ func SpawnRedLasers():
 	RedGemState = RedGemStates.Chase
 	LaserDirectionX *= -1
 	
+	ChooseNextAttack()
+	
 
 func ChooseNextAttack():
-	if CanDoAttack:
-		if RNG.randi_range(0, 2):
-			await get_tree().create_timer(RNG.randf_range(3.0, 4.0)).timeout
-			RedGemState = RedGemStates.RedLasers
-		else:
-			await get_tree().create_timer(RNG.randf_range(4.0, 8.0)).timeout
-			RedGemState = RedGemStates.FireBalls
+	if RNG.randi_range(0, 2):
+		await get_tree().create_timer(RNG.randf_range(8.0, 9.0)).timeout
+		RedGemState = RedGemStates.RedLasers
+	else:
+		await get_tree().create_timer(RNG.randf_range(4.0, 8.0)).timeout
+		RedGemState = RedGemStates.FireBalls
 
 
 func PlayerEnteredGem(Body: Node2D):

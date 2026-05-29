@@ -24,7 +24,6 @@ func CheckPosition():
 	if global_position.x < 50 and global_position.x > -50:
 		HalfWay = true
 	if HalfWay and (global_position.x > 500 or global_position.x < -500):
-		$"../Gems/RedGem".ChooseNextAttack()
 		queue_free()
 		
 

@@ -4,6 +4,8 @@ var RotateSpeed: int = 60
 var RotateDirection: int = 1
 
 
+var PlayerInHitbox: bool = false
+
 @onready var CanonBarrelSpriteFoculPoint: Node2D = $BarrelFoculPoint
 @onready var player: CharacterBody2D = $"../PlayerV2"
 
@@ -28,6 +30,9 @@ func _process(_delta: float) -> void:
 			CheckIfPlayerPressedSpace()
 		CannonStates.ShootPlayer:
 			ShootPlayer()
+	
+	
+	CheckForPlayer()
 
 func RotateBarrel():
 	CanonBarrelSpriteFoculPoint.rotation += deg_to_rad(RotateSpeed) * RotateDirection * get_process_delta_time()
@@ -53,11 +58,20 @@ func ShootPlayer():
 	
 	HasShot = true
 
-
+#body.PLayerState == body.PLayerStates.Dashing
 func BodyEntered(body: Node2D) -> void:
-	if body.is_in_group("Player") and body.PLayerState == body.PLayerStates.Dashing:
+	if body.is_in_group("Player"):
+		PlayerInHitbox = true
+		player = body
+
+func BodyLeft(Body: Node2D) -> void:
+	if Body.is_in_group("Player"):
+		PlayerInHitbox = false
+
+func CheckForPlayer():
+	if PlayerInHitbox and player.PLayerState == player.PLayerStates.Dashing:
 		CannonState = CannonStates.PlayerEntered
-		body.queue_free()
+		player.queue_free()
 		$Camera2D.enabled = true
 		var PlayerHealthBar = get_tree().get_first_node_in_group("PlayerHealthBossFight")
 		$"..".PlayerHealth = PlayerHealthBar.CurrentHealth

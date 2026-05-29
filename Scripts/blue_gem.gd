@@ -136,7 +136,7 @@ func StopWind():
 
 
 func AddVeloctity():
-	Player = $"../../PlayerV2"
+	Player = get_node_or_null("../../PlayerV2")
 	if Player:
 		Player.velocity.x += WindDirection * WindPower * get_process_delta_time()
 
