@@ -3,7 +3,7 @@ extends TextureProgressBar
 
 func BossTakeDamage(Damage): 
 	value -= Damage
-	if value == 3:
+	if value == 2:
 		for child in $"../../Gems".get_children():
 			child.queue_free()
 		for child in $"../../Enemies".get_children():

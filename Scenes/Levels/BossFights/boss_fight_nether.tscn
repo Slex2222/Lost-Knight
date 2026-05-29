@@ -8,11 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://byi7e7pp3jrvd" path="res://Scenes/Special Blocks/red_mini_platform.tscn" id="3_d02b8"]
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="4_d02b8"]
 [ext_resource type="PackedScene" uid="uid://c4umuipggdk7n" path="res://Scenes/Other/wind_particles.tscn" id="8_v7i2p"]
-[ext_resource type="PackedScene" uid="uid://1u0k3ewrby7n" path="res://Scenes/Other/lava_tilemap_nether.tscn" id="9_tgoxf"]
-[ext_resource type="PackedScene" uid="uid://dhyusyv3ju5ar" path="res://Scenes/Special Blocks/cannon.tscn" id="10_2g446"]
+[ext_resource type="PackedScene" path="res://Scenes/Other/lava_tilemap_nether.tscn" id="9_tgoxf"]
+[ext_resource type="PackedScene" path="res://Scenes/Special Blocks/cannon.tscn" id="10_2g446"]
 [ext_resource type="Texture2D" uid="uid://ljyweb7yxa2u" path="res://Assets/Sprites/GUI/ProgressBar/UnderTestBar.png" id="11_dsic0"]
 [ext_resource type="Texture2D" uid="uid://dfcy2aey1wee7" path="res://Assets/Sprites/GUI/ProgressBar/ProgressTestBar.png" id="12_ody8t"]
-[ext_resource type="Script" uid="uid://6yjqdwkc0noa" path="res://Scripts/NetherHealthBar.gd" id="13_dsic0"]
+[ext_resource type="Script" path="res://Scripts/NetherHealthBar.gd" id="13_dsic0"]
 
 [sub_resource type="Animation" id="Animation_v7i2p"]
 resource_name = "Move"
@@ -891,8 +891,8 @@ offset_right = -300.0
 offset_bottom = 16.0
 grow_horizontal = 0
 scale = Vector2(2, 2)
-max_value = 6.0
-value = 6.0
+max_value = 4.0
+value = 4.0
 texture_under = ExtResource("11_dsic0")
 texture_progress = ExtResource("12_ody8t")
 script = ExtResource("13_dsic0")

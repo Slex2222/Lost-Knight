@@ -4,7 +4,7 @@ var NetherPhase = 1
 var SpawnNewFlyBy = true
 
 var PlayerHealth: int = 6
-var BossHealth: int = 6
+var BossHealth: int = 4
 
 enum BossfightNetherStates {
 	idle,
@@ -82,7 +82,7 @@ func StartPhase3() -> void:
 	NetherPhase = 3
 
 func SpawnFlyBys() -> void:
-	await get_tree().create_timer(30.0).timeout
+	await get_tree().create_timer(25.0).timeout
 	if NetherPhase == 1:
 		BossFightNetherState = BossfightNetherStates.BlueDragonFlyBy
 	if NetherPhase == 2:
