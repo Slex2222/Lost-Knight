@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://y8rwbxv0nwj6"]
+[gd_scene format=3 uid="uid://y8rwbxv0nwj6"]
 
 [ext_resource type="Script" uid="uid://bbkxccld4m33o" path="res://Scripts/comet_geyser.gd" id="1_hwqdj"]
 [ext_resource type="Texture2D" uid="uid://cu4uvpxbhr80x" path="res://Assets/Sprites/LavaEnemies/CometFlying.png" id="2_nernm"]
