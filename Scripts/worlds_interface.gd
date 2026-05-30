@@ -14,4 +14,4 @@ func IcePressed() -> void:
 
 
 func NetherPressed() -> void:
-	pass # Replace with function body.
+	get_tree().change_scene_to_file("res://Scenes/UI/nether_levels_ui.tscn")

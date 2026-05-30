@@ -69,6 +69,6 @@ func HomePressed() -> void:
 	GameState.LatestCheckPointPos = null
 
 func BossLevelPressed() -> void:
-	get_tree().call_deferred("change_scene_to_file", "res://Scenes/Levels/BossFights/boss_fight_ice.tscn")
+	get_tree().call_deferred("change_scene_to_file", "res://Scenes/Levels/BossFights/boss_fight_nether.tscn")
 	GameState.LatestCheckPointPos = null
 	GameState.current_level = [3, 6]

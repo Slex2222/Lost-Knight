@@ -220,7 +220,7 @@ sources/0 = SubResource("TileSetAtlasSource_kiidi")
 metadata/_edit_vertical_guides_ = [288.0]
 
 [node name="BackGroundDunes" parent="." instance=ExtResource("1_wl036")]
-position = Vector2(6.9999995, -347.99997)
+position = Vector2(4, -282)
 
 [node name="Death zone" parent="." instance=ExtResource("1_6u0co")]
 position = Vector2(20, 154)

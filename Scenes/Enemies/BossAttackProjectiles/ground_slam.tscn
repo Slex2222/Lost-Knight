@@ -1,59 +1,227 @@
-[gd_scene load_steps=9 format=3 uid="uid://b8s06mjjste02"]
+[gd_scene load_steps=28 format=3 uid="uid://b8s06mjjste02"]
 
 [ext_resource type="Script" uid="uid://4n50b5awvl0y" path="res://Scripts/ground_slam.gd" id="1_0lhls"]
-[ext_resource type="Texture2D" uid="uid://ceylsd4lcrc4k" path="res://Assets/Sprites/YetiGroundSlamEffect.png" id="1_d6dag"]
+[ext_resource type="Texture2D" uid="uid://chyeh2vpvci0d" path="res://Assets/Sprites/Yeti/shockwave (1).png" id="2_yx4xu"]
+[ext_resource type="Texture2D" uid="uid://etx72p6ajfcc" path="res://Assets/Sprites/Yeti/shockwave tiny.png" id="3_7bk0e"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0lhls"]
-size = Vector2(31, 21)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yx4xu"]
-atlas = ExtResource("1_d6dag")
-region = Rect2(0, 0, 64, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7bk0e"]
-atlas = ExtResource("1_d6dag")
-region = Rect2(64, 0, 64, 48)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yx4xu"]
+size = Vector2(6, 26)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ebtra"]
-atlas = ExtResource("1_d6dag")
-region = Rect2(128, 0, 64, 48)
+atlas = ExtResource("2_yx4xu")
+region = Rect2(0, 0, 64, 31)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dpdug"]
-atlas = ExtResource("1_d6dag")
-region = Rect2(192, 0, 64, 48)
+atlas = ExtResource("2_yx4xu")
+region = Rect2(64, 0, 64, 31)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_h8ji0"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_h8ji0"]
+atlas = ExtResource("2_yx4xu")
+region = Rect2(128, 0, 64, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydhbv"]
+atlas = ExtResource("2_yx4xu")
+region = Rect2(192, 0, 64, 31)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_heer5"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yx4xu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7bk0e")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ebtra")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dpdug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h8ji0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ydhbv")
 }],
-"loop": false,
+"loop": true,
 "name": &"default",
-"speed": 10.0
+"speed": 8.0
 }]
 
-[node name="GroundSlam" type="Area2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7bk0e"]
+size = Vector2(5, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0iae"]
+atlas = ExtResource("3_7bk0e")
+region = Rect2(0, 0, 64, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jd2d"]
+atlas = ExtResource("3_7bk0e")
+region = Rect2(64, 0, 64, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfmgo"]
+atlas = ExtResource("3_7bk0e")
+region = Rect2(128, 0, 64, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvm6r"]
+atlas = ExtResource("3_7bk0e")
+region = Rect2(192, 0, 64, 31)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cbfc8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y0iae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8jd2d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfmgo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvm6r")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebtra"]
+size = Vector2(5.75, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bejm6"]
+atlas = ExtResource("2_yx4xu")
+region = Rect2(0, 0, 64, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmfc6"]
+atlas = ExtResource("2_yx4xu")
+region = Rect2(64, 0, 64, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s26gy"]
+atlas = ExtResource("2_yx4xu")
+region = Rect2(128, 0, 64, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1hho0"]
+atlas = ExtResource("2_yx4xu")
+region = Rect2(192, 0, 64, 31)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kc1le"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bejm6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tmfc6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s26gy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hho0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dpdug"]
+size = Vector2(5, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_caysr"]
+atlas = ExtResource("3_7bk0e")
+region = Rect2(0, 0, 64, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xejbu"]
+atlas = ExtResource("3_7bk0e")
+region = Rect2(64, 0, 64, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_puf1a"]
+atlas = ExtResource("3_7bk0e")
+region = Rect2(128, 0, 64, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vorf"]
+atlas = ExtResource("3_7bk0e")
+region = Rect2(192, 0, 64, 31)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s11p6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_caysr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xejbu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_puf1a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2vorf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="GroundSlam" type="Node2D"]
 script = ExtResource("1_0lhls")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-3.5, -14.5)
-shape = SubResource("RectangleShape2D_0lhls")
+[node name="Left" type="Node2D" parent="."]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -24)
-sprite_frames = SubResource("SpriteFrames_h8ji0")
+[node name="LeftBig" type="Area2D" parent="Left"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left/LeftBig"]
+position = Vector2(12, -13)
+shape = SubResource("RectangleShape2D_yx4xu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Left/LeftBig"]
+position = Vector2(26, -15)
+sprite_frames = SubResource("SpriteFrames_heer5")
+autoplay = "default"
+
+[node name="LeftSmall" type="Area2D" parent="Left"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left/LeftSmall"]
+position = Vector2(9.5, -10)
+shape = SubResource("RectangleShape2D_7bk0e")
+disabled = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Left/LeftSmall"]
+visible = false
+position = Vector2(25, -13)
+sprite_frames = SubResource("SpriteFrames_cbfc8")
+autoplay = "default"
+
+[node name="Right" type="Node2D" parent="."]
+
+[node name="RightBig" type="Area2D" parent="Right"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right/RightBig"]
+position = Vector2(-9, -13)
+shape = SubResource("RectangleShape2D_ebtra")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Right/RightBig"]
+position = Vector2(-23, -15)
+sprite_frames = SubResource("SpriteFrames_kc1le")
 autoplay = "default"
 frame = 3
-frame_progress = 1.0
+frame_progress = 0.32130578
+flip_h = true
 
-[connection signal="body_entered" from="." to="." method="BodyEntered"]
+[node name="RightSmall" type="Area2D" parent="Right"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right/RightSmall"]
+position = Vector2(-7, -11)
+shape = SubResource("RectangleShape2D_dpdug")
+disabled = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Right/RightSmall"]
+visible = false
+position = Vector2(-23, -13)
+sprite_frames = SubResource("SpriteFrames_s11p6")
+autoplay = "default"
+frame_progress = 0.05732957
+flip_h = true
+
+[connection signal="body_entered" from="Left/LeftBig" to="." method="PlayerHitGroundSlam"]
+[connection signal="body_entered" from="Left/LeftSmall" to="." method="PlayerHitGroundSlam"]
+[connection signal="body_entered" from="Left/LeftSmall" to="." method="LeftSmallHitWall"]
+[connection signal="body_entered" from="Right/RightBig" to="." method="PlayerHitGroundSlam"]
+[connection signal="body_entered" from="Right/RightSmall" to="." method="PlayerHitGroundSlam"]

@@ -32,6 +32,7 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_4ojlk")
 theme_override_font_sizes/font_size = 24
 text = "Tutorial"
+horizontal_alignment = 1
 
 [node name="GrassWorld" type="TextureButton" parent="."]
 layout_mode = 1
@@ -63,7 +64,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_4ojlk")
 theme_override_font_sizes/font_size = 24
-text = "Dunes"
+text = "Duinen"
+horizontal_alignment = 1
 
 [node name="DunesWorld" type="TextureButton" parent="."]
 layout_mode = 1
@@ -96,7 +98,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_4ojlk")
 theme_override_font_sizes/font_size = 24
-text = "Ice"
+text = "Ijs"
+horizontal_alignment = 1
 
 [node name="IceWorld" type="TextureButton" parent="."]
 layout_mode = 1
@@ -129,7 +132,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_4ojlk")
 theme_override_font_sizes/font_size = 24
-text = "Nether"
+text = "Lava"
+horizontal_alignment = 1
 
 [node name="NetherWorld" type="TextureButton" parent="."]
 layout_mode = 1

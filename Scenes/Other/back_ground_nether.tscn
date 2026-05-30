@@ -1,25 +1,63 @@
 [gd_scene load_steps=10 format=3 uid="uid://bcd50rhebgdyx"]
 
 [ext_resource type="Texture2D" uid="uid://d2hekqhy2a5xh" path="res://Assets/Sprites/Background/Nether/Nether backround hihi9.png" id="1_c6maw"]
-[ext_resource type="Texture2D" uid="uid://bdqjiniq6php1" path="res://Assets/Sprites/Background/Nether/Nether backround hihi8.png" id="2_hw317"]
-[ext_resource type="Texture2D" uid="uid://c5iyatt3n0vb" path="res://Assets/Sprites/Background/Nether/Nether backround hihi5.png" id="3_2v67u"]
-[ext_resource type="Texture2D" uid="uid://bl70p38mf3pfy" path="res://Assets/Sprites/Background/Nether/Nether backround hihi6.png" id="4_bjrvf"]
-[ext_resource type="Texture2D" uid="uid://dyvpifbvpo1tf" path="res://Assets/Sprites/Background/Nether/Nether backround hihi4.png" id="5_ftg32"]
-[ext_resource type="Texture2D" uid="uid://dwepkykeevqix" path="res://Assets/Sprites/Background/Nether/Nether backround hihi7.png" id="6_s2tbt"]
+[ext_resource type="Texture2D" uid="uid://dmsqg6ywmx65s" path="res://Assets/Sprites/Background/Nether/Nether jajaja 8png.png" id="2_c6maw"]
+[ext_resource type="Texture2D" uid="uid://db85pqyq6t03t" path="res://Assets/Sprites/Background/Nether/Nether jajaja 7png.png" id="3_hw317"]
+[ext_resource type="Texture2D" uid="uid://bva83h8uxao1g" path="res://Assets/Sprites/Background/Nether/Nether jajaja 6png.png" id="4_2v67u"]
+[ext_resource type="Texture2D" uid="uid://b6jv1qcyxocuc" path="res://Assets/Sprites/Background/Nether/Nether jajaja 5.png" id="5_bjrvf"]
+[ext_resource type="Texture2D" uid="uid://c0c2c1yuyi05y" path="res://Assets/Sprites/Background/Nether/Nether jajaja 4.png" id="6_ftg32"]
 [ext_resource type="Texture2D" uid="uid://bgdntjppjmel6" path="res://Assets/Sprites/Background/Nether/Nether backround hihi3.png" id="7_vx87t"]
 [ext_resource type="Texture2D" uid="uid://b4kxxk3lbsr8r" path="res://Assets/Sprites/Background/Nether/Nether backround hihi2.png" id="8_bg4fi"]
 [ext_resource type="Texture2D" uid="uid://mrajk787so2v" path="res://Assets/Sprites/Background/Nether/Nether backround hihi1.png" id="9_7lg1s"]
 
 [node name="BackGroundNether" type="Node2D"]
+position = Vector2(-14, 0)
+scale = Vector2(3, 3)
 
 [node name="Parallax2D" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.1, 0)
+scroll_scale = Vector2(0.032, 0)
 repeat_size = Vector2(720, 0)
 repeat_times = 9
 follow_viewport = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D"]
 texture = ExtResource("1_c6maw")
+
+[node name="Parallax2D6" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.064, 0)
+repeat_size = Vector2(720, 0)
+repeat_times = 9
+follow_viewport = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D6"]
+texture = ExtResource("2_c6maw")
+
+[node name="Parallax2D5" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.1, 0)
+repeat_size = Vector2(720, 0)
+repeat_times = 9
+follow_viewport = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D5"]
+texture = ExtResource("3_hw317")
+
+[node name="Parallax2D4" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.132, 0)
+repeat_size = Vector2(720, 0)
+repeat_times = 9
+follow_viewport = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D4"]
+texture = ExtResource("4_2v67u")
+
+[node name="Parallax2D3" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.168, 0)
+repeat_size = Vector2(720, 0)
+repeat_times = 9
+follow_viewport = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3"]
+texture = ExtResource("5_bjrvf")
 
 [node name="Parallax2D2" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.2, 0)
@@ -28,47 +66,12 @@ repeat_times = 9
 follow_viewport = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D2"]
-texture = ExtResource("2_hw317")
-
-[node name="Parallax2D3" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.3, 0)
-repeat_size = Vector2(720, 0)
-repeat_times = 9
-follow_viewport = false
-
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3"]
-texture = ExtResource("3_2v67u")
-
-[node name="Parallax2D4" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.4, 0)
-repeat_size = Vector2(720, 0)
-repeat_times = 9
-follow_viewport = false
-
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D4"]
-texture = ExtResource("4_bjrvf")
-
-[node name="Parallax2D5" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.5, 0)
-repeat_size = Vector2(720, 0)
-repeat_times = 9
-follow_viewport = false
-
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D5"]
-texture = ExtResource("5_ftg32")
-
-[node name="Parallax2D6" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.6, 0)
-repeat_size = Vector2(720, 0)
-repeat_times = 9
-follow_viewport = false
-
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D6"]
-texture = ExtResource("6_s2tbt")
+texture = ExtResource("6_ftg32")
 
 [node name="Parallax2D7" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0, 0)
 repeat_size = Vector2(960, 0)
-autoscroll = Vector2(5, 0)
+autoscroll = Vector2(-5, 0)
 repeat_times = 9
 follow_viewport = false
 
@@ -76,8 +79,9 @@ follow_viewport = false
 texture = ExtResource("7_vx87t")
 
 [node name="Parallax2D8" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0, 0)
 repeat_size = Vector2(640, 0)
-autoscroll = Vector2(4, 0)
+autoscroll = Vector2(-8, 0)
 repeat_times = 10
 follow_viewport = false
 
@@ -85,8 +89,9 @@ follow_viewport = false
 texture = ExtResource("8_bg4fi")
 
 [node name="Parallax2D9" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0, 0)
 repeat_size = Vector2(560, 0)
-autoscroll = Vector2(3, 0)
+autoscroll = Vector2(-10, 0)
 repeat_times = 12
 follow_viewport = false
 

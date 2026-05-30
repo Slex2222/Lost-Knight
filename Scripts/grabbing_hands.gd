@@ -8,12 +8,14 @@ enum Handstates {Dirt, Grabbing}
 @onready var PlayerInRange = false
 @onready var Chatgpt = false 
 
+var StopPulling = false
+
 func _ready():
 	$PlayerInRange.set_collision_mask_value(1, false)
 	$GrabbingRange.set_collision_mask_value(1, true)
 
 
-func _process(delta):
+func _process(_delta):
 	if Handstate == Handstates.Dirt:
 		$PlayerInRange.set_collision_mask_value(1, false)
 		Chatgpt = false
@@ -25,7 +27,7 @@ func _process(delta):
 		$GrabbingRange.set_collision_mask_value(1, false)
 
 
-func _physics_process(delta): 
+func _physics_process(_delta): 
 	if Handstate == Handstates.Grabbing:
 		if Chatgpt == true:
 			if playerInRange.overlaps_body(Player):
@@ -33,11 +35,19 @@ func _physics_process(delta):
 
 
 func PullPlayerIn(): 
-	while Player.global_position.y <=global_position.y:
+	StopPulling = false
+	StartTimerPull()
+	
+	while Player.global_position.y <=global_position.y and StopPulling == false:
 		Player.global_position.y += 25 * get_process_delta_time()
 		await get_tree().process_frame
 		if Player.global_position.y >= global_position.y:
 			GameState.OpenInGameSettings()
+
+func StartTimerPull():
+	await get_tree().create_timer(1.0).timeout
+	
+	StopPulling = true
 
 func InRange():
 	await get_tree().create_timer(0.48).timeout

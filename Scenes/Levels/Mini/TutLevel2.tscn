@@ -313,16 +313,16 @@ _data = {
 [node name="MiniLevel4" type="Node2D"]
 
 [node name="BackgroundTutorial" parent="." instance=ExtResource("1_7obeu")]
-position = Vector2(8, -8)
+position = Vector2(3, -83)
 scale = Vector2(12, 12)
 
 [node name="Player" parent="." instance=ExtResource("1_r73wk")]
-position = Vector2(8, 8)
+position = Vector2(12, 4)
 
 [node name="Enemies" type="Node2D" parent="."]
 
 [node name="Death zone" parent="." instance=ExtResource("2_r34c4")]
-position = Vector2(24, 264)
+position = Vector2(15, 177)
 
 [node name="Tilemap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_vrb7v")

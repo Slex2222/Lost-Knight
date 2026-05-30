@@ -1,12 +1,32 @@
-[gd_scene load_steps=9 format=3 uid="uid://baarrgusgwycf"]
+[gd_scene load_steps=14 format=3 uid="uid://baarrgusgwycf"]
 
 [ext_resource type="Script" uid="uid://fgrapdvax7mq" path="res://Scripts/blue_dragon.gd" id="1_7bo2f"]
-[ext_resource type="Texture2D" uid="uid://c3iqolxquqxtq" path="res://Assets/Sprites/Dragons/BlueDragon/DragonIce.png" id="2_4e4kv"]
+[ext_resource type="Texture2D" uid="uid://bsecyffsliw0v" path="res://Assets/Sprites/Dragons/BlueDragon/RedDragonFly.png" id="2_7bo2f"]
 [ext_resource type="Texture2D" uid="uid://desimryri0xfp" path="res://Assets/Sprites/Dragons/BlueDragon/BlueDragonShoot.png" id="3_2b0el"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_4e4kv"]
+atlas = ExtResource("2_7bo2f")
+region = Rect2(0, 0, 110, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2b0el"]
+atlas = ExtResource("2_7bo2f")
+region = Rect2(110, 0, 110, 64)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_bb70g"]
-atlas = ExtResource("2_4e4kv")
-region = Rect2(0, 0, 96, 64)
+atlas = ExtResource("2_7bo2f")
+region = Rect2(220, 0, 110, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gh3b2"]
+atlas = ExtResource("2_7bo2f")
+region = Rect2(330, 0, 110, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1mna6"]
+atlas = ExtResource("2_7bo2f")
+region = Rect2(440, 0, 110, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v67iw"]
+atlas = ExtResource("2_7bo2f")
+region = Rect2(550, 0, 110, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oc4p6"]
 atlas = ExtResource("3_2b0el")
@@ -20,11 +40,26 @@ region = Rect2(92, 0, 92, 64)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_4e4kv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2b0el")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_bb70g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gh3b2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1mna6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v67iw")
 }],
 "loop": true,
 "name": &"Fly",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -47,8 +82,9 @@ script = ExtResource("1_7bo2f")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(-45, -17)
 sprite_frames = SubResource("SpriteFrames_gh3b2")
-animation = &"Shoot"
+animation = &"Fly"
 autoplay = "Fly"
+frame_progress = 0.60964483
 flip_h = true
 
 [node name="HitBoxes" type="Area2D" parent="."]

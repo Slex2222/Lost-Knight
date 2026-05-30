@@ -4,7 +4,7 @@ var NetherPhase = 1
 var SpawnNewFlyBy = true
 
 var PlayerHealth: int = 6
-var BossHealth: int = 4
+var BossHealth: int = 5
 
 enum BossfightNetherStates {
 	idle,

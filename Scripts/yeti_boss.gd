@@ -54,7 +54,7 @@ enum YetiBossStates {
 	GroundSlam
 } 
 
-var YetiBossState = YetiBossStates.Chasing
+var YetiBossState = YetiBossStates.GroundSlam
 
 const IceSpikeScene = preload("res://Scenes/Enemies/BossAttackProjectiles/ice_spike.tscn")
 const GroundSlamScene = preload("res://Scenes/Enemies/BossAttackProjectiles/ground_slam.tscn")
@@ -69,6 +69,7 @@ var JumpT: float = 0.0
 @onready var player: CharacterBody2D = $"../../Player"
 @onready var PlayerCam: Camera2D = $"../../Player/Camera2D"
 @onready var progress_bar: TextureProgressBar = $CanvasLayer/ProgressBar
+@onready var AnimatedSprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
 var chaseDirX: int = 1
@@ -135,19 +136,29 @@ func SwitchChaseDir():
 
 func Chase():
 	velocity.x = Speed * chaseDirX
-
-
+	
+	if chaseDirX == 1:
+		AnimatedSprite.flip_h = false
+		$IceSpikeSpawnPos.scale.x = 1
+	else:
+		AnimatedSprite.flip_h = true
+		$IceSpikeSpawnPos.scale.x = -1
 
 
 func Stun():
 	YetiBossState = YetiBossStates.Idle
+	AnimatedSprite.play("Stun")
 	
 	await get_tree().create_timer(StunTime).timeout
 	
 	YetiBossState = YetiBossStates.Chasing
+	AnimatedSprite.play("Run")
+	WaitForNewAttack()
 
 func Charge():
 	velocity.x = ChargeSpeed * chaseDirX
+	
+	AnimatedSprite.play("Chase")
 
 func CheckIfHitWall():
 	if is_on_wall():
@@ -186,23 +197,38 @@ func Jump(Delta):
 	JumpT += Delta / JumpDuration
 	if JumpT > 1.0:
 		YetiBossState = YetiBossStates.Chasing
+		AnimatedSprite.play("Run")
 		PlayerCam.CameraShake(30.0, 5.0)
 		
 		CooldownTimerAttacks("Jump")
 		WaitForNewAttack()
 	
 func IceThrow():
+	YetiBossState = YetiBossStates.Idle
+	AnimatedSprite.play("IcicleThrow")
+	
+	await AnimatedSprite.animation_finished
+	
 	var IceSpikeInstance = IceSpikeScene.instantiate()
 	
-	IceSpikeInstance.Init(global_position, player.global_position)
+	IceSpikeInstance.Init($IceSpikeSpawnPos.global_position, player.global_position)
 	
 	get_tree().current_scene.add_child(IceSpikeInstance)  # neutral parent
 	
-	YetiBossState = YetiBossStates.Chasing
+	
 	CooldownTimerAttacks("IcicleThrow")
 	WaitForNewAttack()
+	YetiBossState = YetiBossStates.Chasing
+	AnimatedSprite.play("Run")
 
 func GroundSlam():
+	YetiBossState = YetiBossStates.Idle
+	AnimatedSprite.play("GroundSlam")
+	
+	await AnimatedSprite.animation_finished
+	
+	PlayerCam.CameraShake(10.0, 5.0)
+	
 	if player.global_position.x > global_position.x:
 		GroundSlamDirX = 1
 	else:
@@ -210,13 +236,16 @@ func GroundSlam():
 	
 	var GroundSlamInstance = GroundSlamScene.instantiate()
 	
-	GroundSlamInstance.Init(GroundSlamDirX, global_position)
+	GroundSlamInstance.global_position = global_position
+	GroundSlamInstance.global_position.y += 32
 	
 	get_tree().current_scene.add_child(GroundSlamInstance)  # neutral parent
 	
-	YetiBossState = YetiBossStates.Chasing
 	CooldownTimerAttacks("GroundSlam")
 	WaitForNewAttack()
+	
+	AnimatedSprite.play("Run")
+	YetiBossState = YetiBossStates.Chasing
 
 func PlayerEntered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
@@ -294,8 +323,8 @@ func ChooseAttack():
 
 
 func WaitForNewAttack():
+	SearchingForNewAttack = false
 	await get_tree().create_timer(2.0).timeout
-	
 	SearchingForNewAttack = true
 
 func DamagePlayer(Damage):
