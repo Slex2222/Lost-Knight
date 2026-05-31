@@ -17,7 +17,7 @@ func LevelComplete():
 	get_tree().call_deferred("change_scene_to_file", "res://Scenes/UI/ice_levels_ui.tscn")
 	GameState.mark_level_completed(current_world, current_level)
 	if current_level == 5:
-		GameState.WorldUnlocked[3] = true
+		GameState.BossLevelIceUnlocked = true
 
 func PlayerEnteredRange(body: Node2D) -> void:
 	if body is CharacterBody2D:

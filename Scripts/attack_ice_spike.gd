@@ -149,7 +149,7 @@ func ShootYeti():
 	
 	global_position += get_process_delta_time() * DiveSpeed * Direction.normalized()
 	
-	if YetiBoss.global_position.distance_to(global_position) < 20:
+	if YetiBoss.global_position.distance_to(global_position) < 50:
 		player.get_node("AnimatedSprite2D").visible = true
 		queue_free()
 		player.velocity = Vector2(0,0)

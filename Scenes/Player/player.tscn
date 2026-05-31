@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://ccv1h1pe3j36"]
+[gd_scene load_steps=39 format=3 uid="uid://ccv1h1pe3j36"]
 
 [ext_resource type="Script" uid="uid://cu7wu3waybj3o" path="res://Scripts/player_v_2.gd" id="1_bw01b"]
 [ext_resource type="Texture2D" uid="uid://bx5nq7tjjyk4l" path="res://Assets/Sprites/knight.png" id="1_sn5cf"]
@@ -36,6 +36,10 @@ region = Rect2(192, 160, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_gk6dx"]
 atlas = ExtResource("1_sn5cf")
 region = Rect2(224, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhyir"]
+atlas = ExtResource("1_sn5cf")
+region = Rect2(64, 128, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6t5aa"]
 atlas = ExtResource("1_sn5cf")
@@ -151,6 +155,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_jhyir")
+}],
+"loop": true,
+"name": &"Hang",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_6t5aa")
 }, {
 "duration": 1.0,
@@ -253,7 +265,7 @@ script = ExtResource("2_mtuoh")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_bw01b")
-animation = &"Dash"
+animation = &"Hang"
 autoplay = "Idle"
 
 [node name="HitboxLava" type="Area2D" parent="."]

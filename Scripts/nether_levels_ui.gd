@@ -3,12 +3,20 @@ extends Control
 var level_unable_buttons = {}
 var level_locked_buttons = {}
 
+@onready var boss_level_unlocked: TextureButton = $BossLevelUnlocked
+@onready var boss_level_locked: TextureButton = $BossLevelLocked
 
 func _ready():
 	for i in range(1, 6):  # for levels 1–5
 		level_unable_buttons[i] = get_node("Level" + str(i) + "Unable")
 		level_locked_buttons[i] = get_node("Level" + str(i) + "Locked")
 	CheckLevels()
+	
+	
+	if GameState.BossLevelLavaUnlocked:
+		boss_level_locked.visible = false
+		boss_level_unlocked.visible = true
+		boss_level_unlocked.disabled = false
 	
 	CheckIfIceWorldIsUnlocked()
 

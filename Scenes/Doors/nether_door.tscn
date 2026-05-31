@@ -45,3 +45,6 @@ shape = SubResource("RectangleShape2D_i2en2")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_hutpy")
 frame_progress = 0.15236424
+
+[connection signal="body_entered" from="." to="." method="PlayerEnteredRange"]
+[connection signal="body_exited" from="." to="." method="PlayerLeavingRange"]

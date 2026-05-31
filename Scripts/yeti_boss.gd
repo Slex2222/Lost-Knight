@@ -324,7 +324,7 @@ func ChooseAttack():
 
 func WaitForNewAttack():
 	SearchingForNewAttack = false
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(1.6).timeout
 	SearchingForNewAttack = true
 
 func DamagePlayer(Damage):
@@ -338,7 +338,8 @@ func DamageBoss():
 	HandleHealthUpdates()
 		
 	if CurrentHealth <= 0.0:
-		get_tree().call_deferred("change_scene_to_file", "res://Scenes/UI/ice_levels_ui.tscn")
+		GameState.WorldUnlocked[3] = true
+		get_tree().call_deferred("change_scene_to_file", "res://Scenes/UI/nether_levels_ui.tscn")
 
 func HandleHealthUpdates():
 	progress_bar.Update()

@@ -37,6 +37,10 @@ directories/dch_directory={
 }
 directories/dtl_directory={
 "PriestCactusBoss": "res://Dialog/Timelines/PriestCactusBoss.dtl",
+"PriestIntroduceDash": "res://Dialog/Timelines/PriestIntroduceDash.dtl",
+"PriestIntroduceDragon": "res://Dialog/Timelines/PriestIntroduceDragon.dtl",
+"PriestIntroduceWallJump": "res://Dialog/Timelines/PriestIntroduceWallJump.dtl",
+"PriestIntroduceYeti": "res://Dialog/Timelines/PriestIntroduceYeti.dtl",
 "PriestTutorial": "res://Dialog/Timelines/PriestTutorial.dtl"
 }
 layout/style_directory={}

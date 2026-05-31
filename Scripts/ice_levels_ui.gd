@@ -3,6 +3,8 @@ extends Control
 var level_unable_buttons = {}
 var level_locked_buttons = {}
 
+@onready var boss_level_unlocked: TextureButton = $BossLevelUnlocked
+@onready var boss_level_locked: TextureButton = $BossLevelLocked
 
 func _ready():
 	for i in range(1, 6):  # for levels 1–5
@@ -10,6 +12,11 @@ func _ready():
 		level_locked_buttons[i] = get_node("Level" + str(i) + "Locked")
 	CheckLevels()
 	
+	if GameState.BossLevelIceUnlocked:
+		boss_level_locked.visible = false
+		boss_level_unlocked.visible = true
+		boss_level_unlocked.disabled = false
+
 	CheckIfIceWorldIsUnlocked()
 
 func show_level_unable(level):
@@ -51,12 +58,12 @@ func Level3Pressed() -> void:
 	GameState.LatestCheckPointPos = null
 
 func Level4Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lv_4_ice.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lvl_4_ice.tscn")
 	GameState.current_level = [2, 4]
 	GameState.LatestCheckPointPos = null
 
 func Level5Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lv5Frostypeaks.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lvl_5_ice.tscn")
 	GameState.current_level = [2, 5]
 	GameState.LatestCheckPointPos = null
 

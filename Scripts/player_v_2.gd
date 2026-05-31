@@ -98,6 +98,9 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
+	if is_on_wall_only() and UnlockWallJump and not PLayerState == PLayerStates.Dashing:
+		$AnimatedSprite2D.play("Hang")
+	
 	if Input.is_action_just_pressed("ScreenShot"):
 		take_screenshot()
 

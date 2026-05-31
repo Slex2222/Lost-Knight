@@ -15,7 +15,7 @@ var OrbUsable: bool = false
 func _process(_delta: float) -> void:
 	if OrbUsable and Input.is_action_just_pressed("Jump"):
 		if Direction == "up":
- 			player.velocity.y = JUMP_VELOCITY
+			player.velocity.y = JUMP_VELOCITY
 		elif Direction == "down":
 			player.velocity.y = -JUMP_VELOCITY
 		elif Direction == "right":

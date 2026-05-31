@@ -327,6 +327,7 @@ func DamageBoss(body):
 		DeleteGreenAttackClouds()
 		
 		if CurrentHealth <= 0.0:
+			GameState.WorldUnlocked[2] = true
 			get_tree().call_deferred("change_scene_to_file", "res://Scenes/UI/ice_levels_ui.tscn")
 
 func HandleHealthUpdates():

@@ -2,6 +2,8 @@ extends Node
 
 
 var BossLevelDunesUnlocked: bool = false
+var BossLevelIceUnlocked: bool = false
+var BossLevelLavaUnlocked: bool = false
 
 # 0 = normal, 1 = ice
 var FloorType: int = 0
@@ -40,8 +42,8 @@ var levels = {
 	[2, 1] : "res://Scenes/Levels/Worlds/Ice/lv_1_ice.tscn",
 	[2, 2] : "res://Scenes/Levels/Worlds/Ice/lv_2_ice.tscn",
 	[2, 3] : "res://Scenes/Levels/Worlds/Ice/lv_3_ice.tscn",
-	[2, 4] : "res://Scenes/Levels/Worlds/Ice/lv_4_ice.tscn",
-	[2, 5] : "res://Scenes/Levels/Worlds/Ice/lv5Frostypeaks.tscn",
+	[2, 4] : "res://Scenes/Levels/Worlds/Ice/lvl_4_ice.tscn",
+	[2, 5] : "res://Scenes/Levels/Worlds/Ice/lvl_5_ice.tscn",
 	[2, 6] : "res://Scenes/Levels/BossFights/boss_fight_ice.tscn"
 }
 

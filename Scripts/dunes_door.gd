@@ -16,7 +16,6 @@ func _process(_delta: float) -> void:
 func LevelComplete():
 	GameState.mark_level_completed(current_world, current_level)
 	if current_level == 5:
-		GameState.WorldUnlocked[2] = true
 		GameState.BossLevelDunesUnlocked = true
 	get_tree().call_deferred("change_scene_to_file", "res://Scenes/UI/dunes_levels_ui.tscn")
 
