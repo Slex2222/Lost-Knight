@@ -43,7 +43,7 @@ func CheckIfIceWorldIsUnlocked():
 
 
 func Level1Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lv_1_ice.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Nether/Nether lvl 1.tscn")
 	GameState.current_level = [3, 1]
 	GameState.LatestCheckPointPos = null
 
@@ -64,7 +64,7 @@ func Level4Pressed() -> void:
 	GameState.LatestCheckPointPos = null
 
 func Level5Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lv5Frostypeaks.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Nether/lvl_5_nether.tscn")
 	GameState.current_level = [3, 5]
 	GameState.LatestCheckPointPos = null
 
