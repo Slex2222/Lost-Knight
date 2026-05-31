@@ -1,15 +1,15 @@
-[gd_scene load_steps=16 format=3 uid="uid://db52hp2mvelyx"]
+[gd_scene load_steps=16 format=3 uid="uid://d2iy36ysgt2qw"]
 
 [ext_resource type="PackedScene" uid="uid://bcd50rhebgdyx" path="res://Scenes/Other/back_ground_nether.tscn" id="1_fnptj"]
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="2_wgm07"]
 [ext_resource type="PackedScene" uid="uid://cswxdrq0pt1mp" path="res://Scenes/Special Blocks/lava_spikes.tscn" id="3_lme81"]
-[ext_resource type="PackedScene" uid="uid://c24f3l3odeeiv" path="res://Scenes/Doors/nether_door.tscn" id="4_sreq7"]
+[ext_resource type="PackedScene" path="res://Scenes/Doors/nether_door.tscn" id="4_sreq7"]
 [ext_resource type="PackedScene" uid="uid://ccv1h1pe3j36" path="res://Scenes/Player/player.tscn" id="5_ah1sb"]
-[ext_resource type="PackedScene" uid="uid://c2c6f6ox1pf04" path="res://Scenes/Enemies/LavaGeyser.tscn" id="6_cctvk"]
-[ext_resource type="PackedScene" uid="uid://cfohj2ny7kdbj" path="res://Assets/Sprites/LavaEnemies/grabbing_hands.tscn" id="7_yng70"]
+[ext_resource type="PackedScene" path="res://Assets/Sprites/LavaEnemies/grabbing_hands.tscn" id="7_yng70"]
 [ext_resource type="PackedScene" uid="uid://bx66hj222xknp" path="res://Scenes/Enemies/pheonix.tscn" id="8_2h4d1"]
 [ext_resource type="Texture2D" uid="uid://lj6rqmfiwym3" path="res://Assets/Sprites/lava-sheet.png" id="9_u0j2h"]
 [ext_resource type="Texture2D" uid="uid://d3pp6uunxh626" path="res://Assets/Sprites/world_tileset.png" id="10_g6g0s"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/LavaGeyser.tscn" id="11_fnptj"]
 [ext_resource type="PackedScene" uid="uid://bcqybx6vme4kq" path="res://Scenes/Special Blocks/check_point.tscn" id="11_fntn1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_33mdx"]
@@ -311,9 +311,6 @@ UnlockWallJump = true
 
 [node name="Enemies" type="Node2D" parent="."]
 
-[node name="LavaGeyser" parent="Enemies" instance=ExtResource("6_cctvk")]
-position = Vector2(2413, -378)
-
 [node name="GrabbingHands" parent="Enemies" instance=ExtResource("7_yng70")]
 position = Vector2(472, -208)
 
@@ -322,6 +319,9 @@ position = Vector2(2936, -192)
 
 [node name="Pheonix" parent="Enemies" instance=ExtResource("8_2h4d1")]
 position = Vector2(609, -249)
+
+[node name="LavaGeyser2" parent="Enemies" instance=ExtResource("11_fnptj")]
+position = Vector2(2409, -380)
 
 [node name="LavaTilemap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_dald5")
