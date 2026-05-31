@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://dhyusyv3ju5ar"]
+[gd_scene format=3 uid="uid://dhyusyv3ju5ar"]
 
 [ext_resource type="Script" uid="uid://d3fjl067yyrr1" path="res://Scripts/cannon.gd" id="1_2g8nx"]
 [ext_resource type="Texture2D" uid="uid://dn6nta0vi1doi" path="res://Assets/Sprites/Canon/CanonBarrel.png" id="1_a0u8c"]

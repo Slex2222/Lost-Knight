@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://d2iy36ysgt2qw"]
+[gd_scene format=3 uid="uid://d2iy36ysgt2qw"]
 
 [ext_resource type="PackedScene" uid="uid://bcd50rhebgdyx" path="res://Scenes/Other/back_ground_nether.tscn" id="1_fnptj"]
 [ext_resource type="PackedScene" uid="uid://b7k3ntj5a75gk" path="res://Scenes/Special Blocks/death_zone.tscn" id="2_wgm07"]
