@@ -76,6 +76,7 @@ func _physics_process(delta: float) -> void:
 			velocity += get_gravity() * delta * 0.1
 		CanJump = true
 		WasOnWall = true
+		GameState.CanDash = true
 
 	
 	if Input.is_action_just_pressed("Dash") and GameState.CanDash and UnlockDash:
