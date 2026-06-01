@@ -190,6 +190,7 @@ func StartJump():
 	CalcT()
 	
 	JumpT = 0.0
+	AnimatedSprite.play("Jump")
 	
 func Jump(Delta):
 	global_position = GameState._quadratic_bezier(StartPos, PeakPos, EndPos, JumpT)

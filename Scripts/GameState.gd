@@ -44,7 +44,13 @@ var levels = {
 	[2, 3] : "res://Scenes/Levels/Worlds/Ice/lv_3_ice.tscn",
 	[2, 4] : "res://Scenes/Levels/Worlds/Ice/lvl_4_ice.tscn",
 	[2, 5] : "res://Scenes/Levels/Worlds/Ice/lvl_5_ice.tscn",
-	[2, 6] : "res://Scenes/Levels/BossFights/boss_fight_ice.tscn"
+	[2, 6] : "res://Scenes/Levels/BossFights/boss_fight_ice.tscn",
+	[3, 1] : "res://Scenes/Levels/Worlds/Nether/Nether lvl 1.tscn",
+	[3, 2] : "res://Scenes/Levels/Worlds/Nether/lvl_2_nether.tscn",
+	[3, 3] : "res://Scenes/Levels/Worlds/Nether/nether_level_3.tscn",
+	[3, 4] : "res://Scenes/Levels/Worlds/Nether/lvl_4_nether.tscn",
+	[3, 5] : "res://Scenes/Levels/Worlds/Nether/lvl_5_nether.tscn",
+	[3, 6] : "res://Scenes/Levels/BossFights/boss_fight_ice.tscn"
 }
 
 # candash aplies  to the cooldown timer and unlocked dash means that the player completed ice levels

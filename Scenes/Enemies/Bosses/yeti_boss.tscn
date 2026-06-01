@@ -1,4 +1,4 @@
-[gd_scene load_steps=45 format=3 uid="uid://ckjxr57cf8ha"]
+[gd_scene load_steps=51 format=3 uid="uid://ckjxr57cf8ha"]
 
 [ext_resource type="Script" uid="uid://brv7q84stgnu8" path="res://Scripts/yeti_boss.gd" id="1_draab"]
 [ext_resource type="Texture2D" uid="uid://ckouxi01pwikt" path="res://Assets/Sprites/Yeti/yeti animation walk1-sheet.png" id="2_eejhc"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dbflawecrqndv" path="res://Assets/Sprites/Yeti/yeti stun animation.png" id="4_fu0h3"]
 [ext_resource type="Texture2D" uid="uid://dfcy2aey1wee7" path="res://Assets/Sprites/GUI/ProgressBar/ProgressTestBar.png" id="4_qfvif"]
 [ext_resource type="Script" uid="uid://q5jg1syenihe" path="res://Scripts/yetiprogress_bar.gd" id="5_bhimp"]
+[ext_resource type="Texture2D" uid="uid://dfcm5llifmnxq" path="res://Assets/Sprites/Yeti/YetiJumpAnimation.png" id="5_fu0h3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l6oqw"]
 atlas = ExtResource("2_eejhc")
@@ -104,6 +105,26 @@ region = Rect2(512, 0, 64, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_qpkbe"]
 atlas = ExtResource("3_vam3v")
 region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17d4d"]
+atlas = ExtResource("5_fu0h3")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24jy0"]
+atlas = ExtResource("5_fu0h3")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h26nj"]
+atlas = ExtResource("5_fu0h3")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pkeqi"]
+atlas = ExtResource("5_fu0h3")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p58se"]
+atlas = ExtResource("5_fu0h3")
+region = Rect2(256, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yiscs"]
 atlas = ExtResource("2_eejhc")
@@ -230,8 +251,23 @@ animations = [{
 "name": &"IcicleThrow",
 "speed": 10.0
 }, {
-"frames": [],
-"loop": true,
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17d4d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_24jy0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h26nj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pkeqi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p58se")
+}],
+"loop": false,
 "name": &"Jump",
 "speed": 5.0
 }, {
@@ -289,9 +325,8 @@ script = ExtResource("1_draab")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_3p1pu")
-animation = &"IcicleThrow"
+animation = &"Jump"
 autoplay = "Run"
-frame = 8
 
 [node name="HurtBox" type="CollisionShape2D" parent="."]
 position = Vector2(1, 13.5)

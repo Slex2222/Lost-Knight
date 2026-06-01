@@ -7,7 +7,7 @@ var angle: float = 0.0
 
 var StartPos: Vector2
 
-@export var Damage: int = -3
+@export var Damage: int = -2
 
 func _ready() -> void:
 	rotation = angle

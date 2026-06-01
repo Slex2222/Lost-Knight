@@ -265,7 +265,7 @@ script = ExtResource("2_mtuoh")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_bw01b")
-animation = &"Hang"
+animation = &"Idle"
 autoplay = "Idle"
 
 [node name="HitboxLava" type="Area2D" parent="."]

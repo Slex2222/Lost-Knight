@@ -49,17 +49,17 @@ func Level1Pressed() -> void:
 
 
 func Level2Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lv_2_ice.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Nether/lvl_2_nether.tscn")
 	GameState.current_level = [3, 2]
 	GameState.LatestCheckPointPos = null
 
 func Level3Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lv_3_ice.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Nether/nether_level_3.tscn")
 	GameState.current_level = [3, 3]
 	GameState.LatestCheckPointPos = null
 
 func Level4Pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Ice/lv_4_ice.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Levels/Worlds/Nether/lvl_4_nether.tscn")
 	GameState.current_level = [3, 4]
 	GameState.LatestCheckPointPos = null
 
