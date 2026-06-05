@@ -274,7 +274,6 @@ texture_normal = ExtResource("4_6mbto")
 texture_hover = ExtResource("5_61auy")
 
 [node name="BossLevelUnlocked" type="TextureButton" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -287,11 +286,11 @@ offset_right = 40.0
 offset_bottom = 40.0
 grow_horizontal = 2
 grow_vertical = 2
-disabled = true
 texture_normal = ExtResource("6_i5887")
 texture_hover = ExtResource("7_vb43g")
 
 [node name="BossLevelLocked" type="TextureButton" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5

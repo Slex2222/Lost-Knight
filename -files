@@ -1,0 +1,35 @@
+[33mcommit 391ba9fa4a6563ce1426b5451f8b4fd9c6a1ef4c[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mMain[m[33m, [m[1;31morigin/Main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: Slex736 <amtjkersten@gmail.com>
+Date:   Mon Jun 1 22:24:45 2026 +0200
+
+    same updates
+
+ Assets/Sprites/Yeti/YetiJumpAnimation.png          | Bin [31m0[m -> [32m9400[m bytes
+ Assets/Sprites/Yeti/YetiJumpAnimation.png.import   |  40 [32m+++[m
+ Exports/Web/Lost Knight.zip                        | Bin [31m22514967[m -> [32m22796311[m bytes
+ Exports/Web/index.apple-touch-icon.png.import      |   2 [32m+[m[31m-[m
+ Exports/Web/index.html                             |   2 [32m+[m[31m-[m
+ Exports/Web/index.icon.png.import                  |   2 [32m+[m[31m-[m
+ Exports/Web/index.pck                              | Bin [31m14869820[m -> [32m15697408[m bytes
+ Exports/Web/index.png.import                       |   2 [32m+[m[31m-[m
+ Scenes/Enemies/Bosses/yeti_boss.tscn               |  45 [32m++[m[31m-[m
+ Scenes/Levels/Other/testlava.tscn                  |   2 [32m+[m[31m-[m
+ Scenes/Levels/Worlds/Ice/lv_3_ice.tscn             |  89 [32m++[m[31m---[m
+ Scenes/Levels/Worlds/Nether/Nether lvl 1.tscn      |  10 [32m+[m[31m-[m
+ Scenes/Levels/Worlds/Nether/lv_1_nether.tscn       |  38 [32m+[m[31m-[m
+ ...lv_2_nether.tscn => lv_2_netheruNFINISHED.tscn} | 394 [32m++++++++++[m[31m-----------[m
+ Scenes/Levels/Worlds/Nether/lv_3_nether.tscn       | 301 [31m----------------[m
+ .../{lvl_3_nether.tscn => lvl_2_nether.tscn}       |  18 [32m+[m[31m-[m
+ .../{lvl_6_nether.tscn => lvl_4_nether.tscn}       | 178 [32m+++++[m[31m-----[m
+ Scenes/Levels/Worlds/Nether/lvl_5_nether.tscn      |  32 [32m+[m[31m-[m
+ .../{nether_level_1.tscn => nether_level_3.tscn}   | 154 [32m++++[m[31m----[m
+ Scenes/Player/player.tscn                          |   2 [32m+[m[31m-[m
+ Scenes/UI/nether_levels_ui.tscn                    |  13 [32m+[m[31m-[m
+ Scripts/GameState.gd                               |   8 [32m+[m[31m-[m
+ Scripts/attack_ice_spike.gd                        |   2 [32m+[m[31m-[m
+ Scripts/lava_spikes.gd                             |   2 [32m+[m[31m-[m
+ Scripts/nether_levels_ui.gd                        |   6 [32m+[m[31m-[m
+ Scripts/spike.gd                                   |   2 [32m+[m[31m-[m
+ Scripts/yeti_boss.gd                               |   1 [32m+[m
+ project.godot                                      |   5 [32m+[m[31m-[m
+ 28 files changed, 572 insertions(+), 778 deletions(-)

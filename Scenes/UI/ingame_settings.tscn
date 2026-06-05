@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://drty06melcv74"]
+[gd_scene load_steps=10 format=3 uid="uid://drty06melcv74"]
 
 [ext_resource type="Script" uid="uid://dk44qxx1yt3t6" path="res://Scripts/ingame_settings.gd" id="1_4kjc8"]
 [ext_resource type="Texture2D" uid="uid://c5sxsuevcmtkd" path="res://Assets/Sprites/GUI/Buttons/Square-Medium/SoundOn/Default.png" id="1_76qmy"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://maicnnu8eyks" path="res://Assets/Sprites/GUI/Buttons/Square-Medium/Home/Default.png" id="5_x5h72"]
 [ext_resource type="Texture2D" uid="uid://2xc7si36nx5x" path="res://Assets/Sprites/GUI/Buttons/Square-Medium/Home/Hover.png" id="6_4kjc8"]
 [ext_resource type="Texture2D" uid="uid://doikwwsr2q1fk" path="res://Assets/Sprites/GUI/Panel/Body/Headless.png" id="7_ebl0b"]
+[ext_resource type="FontFile" uid="uid://p2amirlskx3n" path="res://Assets/fonts/PixelOperator8-Bold.ttf" id="9_ebl0b"]
 
 [node name="IngameSettings" type="Control"]
 layout_mode = 3
@@ -78,6 +79,37 @@ offset_bottom = 44.0
 grow_vertical = 2
 texture_normal = ExtResource("5_x5h72")
 texture_hover = ExtResource("6_4kjc8")
+
+[node name="TortureText" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.665
+anchor_right = 0.8
+anchor_bottom = 0.85
+offset_top = 18.880005
+offset_bottom = 46.399963
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 0.75)
+texture = ExtResource("7_ebl0b")
+
+[node name="Label" type="Label" parent="TortureText"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.8000183
+offset_top = 0.7999878
+offset_right = -6.799988
+offset_bottom = -8.533386
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 1.25)
+theme_override_fonts/font = ExtResource("9_ebl0b")
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="Sound" to="." method="SoundPressed"]
 [connection signal="pressed" from="Restart" to="." method="RestartPressed"]
